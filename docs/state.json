@@ -1,0 +1,12 @@
+{
+  "project_name": "MagicBlock Blitz v11",
+  "onboarded": true,
+  "stage": "docs-complete-awaiting-Q001",
+  "current_focus": "Full product-grade docs, 21st plan, rendered diagrams, setup/toolkit, and Claude->OpenCode skill mirror complete. Primary concept: BANKER (live onchain game show, all MagicBlock primitives). Owner must answer Q-001, then P0.0 owner setup and the P0.2 spike gate. No app code.",
+  "next_question": "Q-001: Build BANKER — the live onchain game show (recommended; docs frozen-if-approved, 10.5h plan to 08:00 UTC submit) — or pivot to Rip & Own? Please also confirm Q-002 repo/X/Telegram/deploy-wallet/Build login, Q-003 hosting, Q-004 final name/accent, Q-005 config constants.",
+  "open_questions": 9,
+  "assumptions": 5,
+  "handoff_ready": false,
+  "last_session": "2026-12-21 21:10 UTC — wrote complete six-doc set + architecture/design/threat/submission/setup, rendered 10 diagrams, fetched 14/14 21st components (5 adapt/2 spare/7 rejected), copied og Claude toolkit to templates/reference, mirrored 114 Claude skills + 3 plugin commands to OpenCode, validated all; no app code; awaiting Q-001.",
+  "last_updated": "2026-12-21T21:10:00Z"
+}

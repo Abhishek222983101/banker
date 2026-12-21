@@ -1,0 +1,37 @@
+sequenceDiagram
+  autonumber
+  actor A as Audience seat
+  actor C as Contestant
+  participant T as TEE program
+  participant DB as CaseBook (private)
+  participant PB as PredictionBox (private)
+  participant E as Episode (public)
+  participant O as Oracle ER
+  participant K as HouseVault (eSPL)
+
+  A->>T: predict(TAKE|OPEN) (session or burner, before decision)
+  T->>PB: store choice[round][seat], no read for clients
+  T->>E: assign public seat owner if new, audience_predicted[round]++
+  Note over PB,T: choices stay sealed, tx signer pubkey is public, choice is not
+
+  alt CONTESTANT TAKES
+    C->>T: contestant_choice(TAKE, 0)
+    T->>E: payout_amount=offer, payout_kind=Offer, phase Accepted, copy resolved round codes, reveal all remaining contents? (full reveal at finalize)
+  else CONTESTANT OPENS CASE (+ more than 2 remaining)
+    C->>T: contestant_choice(OPEN, case_idx)
+    T->>DB: read hidden slot, clear remaining bit, set revealed bit
+    T->>O: read validated prices
+    T->>E: copy asset/qty/cap/value to revealed_cases[case_idx], next phase OfferPending, copy resolved round codes
+    C->>T: make_offer() → phase Offer next round
+  else CONTESTANT OPENS AT 2 REMAINING (last case)
+    C->>T: contestant_choice(OPEN, other_idx)
+    T->>DB: read hidden lucky + other
+    T->>O: validated prices for lucky value
+    T->>E: payout_amount=min(lucky value, cap), payout_kind=LuckyCase, phase WonLastCase, copy resolved codes
+  else TIMEOUT
+    Y->>T: Trigger → tick(position) [require_hydra_crank]
+    or A->>T: client_tick after deadline_ts+jitter
+    T->>T: auto-open lowest openable case, same reveal/resolve path
+  end
+  E-->>A: public outcome codes for resolved round (not future rounds, not pubkey→choice mapping beyond own result)
+  Note over E,PB: At finalize, permission flip makes PredictionBox and CaseBook fully public for verification

@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor C as Any client
+  participant T as TEE program
+  participant V as VRF
+  participant O as Oracle
+  participant Y as Hydra
+  participant M as Magic Program
+  participant B as Base program
+
+  alt Hydra timeout tick
+    Y->>T: Trigger(scheduled tick) → tick(position)
+    T->>T: require_hydra_crank(expected crank/position), if deadline reached auto-open lowest openable case
+  else Client fallback tick
+    C->>T: client_tick() when now ≥ deadline_ts + jitter (0–3s)
+    T->>T: same timeout auto-open, early call reverts
+  end
+  Note over T: timeout advances show, not an abort unless unrecoverable
+
+  alt VRF never lands
+    C->>T: abort_show(VrfTimeout) after grace (crank cancel, permissions public)
+    T->>M: commit_and_undelegate([House, Episode, CaseBook, PredictionBox]), House release liability, phase Aborted
+    M->>B: committed Aborted state + House liability released
+    C->>B: abort_refund(episode_id) → Aborted Receipt, no payout/bonus, idempotent
+  else Oracle stale/invalid
+    T-->>C: make_offer fails closed, phase Paused, UI shows feed age + Retry
+    C->>T: abort_show(OracleUnavailable) after grace
+    T->>M: commit+undelegate, release liability, phase Aborted
+    C->>B: abort_refund → receipt only
+  else Magic Action missing
+    M->>B: commit lands without action effect
+    C->>B: settle_receipt(episode_id) (verify committed Finalized, payout already on ER)
+    B-->>C: fallback Receipt + bonus once
+  end

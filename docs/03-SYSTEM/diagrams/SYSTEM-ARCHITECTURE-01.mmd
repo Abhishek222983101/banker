@@ -1,0 +1,63 @@
+flowchart TB
+  subgraph PEOPLE["People and keys"]
+    C["Contestant<br/>burner or Phantom + session"]
+    A["Audience seat<br/>burner or session"]
+    S["Sponsor / operator<br/>House key (server only)"]
+    J["Judge / verifier<br/>fresh incognito / independent script"]
+  end
+
+  subgraph WEB["apps/web · Next.js 16 on Vercel"]
+    UI["Landing + lobby + live stage + audience + result + proofs"]
+    API["Next API routes<br/>faucet · episode setup · read models · proofs"]
+    OFF["Server-only keys<br/>House / faucet (never in client)"]
+  end
+
+  subgraph BASE["Solana devnet · base layer"]
+    PROG["Anchor program · banker<br/>base ixs + action handler"]
+    CFG["ShowConfig · House (base-settled) · BonusVault · Receipt"]
+    BVAULT["Base ATAs / withdraw target"]
+  end
+
+  subgraph MB["MagicBlock · Private ER (TEE)"]
+    ERPROG["Same Anchor program on TEE<br/>ER/TEE instructions"]
+    STATE["Episode (public)<br/>CaseBook (private no-member)<br/>PredictionBox (private no-member)<br/>House (delegated accounting)"]
+    ROOM["AudienceRoom<br/>ephemeral, ER-only"]
+    CRANK["Hydra one-shot crank<br/>(ER)"]
+  end
+
+  subgraph EXT["MagicBlock + Pyth on devnet"]
+    VRF["VRF program<br/>scoped callback"]
+    ORACLE["Pricing Oracle feeds<br/>Pyth Lazer on ER"]
+    TOKEN["eSPL / Token account<br/>HouseVault ↔ contestant"]
+    PAY["Payments API<br/>gasless test-USDC (P1)"]
+    ROUTER["Magic Router<br/>delegation discovery"]
+    SESSION["Session Keys<br/>SessionTokenV2 (P1)"]
+    ACTION["Magic Action escrow<br/>post-commit base action"]
+  end
+
+  C --> UI
+  A --> UI
+  S --> API
+  J --> UI
+  J --> PROG
+  UI -->|"base reads/tx · Router discovery"| ROUTER
+  ROUTER --> BASE
+  UI -->|"TEE reads/tx with per-key token"| ERPROG
+  API -->|"operator setup only"| PROG
+  API -->|"faucet / test-USDC"| BVAULT
+  API --> OFF
+  PROG --> CFG
+  PROG --> BVAULT
+  ERPROG --> STATE
+  ERPROG --> ROOM
+  ERPROG --> CRANK
+  ERPROG --> VRF
+  ERPROG --> ORACLE
+  ERPROG --> TOKEN
+  UI --> PAY
+  ERPROG --> SESSION
+  ERPROG -->|"commit + post-commit action"| ACTION
+  ACTION --> PROG
+  ACTION --> CFG
+  TOKEN --> BVAULT
+  PROG -->|"base-settled state"| STATE

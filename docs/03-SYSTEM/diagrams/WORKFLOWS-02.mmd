@@ -1,0 +1,22 @@
+stateDiagram-v2
+  [*] --> Created: open_episode (liability locked)
+  Created --> Delegated: delegate Episode/CaseBook/PredictionBox to TEE
+  Delegated --> Sealed: init_permissions (private/no members)
+  Sealed --> Dealing: start_show / VRF request (nonce)
+  Dealing --> OfferPending: deal_callback (valid nonce)
+  Dealing --> Aborted: VRF timeout / cancel
+  OfferPending --> Offer: make_offer (Oracle, factor curve, deadline)
+  Offer --> OfferPending: OPEN(idx) -> reveal, masks, next offer
+  Offer --> Accepted: TAKE -> payout_amount = offer
+  Offer --> WonLastCase: OPEN at 2 -> lucky case wins
+  Offer --> OfferPending: timeout tick -> auto-open default
+  Offer --> Paused: Oracle invalid (fail closed)
+  Paused --> Offer: feed healthy + retry only if same deadline allows (implementation choice)
+  Paused --> Aborted: grace elapsed
+  Accepted --> Finalized: finalize (payout once, flip perms, commit+action)
+  WonLastCase --> Finalized: finalize
+  Aborted --> Refunded: abort_show commit (House liability released) + base abort_refund Receipt
+  Finalized --> Settled: base receipt observed / settle_receipt fallback
+  Finalized --> Finalized: repeat finalize is rejected/no-op
+  Settled --> [*]
+  Refunded --> [*]
