@@ -2,16 +2,47 @@
   "project_name": "BANKER",
   "onboarded": true,
   "stage": "built-deployed-verified-awaiting-owner-submit",
-  "current_focus": "BANKER live on devnet + Vercel: Instrument Serif/Instrument Sans/IBM Plex Mono; on-air hero with auto-dealing VRF replay stage; interactive ShowStory; real-product gallery; live Magic Router + Payments API panels in /judges; public verifier 70/70 checks no keys; 97.5s voiced/captioned/scored demo film; judge dossier in judge/; docs/proofs/limits/handoff clean and pushed. Owner-only: Build portal login/submit + real X/Telegram/team handles + post-event key rotation.",
+  "current_focus": "BANKER live on devnet + Vercel: 9 MagicBlock products live including Magic Actions/commit_and_undelegate (episode 021 base action tx, source-1 receipt + 3 undelegations), Magic Router + Payments API panels in /judges; public verifier 74/74 checks no keys; on-air hero, ShowStory, real-product gallery, judge dossier, 97.9s voiced/captioned/scored demo film; docs/proofs clean. Owner-only: Build portal login/submit + real X/Telegram/team handles + post-event key rotation.",
   "live": "https://banker-web-beryl.vercel.app",
   "repo": "https://github.com/Abhishek222983101/banker",
   "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
-  "programSlot": 535682182,
-  "programSha256": "a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4",
-  "verifier": { "command": "node --import tsx scripts/verify/verify-proofs.ts", "requiredChecks": 70, "lastResult": "70/70 required checks passed — ALL GOOD", "adminKeyRequired": false },
-  "liveIntegrations": ["Ephemeral Rollup", "Private ER / TEE", "Ephemeral Permissions", "MagicBlock VRF", "Pricing Oracle", "eSPL / test USDC", "Magic Router", "Payments API", "client_tick timeout", "emergency recovery"],
-  "demoFilm": { "path": "docs/demo/banker-demo.mp4", "mirror": "apps/web/public/demo/banker-demo.mp4", "durationSec": 97.5, "voiceover": true, "captions": true, "score": true, "source": "video/" },
-  "judgeDossier": { "livePage": "/judges", "folder": "judge/", "manifest": "judge/manifest.json", "guide": "JUDGE-GUIDE.md", "prompt": "JUDGE-PROMPT.md" },
+  "programSlot": 535770992,
+  "programSha256": "b77cef8b782f94082c5944aa3f9fff3398f3744e5c5066df51cff583aeed89d8",
+  "verifier": {
+    "command": "node --import tsx scripts/verify/verify-proofs.ts",
+    "requiredChecks": 74,
+    "lastResult": "74/74 required checks passed \u2014 ALL GOOD",
+    "adminKeyRequired": false
+  },
+  "liveIntegrations": [
+    "Ephemeral Rollup",
+    "Private ER / TEE",
+    "Ephemeral Permissions",
+    "MagicBlock VRF",
+    "Pricing Oracle",
+    "eSPL / test USDC",
+    "Magic Actions",
+    "Magic Router",
+    "Payments API",
+    "client_tick timeout",
+    "emergency recovery"
+  ],
+  "demoFilm": {
+    "path": "docs/demo/banker-demo.mp4",
+    "mirror": "apps/web/public/demo/banker-demo.mp4",
+    "durationSec": 97.9,
+    "voiceover": true,
+    "captions": true,
+    "score": true,
+    "source": "video/"
+  },
+  "judgeDossier": {
+    "livePage": "/judges",
+    "folder": "judge/",
+    "manifest": "judge/manifest.json",
+    "guide": "JUDGE-GUIDE.md",
+    "prompt": "JUDGE-PROMPT.md"
+  },
   "evidence": {
     "canonical": "docs/evidence/e2e-core.json",
     "privacyProbe": "docs/evidence/web-flow-and-privacy.json",
@@ -19,10 +50,27 @@
     "luckyWin": "docs/evidence/prod-lucky-win.json",
     "localUiRetest": "docs/evidence/local-episode-17-ui-e2e.json",
     "deploy": "docs/evidence/final-deploy.json",
-    "unitTests": "docs/evidence/unit-tests.txt"
+    "unitTests": "docs/evidence/unit-tests.txt",
+    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json"
   },
-  "latestRuns": { "episode007": "canonical TAKE + audience", "episode011": "privacy probe", "episode013": "production TAKE + timeout", "episode015": "recorded demo", "episode016": "lucky-case win", "episode017": "local UI retest", "episode018": "local UI retest after hero/story upgrade" },
-  "ownerActions": ["Build portal login (wallet + Telegram/OTP)", "Fill real X/Telegram/team handles and submit SUBMISSION-FINAL.md", "Save confirmation screenshot", "Rotate devnet admin/faucet/mint keys after event; extra 13 SOL key untouched/exposed"],
+  "latestRuns": {
+    "episode007": "canonical TAKE + audience",
+    "episode011": "privacy probe",
+    "episode013": "production TAKE + timeout",
+    "episode015": "recorded demo",
+    "episode016": "lucky-case win",
+    "episode017": "local UI retest",
+    "episode018": "local UI retest after hero/story upgrade",
+    "episode019": "local UI flow retest (source-4 fallback)",
+    "episode020": "fallback source-4 receipt verified",
+    "episode021": "Magic Actions + commit_and_undelegate live (source 1 receipt + 3 undelegations)"
+  },
+  "ownerActions": [
+    "Build portal login (wallet + Telegram/OTP)",
+    "Fill real X/Telegram/team handles and submit SUBMISSION-FINAL.md",
+    "Save confirmation screenshot",
+    "Rotate devnet admin/faucet/mint keys after event; extra 13 SOL key untouched/exposed"
+  ],
   "handoff_ready": true,
   "last_updated": "2026-12-22T05:50:00Z"
 }

@@ -9,7 +9,7 @@ This is the paper version of the in-app **[Judge verification room](https://bank
 - **Proof wall:** https://banker-web-beryl.vercel.app/proofs
 - **Rules & scope:** https://banker-web-beryl.vercel.app/rules
 - **Repo:** https://github.com/Abhishek222983101/banker
-- **Demo film (97s, voiced + captioned):** https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`)
+- **Demo film (98s, voiced + captioned):** https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`)
 - **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`
 - **Copy-paste reviewer prompt:** [`JUDGE-PROMPT.md`](JUDGE-PROMPT.md)
 
@@ -29,13 +29,14 @@ This public verifier needs **no admin key and sends no write transaction**. It c
 5. Episode 007 base receipt fields match evidence: outcome 1, payout `10,270,522`, bonus paid, 6 predictions / 4 correct, source 4.
 6. Privacy probe JSON: outsider reads `CaseBook = null`, `PredictionBox = null`, public Episode readable while live; both books readable after finalize; episode 011 payout `40,705,839` + bonus.
 7. Onchain receipts for episodes 011, 013, 015, 016, 017 match recorded evidence; lucky-case episode 016 is outcome 2 / payoutKind 2.
-8. Demo video copies are byte-identical and present; offer math vectors match the program (curve 6→96% … 2→60%); Rust test capture shows 7 passed / 0 failed.
-9. Production `/api/health` matches program/authority; **`/api/router`** returns live Magic Router route discovery; **`/api/payments`** returns Payments API health + HouseVault delegation check pinned to the TEE validator.
+8. **Magic Actions (episode 021):** base action tx `B6K1ngJy…` is confirmed; receipt has outcome 1, payout `31,534,353`, source `1`, `0.05` SOL bonus paid; Episode, CaseBook and PredictionBox are owned by the program on base (undelegated).
+9. Demo video copies are byte-identical and present; offer math vectors match the program (curve 6→96% … 2→60%); Rust test capture shows 7 passed / 0 failed.
+10. Production `/api/health` matches program/authority; **`/api/router`** returns live Magic Router route discovery; **`/api/payments`** returns Payments API health + HouseVault delegation check pinned to the TEE validator.
 
-Expected tail (last run: **70/70** required checks):
+Expected tail (last run: **74/74** required checks):
 
 ```
-70/70 required checks passed — ALL GOOD
+74/74 required checks passed — ALL GOOD
 ```
 
 Other gates:
@@ -59,25 +60,26 @@ node --import tsx scripts/e2e/web-evidence.ts         # needs apps/web dev serve
 | MagicBlock product | Live job in BANKER | Evidence |
 |---|---|---|
 | **Ephemeral Rollup** | Live loop: offers, choices, reveals, predictions, payout | ER signatures in episode 007 + local/prod runs |
-| **Private ER / TEE** | Executes sealed CaseBook + PredictionBox inside the TEE | episodes 007–018 on TEE validator `MTEW…xzo` |
+| **Private ER / TEE** | Executes sealed CaseBook + PredictionBox inside the TEE | episodes 007–021 on TEE validator `MTEW…xzo` |
 | **Ephemeral Permissions (PER)** | Private no-member CaseBook/PredictionBox; public flip at finalize | episode 011 probe: `docs/evidence/web-flow-and-privacy.json` |
 | **MagicBlock VRF** | ER request + callback shuffle cases; nonce recorded | episode 007 deal callback + receipt nonce |
 | **Pricing Oracle** | Pinned Pyth Lazer SOL/USD; owner/freshness/bounds/exponent; deterministic offer | `/rules#formula`; Rust test vector from episode 007 |
 | **eSPL / test USDC** | Program HouseVault payout once on ER; `payout_paid` guard | receipts + ER finalize sigs; test-only value |
+| **Magic Actions** | `finalize` schedules `commit_and_undelegate` with a post-undelegate `record_episode` action; base tx undelegates all 3 accounts, writes receipt (`source 1`) + bonus | episode 021 action tx `B6K1ngJy…`, `docs/evidence/magic-action-episode-21.json` |
 | **Magic Router** | Live JSON-RPC `getRoutes` + `getDelegationStatus` discovery | `/api/router`; live stack panel in `/judges` |
 | **Payments API** | Live health, balance + delegation check for HouseVault on `devnet-private` | `/api/payments`; live stack panel in `/judges` |
 
-Also verified in the show: permissionless `client_tick` timeout fallback, operator emergency `admin_cancel_episode` recovery, two terminal payout paths (TAKE offer + lucky-case win), 7 Rust consistency tests, local + production browser E2E.
+Also verified in the show: Magic Actions + commit_and_undelegate (episode 021, source-1 base receipt + three undelegations), permissionless `client_tick` timeout fallback, operator emergency `admin_cancel_episode` recovery, two terminal payout paths (TAKE offer + lucky-case win), 7 Rust consistency tests, local + production browser E2E.
 
 ## 3. Criteria → proof map
 
 | Criterion | What we built | How to verify |
 |---|---|---|
 | **Creativity** | Live onchain game-show format: TEE-sealed cases, Banker = live market formula, free audience predictions, original branding | `/` replay + `/rules` |
-| **Technical depth** | Load-bearing MagicBlock stack + timeout fallback + emergency cancel + negative tests + unit tests + 68→70-check verifier | verifier script + `PROOFS.md` + stack table |
+| **Technical depth** | Load-bearing MagicBlock stack + Magic Actions/commit-undelegate + timeout fallback + emergency cancel + negative tests + unit tests + 74-check verifier | verifier script + `PROOFS.md` + stack table |
 | **Showcase / demo** | Daylight studio shell + deep baize/brass stage; captioned demo from a real production run | `/demo/banker-demo.mp4`; `/episode/15` |
 | **Product & business** | Repeatable live show, locked sponsor liability, public receipts, free audience league surface; free entry, test value only | README business section; `/rules`; `/episode/16` |
-| **Actually works** | Fresh production no-wallet runs: TAKE episodes 013/015; lucky-case path 016; timeout tick; 390/1440 checks | `/episode/13`, `/episode/15`, `/episode/16`; `docs/evidence/prod-*.json` |
+| **Actually works** | Fresh production no-wallet runs: TAKE episodes 013/015; lucky-case path 016; timeout tick; Magic Action `finalize` ep 021; 390/1440 checks | `/episode/13`, `/episode/15`, `/episode/16`, `/episode/21`; `docs/evidence/prod-*.json`, `docs/evidence/magic-action-episode-21.json` |
 | **Trust & clarity** | Base txs vs ER sigs labelled; privacy outsider-read proof; devnet test-value boundaries; no fake badges | `PROOFS.md`, `/proofs`, `/rules` |
 
 ## 4. Evidence index
@@ -90,9 +92,10 @@ Also verified in the show: permissionless `client_tick` timeout fallback, operat
 | Production runs 013/015/016 receipts + base signatures | `docs/evidence/prod-episodes.json` |
 | Production lucky-case win path (episode 016) | `docs/evidence/prod-lucky-win.json` |
 | Local browser E2E re-test (episode 017, 11 tx rows, 0 console errors) | `docs/evidence/local-episode-17-ui-e2e.json` |
+| Magic Actions + commit/undelegate run (episode 021, source 1 base receipt + 3 undelegations) | `docs/evidence/magic-action-episode-21.json` |
 | Final deploy slot + binary SHA-256 | `docs/evidence/final-deploy.json` |
 | Rust unit tests (7 passed) | `docs/evidence/unit-tests.txt` |
-| Demo film (97s, voiced + captioned) | `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; source `video/` |
+| Demo film (98s, voiced + captioned) | `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; source `video/` |
 | Proof index / reproduction | `PROOFS.md` |
 | Pilot scope / trust notes | `LIMITS.md` |
 | Exact as-built architecture, APIs, deployment fixes | `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` |
@@ -107,11 +110,12 @@ Also verified in the show: permissionless `client_tick` timeout fallback, operat
 - **Episode 015 (production demo recording):** audience OPEN prediction landed (1 sealed / 1 correct); contestant OPEN → next offer → TAKE `$28.50`; bonus paid; base receipt `5cSoLbNt…`.
 - **Episode 016 (production lucky-case path):** lucky case 6 held; cases 1–5 opened across all five offers ($40.31 → $35.98 → $24.30 → $10.56 → $4.83); final non-lucky open triggers outcome 2 / payout kind 2; payout `$3.16` + bonus.
 - **Episode 017 (local browser E2E after judge/footer update):** fresh burner; mobile audience prediction; OPEN case 2; round-2 TAKE `$34.90`; ER payout + base receipt + bonus; 11 tx rows, 0 console errors.
+- **Episode 021 (Magic Actions live run):** offer `$39.93` → OPEN case 1 → round-2 offer `$31.53` → TAKE. TEE `finalize` paid test USDC, flipped both books public, scheduled `commit_and_undelegate` with post-undelegate `RecordEpisode`; base action tx `B6K1ngJy…` processed all three undelegations and wrote receipt `source 1` + `0.05` SOL bonus. No admin fallback transaction; all three accounts back under program ownership on base.
 
 ## 6. Trust notes
 
 - **TEE privacy** is hardware operator trust + PER enforcement, not ZK; the operator admin key cannot edit hidden cases, change the offer formula, make the contestant's move, or pay arbitrary amounts.
-- **Base receipt** is written after ER finalize by the program authority (`settlement_source = 4`) and pays the 0.05 SOL bonus. ER payout and permission flips are ER signatures confirmed via TEE RPC.
+- **Base receipt** is written automatically by the post-undelegate Magic Action (`settlement_source = 1`, episode 021), which also undelegates Episode/CaseBook/PredictionBox and pays the 0.05 SOL bonus. `admin_finalize_episode` (`source 4`) is fallback for older episodes/recoveries. ER payout and permission flips are ER signatures confirmed via TEE RPC.
 - **Devnet only, free entry, no paid chance, test USDC + devnet SOL bonus have no cash value.** No TV format affiliation.
 - Full scope: `LIMITS.md`.
 

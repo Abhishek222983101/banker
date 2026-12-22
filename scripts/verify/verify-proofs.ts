@@ -11,7 +11,7 @@ import path from "node:path";
 import { Connection, PublicKey } from "@solana/web3.js";
 import {
   PROGRAM_ID, ROOT, BASE_RPC, SOL_USD_FEED, TEE_VALIDATOR, CASES,
-  housePda, receiptPda, decodeAccount, toBigInt, loadConfig,
+  housePda, receiptPda, episodePda, casebookPda, predictionPda, decodeAccount, toBigInt, loadConfig,
 } from "../lib/chain.ts";
 
 type Check = { ok: boolean; name: string; detail: string; required: boolean };
@@ -34,6 +34,7 @@ const REQUIRED_FILES = [
   "docs/evidence/prod-episodes.json",
   "docs/evidence/prod-lucky-win.json",
   "docs/evidence/local-episode-17-ui-e2e.json",
+  "docs/evidence/magic-action-episode-21.json",
   "docs/evidence/unit-tests.txt",
   "docs/demo/banker-demo.mp4",
   "apps/web/public/demo/banker-demo.mp4",
@@ -141,6 +142,26 @@ async function main() {
     const r = decodeAccount("EpisodeReceipt", r17.data);
     check(Number(r.outcome) === 1 && toBigInt(r.payout_amount).toString() === String(local17.receipt.payoutAmount) && Boolean(r.bonus_paid) === true && Number(r.settlement_source) === 4, "episode 017 local UI re-test receipt matches evidence", `outcome ${r.outcome}, payout ${toBigInt(r.payout_amount)}, bonus ${r.bonus_paid}, source ${r.settlement_source}`);
   } else check(false, "episode 017 local UI re-test receipt exists on base", "missing");
+
+  // ---- Magic Actions + commit/undelegate (episode 021) ----
+  const magic = readJson("docs/evidence/magic-action-episode-21.json");
+  const actionSt = (await base.getSignatureStatuses([magic.signatures.baseAction], { searchTransactionHistory: true })).value[0];
+  check(Boolean(actionSt) && !actionSt?.err && (actionSt?.confirmationStatus === "confirmed" || actionSt?.confirmationStatus === "finalized"),
+    "Magic Action base tx confirmed (episode 021 commit_and_undelegate + RecordEpisode)",
+    `${short(magic.signatures.baseAction, 8)} · ${actionSt?.confirmationStatus ?? "missing"}${actionSt?.err ? " · ERR" : ""}`);
+  const r21Info = await base.getAccountInfo(receiptPda(21n), "confirmed");
+  if (r21Info) {
+    const r = decodeAccount("EpisodeReceipt", r21Info.data);
+    check(Number(r.outcome) === 1 && toBigInt(r.payout_amount).toString() === String(magic.receipt.payoutAmount) && Boolean(r.bonus_paid) === true && Number(r.settlement_source) === 1,
+      "episode 021 receipt written by Magic Action (source 1) + 0.05 SOL bonus",
+      `outcome ${r.outcome}, payout ${toBigInt(r.payout_amount)}, bonus ${r.bonus_paid}, source ${r.settlement_source}`);
+  } else check(false, "episode 021 Magic Action receipt exists on base", "missing");
+  const undelegated = await Promise.all([
+    base.getAccountInfo(episodePda(21n), "confirmed"), base.getAccountInfo(casebookPda(21n), "confirmed"), base.getAccountInfo(predictionPda(21n), "confirmed"),
+  ]);
+  check(undelegated.every((a) => a?.owner.toBase58() === PROGRAM_ID.toBase58()),
+    "episode 021 Episode/CaseBook/PredictionBox undelegated to program on base",
+    undelegated.map((a) => a?.owner.toBase58().slice(0, 8) ?? "missing").join(" / "));
 
   // ---- Stable hash checks for evidence + video ----
   const demoA = sha256(fs.readFileSync(path.join(ROOT, "docs/demo/banker-demo.mp4")));

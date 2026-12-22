@@ -103,7 +103,7 @@ export function SiteFooter() {
           <span className="chip on-stage"><span className="dot" />DEVNET PILOT</span>
           <span>PROGRAM <b>{PROGRAM_SHORT.slice(0, 8)}…{PROGRAM_SHORT.slice(-5)}</b></span>
           <span><b>FREE ENTRY</b> · SPONSOR-FUNDED TEST-USDC PRIZES · NO CASH VALUE</span>
-          <span className="footer-status-right">SLOT <b>535682182</b> · 7 RUST TESTS · PROOFS ON REPO</span>
+          <span className="footer-status-right">SLOT <b>535770992</b> · 7 RUST TESTS · 74 CHECKS</span>
         </div>
 
         <div className="footer-note">

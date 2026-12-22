@@ -12,14 +12,15 @@
     "demo": "https://banker-web-beryl.vercel.app/demo/banker-demo.mp4",
     "repo": "https://github.com/Abhishek222983101/banker",
     "judgeGuide": "https://github.com/Abhishek222983101/banker/blob/master/JUDGE-GUIDE.md",
-    "reviewerPrompt": "https://github.com/Abhishek222983101/banker/blob/master/JUDGE-PROMPT.md"
+    "reviewerPrompt": "https://github.com/Abhishek222983101/banker/blob/master/JUDGE-PROMPT.md",
+    "judgeDossier": "https://github.com/Abhishek222983101/banker/tree/master/judge"
   },
   "program": {
     "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
     "programData": "4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ",
     "authority": "HuHZuySqKNeHcBCUajcgBvdYdjWjtubJFA3iJr1j1c3P",
-    "deploySlot": 535682182,
-    "binarySha256": "a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4",
+    "deploySlot": 535770992,
+    "binarySha256": "b77cef8b782f94082c5944aa3f9fff3398f3744e5c5066df51cff583aeed89d8",
     "testUsdcMint": "82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc",
     "house": "5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S",
     "houseVault": "GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf",
@@ -72,6 +73,12 @@
       "proof": "docs/evidence/prod-episodes.json"
     },
     {
+      "product": "Magic Actions",
+      "status": "verified",
+      "job": "finalize schedules commit_and_undelegate + post-undelegate record_episode; base tx undelegates 3 accounts, writes receipt source 1 + 0.05 SOL bonus",
+      "proof": "docs/evidence/magic-action-episode-21.json"
+    },
+    {
       "product": "Magic Router",
       "status": "verified",
       "job": "live JSON-RPC getRoutes + getDelegationStatus discovery",
@@ -107,12 +114,13 @@
     "demoVideo": "docs/demo/banker-demo.mp4",
     "demoVideoMirror": "apps/web/public/demo/banker-demo.mp4",
     "videoSource": "video/README.md",
-    "localUiRetestHero": "docs/evidence/local-episode-18-ui-e2e.json"
+    "localUiRetestHero": "docs/evidence/local-episode-18-ui-e2e.json",
+    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json"
   },
   "verification": {
     "command": "node --import tsx scripts/verify/verify-proofs.ts",
-    "requiredChecks": 70,
-    "lastResult": "70/70 required checks passed \u2014 ALL GOOD",
+    "requiredChecks": 74,
+    "lastResult": "74/74 required checks passed \u2014 ALL GOOD",
     "requiresAdminKey": false,
     "writesTransactions": false,
     "otherCommands": [
@@ -181,6 +189,18 @@
       "audiencePredictions": 1,
       "audienceCorrect": 1,
       "bonusPaid": true
+    },
+    "episode021": {
+      "path": "Magic Actions + commit_and_undelegate (TAKE offer)",
+      "payoutMicroUsdc": 31534353,
+      "receiptSource": 1,
+      "bonusPaid": true,
+      "undelegatedAccounts": [
+        "episode",
+        "casebook",
+        "predictionBox"
+      ],
+      "baseActionSig": "B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu"
     }
   },
   "ownerOnlyRemaining": [

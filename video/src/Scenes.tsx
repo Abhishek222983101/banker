@@ -256,8 +256,8 @@ export const SceneD1: React.FC = () => {
       <div style={{ position: "absolute", left: 106, top: 190, width: 680 }}>
         <Fade from={lstart("D1") - 8}><Label>07 · SETTLEMENT</Label></Fade>
         <Fade from={lstart("D1")} y={26}><Serif size={122}>One payout. Every case public.</Serif></Fade>
-        <Fade from={wf("D1", "test") - 6}><Sans size={31} color={C.mute} style={{ marginTop: 28, display: "block" }}>Test USDC pays once on the rollup. Finalize flips both private books public, then writes the base receipt and the champion bonus.</Sans></Fade>
-        <Fade from={lstart("D1") + 30}><div style={{ display: "flex", gap: 10, marginTop: 26 }}><Chip kind="good"><Dot color={C.good} /> PAID · eSPL</Chip><Chip>0.05 SOL BONUS</Chip><Chip>ALL 6 PUBLIC</Chip></div></Fade>
+        <Fade from={wf("D1", "test") - 6}><Sans size={31} color={C.mute} style={{ marginTop: 28, display: "block" }}>Test USDC pays once on the rollup. Finalize flips both books public, then commits + undelegates with a Magic Action that writes the base receipt and champion bonus.</Sans></Fade>
+        <Fade from={lstart("D1") + 30}><div style={{ display: "flex", gap: 10, marginTop: 26, flexWrap: "wrap" }}><Chip kind="good"><Dot color={C.good} /> PAID · eSPL</Chip><Chip>MAGIC ACTION · SOURCE 1</Chip><Chip>0.05 SOL BONUS</Chip><Chip>ALL 6 PUBLIC</Chip></div></Fade>
       </div>
       <BrowserFrame src="shots/live-result.png" x={760} y={138} w={1070} h={590} from={lstart("D1") - 16} label="banker-web-beryl.vercel.app/episode/18" />
       <div style={{ position: "absolute", right: 128, top: 110, opacity: p, transform: `rotate(${-8 + 3 * p}deg) scale(${1.5 - 0.5 * p})` }}>
@@ -276,7 +276,7 @@ export const SceneD2: React.FC = () => {
       <div style={{ position: "absolute", left: 106, top: 185, width: 650 }}>
         <Fade from={lstart("D2") - 8}><Label>08 · VERIFY, DON&apos;T TRUST</Label></Fade>
         <Fade from={lstart("D2")} y={26}><Serif size={114}>Every claim has a receipt.</Serif></Fade>
-        <Fade from={wf("D2", "one") - 6}><Sans size={29} color={C.mute} style={{ marginTop: 30, display: "block" }}>Magic Router finds the rollup routes. Payments API confirms the vault. And one public verifier re-checks the whole build — no admin key required.</Sans></Fade>
+        <Fade from={wf("D2", "one") - 6}><Sans size={29} color={C.mute} style={{ marginTop: 30, display: "block" }}>Magic Actions settle the receipt. Magic Router finds the rollup routes. Payments API confirms the vault. And one public verifier re-checks the whole build — no admin key required.</Sans></Fade>
       </div>
       <Fade from={lstart("D2") - 2} style={{ position: "absolute", right: 110, top: 160, width: 1000 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
@@ -299,12 +299,12 @@ export const SceneD2: React.FC = () => {
           <MiniCard style={{ marginTop: 20, background: C.stage, color: C.cream, borderColor: C.stageHair2, padding: "26px 30px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <Mono size={17} color={C.stageMuted}>PUBLIC PROOF VERIFIER · NO ADMIN KEY · NO WRITES</Mono>
-              <div style={{ fontFamily: F.sans, fontWeight: 600, fontSize: 58, letterSpacing: "-0.03em", marginTop: 6, color: C.cream }}>70 / 70 <span style={{ fontSize: 24, fontWeight: 500, color: C.brassStrong, fontFamily: F.mono }}>CHECKS PASSED</span></div>
+              <div style={{ fontFamily: F.sans, fontWeight: 600, fontSize: 58, letterSpacing: "-0.03em", marginTop: 6, color: C.cream }}>74 / 74 <span style={{ fontSize: 24, fontWeight: 500, color: C.brassStrong, fontFamily: F.mono }}>CHECKS PASSED</span></div>
             </div>
             <div style={{ width: 76, height: 76, borderRadius: 99, border: `3px solid ${C.good}`, display: "grid", placeItems: "center", color: "#8fe2b6", fontSize: 42 }}>✓</div>
           </MiniCard>
         </Fade>
-        <Fade from={wf("D2", "receipts") - 8}><div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}><Chip>PROGRAM HASH</Chip><Chip>RECEIPTS 7 · 11 · 13 · 15 · 16 · 17</Chip><Chip>PRIVACY PROBE</Chip><Chip>RUST TESTS 7/7</Chip><Chip>PRODUCTION HEALTH</Chip></div></Fade>
+        <Fade from={wf("D2", "receipts") - 8}><div style={{ display: "flex", gap: 10, marginTop: 18, flexWrap: "wrap" }}><Chip>PROGRAM HASH</Chip><Chip>MAGIC ACTION · EP 021</Chip><Chip>RECEIPTS 7 · 11 · 13 · 15 · 16 · 17 · 21</Chip><Chip>PRIVACY PROBE</Chip><Chip>RUST TESTS 7/7</Chip><Chip>PRODUCTION HEALTH</Chip></div></Fade>
       </Fade>
     </AbsoluteFill>
   );

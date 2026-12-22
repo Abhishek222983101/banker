@@ -15,7 +15,7 @@ use ephemeral_rollups_sdk::consts::{
     EPHEMERAL_VAULT_ID, ESPL_TOKEN_PROGRAM_ID, MAGIC_PROGRAM_ID, PERMISSION_PROGRAM_ID,
 };
 use ephemeral_rollups_sdk::cpi::DelegateConfig;
-use ephemeral_rollups_sdk::ephem::CallHandler;
+use ephemeral_rollups_sdk::ephem::{CallHandler, MagicIntentBundleBuilder};
 use ephemeral_rollups_sdk::pda::ephemeral_balance_pda_from_payer;
 use ephemeral_rollups_sdk::vrf::{
     self,
@@ -528,13 +528,59 @@ pub mod banker {
         }
         episode.revealed_mask = 0b111111;
         let ep_id = episode.episode_id;
+        let contestant_key = episode.contestant;
+        let episode_key = ctx.accounts.episode.key();
+
+        // Anchor defers Account serialization until instruction exit, but the Magic
+        // commit CPI below snapshots account data immediately and changes the account
+        // owner. Flush the mutated Episode to account data first so the commit includes
+        // the final state and Anchor's post-CPI owner check sees a matching payload.
+        {
+            let info = ctx.accounts.episode.to_account_info();
+            let mut data = info.try_borrow_mut_data()?;
+            let dst: &mut [u8] = &mut data;
+            let mut writer = anchor_lang::__private::BpfWriter::new(dst);
+            anchor_lang::AccountSerialize::try_serialize(&*ctx.accounts.episode, &mut writer)?;
+        }
 
         flip_permissions_public(&ctx)?;
 
+        // Commit the show state back to base and undelegate all three accounts. The
+        // post-undelegate Magic Action writes the base receipt + champion bonus once;
+        // admin_finalize_episode remains the permissionless-to-invoke fallback.
         let ep_bytes = ep_id.to_le_bytes();
         let (receipt_key, _) = Pubkey::find_program_address(&[RECEIPT_SEED, &ep_bytes], &crate::ID);
         let (house_pda_key, _) = Pubkey::find_program_address(&[HOUSE_SEED], &crate::ID);
         let (bonus_key, _) = Pubkey::find_program_address(&[BONUS_SEED], &crate::ID);
+        let instruction_data = anchor_lang::InstructionData::data(&crate::instruction::RecordEpisode { episode_id: ep_id });
+        let mut action_authority = ctx.accounts.action_authority.to_account_info();
+        action_authority.is_signer = true;
+        let action = CallHandler {
+            destination_program: crate::ID,
+            accounts: vec![
+                ShortAccountMeta { pubkey: receipt_key.to_bytes().into(), is_writable: true },
+                ShortAccountMeta { pubkey: house_pda_key.to_bytes().into(), is_writable: true },
+                ShortAccountMeta { pubkey: bonus_key.to_bytes().into(), is_writable: true },
+                ShortAccountMeta { pubkey: episode_key.to_bytes().into(), is_writable: false },
+                ShortAccountMeta { pubkey: contestant_key.to_bytes().into(), is_writable: true },
+            ],
+            args: ActionArgs::new(instruction_data),
+            escrow_authority: action_authority,
+            compute_units: 200_000,
+        };
+        let authority_seeds: &[&[u8]] = &[ACTION_AUTHORITY_SEED, &[ctx.bumps.action_authority]];
+        MagicIntentBundleBuilder::new(
+            ctx.accounts.payer.to_account_info(),
+            ctx.accounts.magic_context.to_account_info(),
+            ctx.accounts.magic_program.to_account_info(),
+        )
+        .commit_and_undelegate(&[
+            ctx.accounts.episode.to_account_info(),
+            ctx.accounts.case_book.to_account_info(),
+            ctx.accounts.prediction_box.to_account_info(),
+        ])
+        .add_post_undelegate_actions([action])
+        .build_and_invoke_signed(&[authority_seeds])?;
         Ok(())
     }
 
@@ -591,7 +637,7 @@ pub mod banker {
         require_eq!(episode.episode_id, episode_id, BankerError::InvalidEpisodeId);
         require!(episode.payout_paid && episode.phase == PHASE_FINALIZED, BankerError::InvalidPhase);
         require_keys_eq!(ctx.accounts.contestant.key(), episode.contestant, BankerError::InvalidContestant);
-        require_keys_eq!(ctx.accounts.escrow_auth.key(), ctx.accounts.house.authority, BankerError::InvalidActionAuthority);
+        require_keys_eq!(ctx.accounts.escrow_auth.key(), action_authority_pda(), BankerError::InvalidActionAuthority);
         if receipt.outcome != 0 {
             return Ok(());
         }
@@ -1341,8 +1387,12 @@ pub struct FinalizeCtx<'info> {
     /// CHECK: Permission program.
     #[account(address = PERMISSION_PROGRAM_ID)]
     pub permission_program: UncheckedAccount<'info>,
-    /// CHECK: action authority PDA (escrow authority for post-commit action); key checked in handler.
+    /// CHECK: action authority PDA (escrow authority for post-commit action); verified via seeds.
+    #[account(seeds = [ACTION_AUTHORITY_SEED], bump)]
     pub action_authority: UncheckedAccount<'info>,
+    /// CHECK: destination program for the post-undelegate Magic Action; must be this program.
+    #[account(address = crate::ID)]
+    pub program_id: UncheckedAccount<'info>,
 }
 
 #[commit]
@@ -1399,7 +1449,8 @@ pub struct RecordEpisodeBase<'info> {
     /// CHECK: must be this program.
     #[account(address = crate::ID)]
     pub source_program: UncheckedAccount<'info>,
-    /// CHECK: escrow authority wallet; must equal house.authority (checked in handler).
+    /// CHECK: dedicated action-authority PDA; verified via seeds and escrow derivation.
+    #[account(seeds = [ACTION_AUTHORITY_SEED], bump)]
     pub escrow_auth: UncheckedAccount<'info>,
     /// CHECK: escrow signer derived from escrow authority; only post-commit dispatch signs.
     #[account(signer, address = ephemeral_balance_pda_from_payer(&escrow_auth.key(), ACTION_ESCROW_INDEX))]

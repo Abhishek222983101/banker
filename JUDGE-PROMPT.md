@@ -16,8 +16,8 @@ RULES
 TASK 1 — one-command public verifier
 1. Run `pnpm install` if needed.
 2. Run `node --import tsx scripts/verify/verify-proofs.ts`.
-3. Confirm all required checks pass (70 at last deployed run). Investigate any FAIL and report exact output.
-4. Open `scripts/verify/verify-proofs.ts` and confirm it actually reads devnet RPC, hashes onchain program bytes, checks base transaction confirmations/receipts, checks privacy JSON, offer vectors, unit tests, production health, live Magic Router routes and live Payments API balance/delegation.
+3. Confirm all required checks pass (74 at last deployed run). Investigate any FAIL and report exact output.
+4. Open `scripts/verify/verify-proofs.ts` and confirm it actually reads devnet RPC, hashes onchain program bytes, checks base transaction confirmations/receipts, checks privacy JSON, the episode-021 Magic Action base tx/receipt/undelegations, offer vectors, unit tests, production health, live Magic Router routes and live Payments API balance/delegation.
 
 TASK 2 — build/test gates
 5. Run `cd programs/banker && cargo test --color never`. Confirm 7 passed / 0 failed.
@@ -29,13 +29,13 @@ TASK 3 — onchain truth
    - Program `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`
    - ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ` — hash bytes 45.. vs `docs/evidence/final-deploy.json`
    - House `5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S` — authority, mint `82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc`, feed `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu`, factor array `[6000,7200,8200,9000,9600]`, bonus `50,000,000` lamports
-   - Base receipt PDAs for episodes 7, 11, 13, 15, 16, 17 — outcomes/payouts match evidence JSONs
+   - Base receipt PDAs for episodes 7, 11, 13, 15, 16, 17, 21 — outcomes/payouts/sources match evidence JSONs; episode 21 receipt source is `1`
    - All 7 canonical episode-007 base signatures in `apps/web/src/data/proofs.json` are confirmed and error-free.
-9. Confirm base receipts use `settlement_source = 4`; ER signatures are labelled as rollup signatures confirmed via TEE RPC and are never linked as Solana base transactions.
+9. Confirm episode 021 was settled by a post-undelegate Magic Action: base tx `B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu` is confirmed, receipt `settlement_source = 1` + bonus paid, and base Episode/CaseBook/PredictionBox owners are the program (undelegated). Older receipts use `settlement_source = 4` fallback. ER signatures are labelled as rollup signatures confirmed via TEE RPC and are never linked as Solana base transactions.
 
 TASK 4 — MagicBlock stack verification
 10. Read `JUDGE-GUIDE.md`, `/judges`, `/proofs`, `apps/web/src/app/rules/page.tsx`, `apps/web/src/app/proofs/page.tsx`, `apps/web/src/app/judges/page.tsx`.
-11. Verify each live stack row: Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle, eSPL, Magic Router, Payments API. Check `/api/router` returns live `getRoutes` data from `devnet-router.magicblock.app` and `/api/payments` returns health + HouseVault delegation pinned to TEE validator `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo` from `payments.magicblock.app`. Flag any row not supported by a real endpoint/evidence file.
+11. Verify each live stack row: Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle, eSPL, Magic Actions, Magic Router, Payments API. Check `/api/router` returns live `getRoutes` data from `devnet-router.magicblock.app` and `/api/payments` returns health + HouseVault delegation pinned to TEE validator `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo` from `payments.magicblock.app`. Flag any row not supported by a real endpoint/evidence file.
 12. Verify the offer formula/curve in `/rules` matches `make_offer` in `programs/banker/src/lib.rs`: factor array indexed by `remaining - 2`, so 6→9600, 5→9000, 4→8200, 3→7200, 2→6000 bps; offer = floor(EV × factor / 10000), capped at locked liability. Check episode 007 final vector: 17,117,537 × 6000 / 10,000 = 10,270,522.
 13. Confirm privacy evidence: fresh outsider reads CaseBook null and PredictionBox null while live; both readable after finalize; public Episode aggregate readable while live (`docs/evidence/web-flow-and-privacy.json`).
 

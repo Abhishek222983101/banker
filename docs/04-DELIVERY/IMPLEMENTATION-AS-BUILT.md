@@ -1,12 +1,12 @@
 ---
 doc: implementation-as-built
 status: final
-last_updated: 2026-12-22 05:50 UTC
+last_updated: 2026-12-22 06:50 UTC
 ---
 
 # IMPLEMENTATION AS BUILT — BANKER
 
-Authoritative summary of what shipped. Verify claims with `node --import tsx scripts/verify/verify-proofs.ts` (70/70 required checks, no admin key).
+Authoritative summary of what shipped. Verify claims with `node --import tsx scripts/verify/verify-proofs.ts` (74/74 required checks, no admin key).
 
 ## 1. Surfaces
 
@@ -16,16 +16,16 @@ Authoritative summary of what shipped. Verify claims with `node --import tsx scr
 | Play | `/play` | Free qualification, lucky case picker, one-click episode open via embedded burner + faucet. |
 | Live contestant | `/episode/[id]` | Live Private ER stage, countdown, hold-to-confirm TAKE, OPEN picker, auto offer/finalize/timeout tick, tx log, result ceremony. |
 | Audience | `/episode/[id]/watch` | Free sealed TAKE/OPEN prediction per round; settled slip and round-by-round correctness. |
-| Proof wall | `/proofs` | Canonical episode 007 base/ER evidence, privacy probe ep 011, Oracle/VRF/eSPL, scope/trust. |
-| Judge room | `/judges` | Live Magic Router + Payments API panels (`LiveStack`), 70-check verifier panel with copy buttons (`CopyableCommand`), criteria cards, live stack matrix, artifacts, failure-case tests. |
+| Proof wall | `/proofs` | Canonical episode 007 base/ER evidence, privacy probe ep 011, Magic Action episode 021, Oracle/VRF/eSPL, scope/trust. |
+| Judge room | `/judges` | Live Magic Router + Payments API panels (`LiveStack`), 74-check verifier panel with copy buttons (`CopyableCommand`), criteria cards, live stack matrix with Magic Actions, artifacts, failure-case tests. |
 | Rules | `/rules` | Format, catalog, actual curve, timeout/abort, audience, settlement, safe harbor. |
 | APIs | `/api/*` | health, current, session, faucet, episodes (GET/POST), episodes/[id], advance, choice, predict, finalize, router, payments. |
 | Judge dossier | `judge/` | README, manifest.json, EVIDENCE.md, ARCHITECTURE.md, PROMPT.md; live `/judges`; docs `JUDGE-GUIDE.md`/`JUDGE-PROMPT.md`. |
-| Demo film | `video/`, `docs/demo/banker-demo.mp4`, `/demo/banker-demo.mp4` | 97.5s voiced/captioned/scored Remotion film; storyboard in `video/README.md`. |
+| Demo film | `video/`, `docs/demo/banker-demo.mp4`, `/demo/banker-demo.mp4` | 97.9s voiced/captioned/scored Remotion film; storyboard in `video/README.md`. |
 
 ## 2. Stack
 
-- **Program:** Rust + Anchor **1.2.2**, `anchor-spl 1.2.2`, `ephemeral-rollups-sdk 0.20.2`, `pyth-solana-receiver-sdk 2.0.0`; AVM 1.2.2. Program ID `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`; ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`; slot `535682182`; hash `a9f9f6e7dfed7d30…`.
+- **Program:** Rust + Anchor **1.2.2**, `anchor-spl 1.2.2`, `ephemeral-rollups-sdk 0.20.2`, `pyth-solana-receiver-sdk 2.0.0`; AVM 1.2.2. Program ID `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`; ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`; slot `535770992`; hash `b77cef8b782f9408…`.
 - **Web:** Next.js **16.5.0** (App Router/Turbopack), React **19.3.1**, plain CSS tokens (`apps/web/src/app/globals.css`), **Instrument Serif + Instrument Sans + IBM Plex Mono** via `next/font/google`, lucide-react, sonner, fetch polling.
 - **Hosting:** Vercel project `banker-web` (`apps/web`, Node 22, `rpc-websockets@9.3.0` override, standalone npm lock). Secrets in Production env only.
 - **Video:** Remotion 4 + neural TTS voiceover + synthesized score/SFX; outputs −14 LUFS / −1 dBTP H.264/AAC.
@@ -36,7 +36,7 @@ Accounts: `House` (base-only singleton: authority, mint, oracle feed, max age, p
 
 Instructions (final IDL 22): init_house, open_episode, delegate_episode, delegate_case_book, delegate_prediction_box, activate_episode, init_permissions, start_show, deal_callback, make_offer, predict, contestant_choice, client_tick, finalize, abort_show, fund_house_vault, record_episode, settle_receipt, abort_refund, admin_finalize_episode, admin_cancel_episode, process_undelegation (SDK-generated). Debug instructions removed before final deploy.
 
-Flow: open → delegate accounts to TEE → activate (HouseVault coverage: locked liability + 0.10 USDC reserve) → init_permissions (private no-member) → start_show (VRF) → make_offer (Pyth Lazer SOL/USD + hidden book + curve) → audience predict + contestant_choice (TAKE/OPEN) or client_tick timeout → finalize (ER payout once + public book flip) → admin_finalize_episode (base receipt source 4 + 0.05 SOL bonus). Emergency abort_show + admin_cancel_episode.
+Flow: open → delegate accounts to TEE → activate (HouseVault coverage: locked liability + 0.10 USDC reserve) → init_permissions (private no-member) → start_show (VRF) → make_offer (Pyth Lazer SOL/USD + hidden book + curve) → audience predict + contestant_choice (TAKE/OPEN) or client_tick timeout → finalize (ER payout once + public book flip + flush mutated Episode data + `MagicIntentBundleBuilder::commit_and_undelegate` for Episode/CaseBook/PredictionBox + post-undelegate `record_episode` action bound to the action-authority PDA/escrow) → base committor transaction processes `ProcessUndelegation` for all three accounts then calls `RecordEpisode` (base receipt source 1 + 0.05 SOL bonus once). `admin_finalize_episode` (source 4) remains the operator fallback for older episodes or stripped/failed actions; `settle_receipt`/`abort_refund` fallbacks and emergency `abort_show` + `admin_cancel_episode` remain available.
 
 Constants: 6 cases (0.035/$5, 0.055/$8, 0.085/$12, 0.115/$16, 0.180/$24, 0.260/$35; caps sum 100 USDC); 5 offer rounds; 16 seats; 20s decision window; 90s VRF timeout; 8s grace; reserve 0.10 USDC. Offer: `value_i = min(floor(qty_lamports * price_raw / 1e11), cap_micro)`; `remaining_ev = sum over unopened cases`; `offer = floor(ev * factor_bps / 10000)`, clipped to locked liability. Factor array `[6000,7200,8200,9000,9600]` indexed by `remaining - 2` → 6:9600, 5:9000, 4:8200, 3:7200, 2:6000 bps (96%→60% as cases open).
 
@@ -44,7 +44,7 @@ Constants: 6 cases (0.035/$5, 0.055/$8, 0.085/$12, 0.115/$16, 0.180/$24, 0.260/$
 
 ## 4. Web/API
 
-`apps/web/src/lib/server/chain.ts`: config/IDL static imports; devnet base RPC (`https://rpc.magicblock.app/devnet`); TEE auth via SDK `getAuthToken` + nacl; admin/faucet keys from env JSON in prod or ignored local files; IDL instruction builder; sendTx (base status polling); sendEr (TEE, memo uniqueness, skipPreflight, status polling); burner HttpOnly cookie helpers; faucet queue + in-memory limits; `createEpisode` (custody, open, three delegations, activate with retry, init_permissions with 700k CU, start_show VRF); `advanceEpisode` (make_offer / client_tick + make_offer); `contestantChoice`/`predictFor` (ensure burner funded then TEE-sign as burner); `finalizeEpisode` (ER finalize 1.4M CU then base admin_finalize_episode); readEpisodeView merges Episode/Receipt + static ep7 + server/localStorage sigs; `readRouterStatus` (Magic Router JSON-RPC getRoutes + getDelegationStatus), `readPaymentsApiStatus` (Payments API /health + /v1/spl/balance on devnet-private).
+`apps/web/src/lib/server/chain.ts`: config/IDL static imports; devnet base RPC (`https://rpc.magicblock.app/devnet`); TEE auth via SDK `getAuthToken` + nacl; admin/faucet keys from env JSON in prod or ignored local files; IDL instruction builder; sendTx (base status polling); sendEr (TEE, memo uniqueness, skipPreflight, status polling); burner HttpOnly cookie helpers; faucet queue + in-memory limits; `createEpisode` (custody, open, three delegations, activate with retry, init_permissions with 700k CU, start_show VRF); `advanceEpisode` (make_offer / client_tick + make_offer); `contestantChoice`/`predictFor` (ensure burner funded then TEE-sign as burner); `finalizeEpisode` (ER finalize 1.4M CU with `program_id`, then polls the base receipt up to 15s for the post-undelegate Magic Action; uses `admin_finalize_episode` source 4 only if no source-1 receipt lands, and tolerates a delayed action race); `readEpisodeRawAny` reads Episode from TEE and falls back to base for undelegated episodes; `readEpisodeView` merges Episode/Receipt + static ep7 + server/localStorage sigs; `readRouterStatus` (Magic Router JSON-RPC getRoutes + getDelegationStatus), `readPaymentsApiStatus` (Payments API /health + /v1/spl/balance on devnet-private).
 
 Client auto-drive: EpisodeClient polls 1.2s; phase 4 → advance make_offer; deadline passed → advance client_tick; phase 7/8 → finalize; retries with 2.5s backoff; clock offset corrected; desktop stage keys + mobile decision dock; localStorage signature cache; friendly error mapping (6034 duplicate prediction, deadline, phase, audience full, etc.). `LiveStack` client fetches `/api/router` and `/api/payments` every 30s.
 
@@ -55,21 +55,22 @@ UI: Instrument Serif display, Instrument Sans UI, IBM Plex Mono data; light stud
 | Product | Job | Evidence |
 |---|---|---|
 | Ephemeral Rollup | Live loop, offers, moves, reveals, predictions, payout | ER sigs ep7; prod runs |
-| Private ER / TEE | Sealed CaseBook/PredictionBox execution | ep7–18 on TEE validator MTEW…xzo |
+| Private ER / TEE | Sealed CaseBook/PredictionBox execution | ep7–21 on TEE validator MTEW…xzo |
 | PER | No-member private accounts + public flip at finalize | privacy probe ep11 |
 | VRF | Shuffle + nonce | ep7 deal callback/receipt |
 | Pricing Oracle | Pinned Pyth Lazer SOL/USD, validation, deterministic offer | `/rules#formula`, unit tests |
 | eSPL/test USDC | HouseVault single payout on ER | receipts + ER finalize sigs |
+| Magic Actions | `finalize` schedules commit+undelegate with post-undelegate `record_episode`; base tx undelegates 3 accounts + writes receipt source 1 + pays bonus | `docs/evidence/magic-action-episode-21.json`; episode 021 action tx `B6K1ngJy…` |
 | Magic Router | Live route discovery + delegation probe | `/api/router`, `/judges#live-stack` |
 | Payments API | Live health/balance/delegation check on devnet-private | `/api/payments`, `/judges#live-stack` |
 | Timeout + recovery | permissionless client_tick; abort_show + admin_cancel_episode | ep9/ep10/ep13 |
 
 ## 6. Verification
 
-- `node --import tsx scripts/verify/verify-proofs.ts` → **70/70** required checks (onchain bytes hash, House constants, base confirmations, receipts 7/11/13/15/16/17, privacy JSON, lucky path, demo copy hashes, offer vectors, Rust capture, prod `/api/health`, `/api/router`, `/api/payments`).
+- `node --import tsx scripts/verify/verify-proofs.ts` → **74/74** required checks (onchain bytes hash, House constants, base confirmations, receipts 7/11/13/15/16/17, privacy JSON, episode 021 Magic Action base tx + source-1 receipt + three undelegated accounts, lucky path, demo copy hashes, offer vectors, Rust capture, prod `/api/health`, `/api/router`, `/api/payments`).
 - `cargo test` 7/7; `tsc --noEmit`; `next build`; Vercel prod build.
-- Production E2E episodes 013/015/016; local E2E 009/011/017/018; 0 console errors/no overflow desktop+mobile.
-- Demo film QA: 97.5s, −14.0 LUFS, peak −0.9 dBFS, 0 black frames, 0 silences >0.6s.
+- Production E2E episodes 013/015/016; local E2E 009/011/017/018/019/020/021; episode 021 verified Magic Actions live (source-1 receipt, no admin fallback) and episode 020 verified the source-4 fallback; 0 console errors/no overflow desktop+mobile.
+- Demo film QA: 97.9s, −14.0 LUFS, peak −0.9 dBFS, 0 black frames, 0 silences >0.6s.
 
 ## 7. Deployment notes
 

@@ -84,7 +84,7 @@ const VISUALS: Record<string, React.ReactNode> = {
       </div>
       <div className="mini-board">
         <div className="mini-row"><span>ER FINALIZE</span><b>payout once · books public</b></div>
-        <div className="mini-row"><span>BASE RECEIPT</span><b>outcome 1 · source 4</b></div>
+        <div className="mini-row"><span>BASE RECEIPT</span><b>Magic Action · source 1 · +0.05 SOL</b></div>
         <div className="mini-row"><span>CASES REVEALED</span><b>6 / 6</b></div>
       </div>
     </div>

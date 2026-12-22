@@ -13,14 +13,14 @@ BANKER is a live onchain game show on MagicBlock: six prize cases sealed inside 
 | Judge verification room | https://banker-web-beryl.vercel.app/judges |
 | Proof wall | https://banker-web-beryl.vercel.app/proofs |
 | Rules & scope | https://banker-web-beryl.vercel.app/rules |
-| Demo film (97s, voiceover + captions + score) | https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 · `docs/demo/banker-demo.mp4` |
+| Demo film (98s, voiceover + captions + score) | https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 · `docs/demo/banker-demo.mp4` |
 | Source repo | https://github.com/Abhishek222983101/banker |
-| Program (devnet) | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` · slot `535682182` · hash `a9f9f6e7dfed7d30…` |
+| Program (devnet) | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` · slot `535770992` · hash `b77cef8b782f9408…` |
 
 ## 90-second judge path
 
-1. **Watch the 97s film:** `/demo/banker-demo.mp4`.
-2. **Open `/judges`:** live Magic Router + Payments API panels, 70-check proof verifier, criteria map, evidence links.
+1. **Watch the 98s film:** `/demo/banker-demo.mp4`.
+2. **Open `/judges`:** live Magic Router + Payments API panels, 74-check proof verifier, Magic Actions evidence, criteria map, evidence links.
 3. **Open `/proofs`:** canonical episode 007 base txs + ER receipts, privacy probe, Oracle checks.
 4. **Read the one-command verifier** below and run it; no keys/writes.
 5. **Optional:** play `/play` in a fresh incognito window; the embedded burner + faucet make a seat in one click.
@@ -43,7 +43,7 @@ The verifier (see `scripts/verify/verify-proofs.ts`) checks:
 - Demo film copies are byte-identical; offer math vectors match program; Rust test capture shows 7 passed / 0 failed.
 - Production `/api/health` matches program + authority; `/api/router` returns live Magic Router routes; `/api/payments` returns Payments API health + HouseVault delegation pinned to the TEE validator.
 
-Last verified: **70 / 70 required checks passed — ALL GOOD**.
+Last verified: **74 / 74 required checks passed — ALL GOOD**.
 
 Also green: `cd programs/banker && cargo test` (7 passed), `pnpm --dir apps/web exec tsc --noEmit`, `pnpm --dir apps/web build`.
 
@@ -57,17 +57,19 @@ Also green: `cd programs/banker && cargo test` (7 passed), `pnpm --dir apps/web 
 | **MagicBlock VRF** | ER request + callback shuffles cases; nonce recorded | `/proofs#vrf-er`; receipt `vrfNonce = 1` |
 | **Pricing Oracle** | Pinned Pyth Lazer SOL/USD feed; owner/freshness/bounds checks; deterministic offer | `/rules#formula`; Rust test vector |
 | **eSPL / test USDC** | Program HouseVault pays contestant once on ER; `payout_paid` guard | `/proofs#espl`; base receipts |
+| **Magic Actions** | `finalize` schedules `commit_and_undelegate` + post-undelegate `record_episode` action; base tx undelegates all 3 accounts and writes receipt (`source 1`) + bonus | episode 021 base tx `B6K1ngJy…`; `docs/evidence/magic-action-episode-21.json` |
 | **Magic Router** | Live JSON-RPC `getRoutes` + `getDelegationStatus` discovery | `/api/router`; live panel in `/judges` |
 | **Payments API** | Live health + balance/delegation check for HouseVault on `devnet-private` | `/api/payments`; live panel in `/judges` |
 
-Also: permissionless `client_tick` timeout fallback; emergency `admin_cancel_episode` recovery; two proven payout paths (TAKE + lucky-case win); embedded devnet burner + faucet; sealed audience predictions; base receipt with program-authority `source 4` + 0.05 SOL champion bonus.
+Also: live Magic Actions `commit_and_undelegate` + post-undelegate receipt action (episode 021, source 1, three accounts undelegated on base); permissionless `client_tick` timeout fallback; emergency `admin_cancel_episode` recovery; two proven payout paths (TAKE + lucky-case win); embedded devnet burner + faucet; sealed audience predictions; source-4 admin fallback retained for older episodes/emergencies.
 
 ## Proof assets at a glance
 
 - **Canonical run (episode 007):** 7 base txs + 16 ER sigs, 5 offers, 6 predictions / 4 correct, TAKE `$10.27`, bonus paid → `docs/evidence/e2e-core.json`, `apps/web/src/data/proofs.json`.
 - **Privacy probe (episode 011, final deployed binary):** `docs/evidence/web-flow-and-privacy.json`.
 - **Production E2E (Vercel):** episode 013 (audience + timeout tick + TAKE), episode 015 (recorded demo), episode 016 (lucky-case win across five OPENs), episode 017 (local UI re-test) → `docs/evidence/prod-episodes.json`, `prod-lucky-win.json`, `local-episode-17-ui-e2e.json`.
-- **Deploy evidence:** `docs/evidence/final-deploy.json` (slot 535682182 + hash).
+- **Magic Actions live run (episode 021):** TAKE `$31.53` → TEE `finalize` → `commit_and_undelegate` → base tx processed three undelegations + `RecordEpisode` (receipt `source 1`, bonus paid) → `docs/evidence/magic-action-episode-21.json`.
+- **Deploy evidence:** `docs/evidence/final-deploy.json` (slot 535770992 + hash).
 - **Tests:** `docs/evidence/unit-tests.txt` (7 passed).
 - **Film source & storyboard:** `video/` (`script.json`, `src/`, `tools/`, `README.md`).
 
@@ -77,7 +79,7 @@ Also: permissionless `client_tick` timeout fallback; emergency `admin_cancel_epi
 - **Every load-bearing primitive has a job:** TEE hides cases/picks, VRF deals, Pricing Oracle prices offers, ER gives instant zero-fee moves, eSPL pays once, Magic Router discovers routing, Payments API verifies vault delegation.
 - **Proven privacy, not a privacy slogan:** an outsider keypair with its own TEE token reads `null/no-member` while live; both books public after finalize.
 - **Real product, not a script:** live production app, no-wallet onboarding, 390/1440 polish, interactive hero replay, captioned/voiced demo, judge room, one-command public verifier.
-- **Honest by construction:** devnet test value only, free entry, no paid chance, TEE operator trust + `source 4` base receipt clearly stated; never claims what it does not verify.
+- **Honest by construction:** devnet test value only, free entry, no paid chance, TEE operator trust + `source 1` Magic Action receipt with `source 4` fallback clearly stated; never claims what it does not verify.
 
 ## Repo map (agent-friendly)
 

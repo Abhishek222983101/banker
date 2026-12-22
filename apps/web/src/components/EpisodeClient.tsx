@@ -200,7 +200,7 @@ export function EpisodeClient({ id }: { id: string }) {
                 <div><span>Offers made</span><span>{receipt.offerCount} / 5</span></div>
                 <div><span>Audience predictions</span><span>{receipt.audiencePredictions} sealed · {receipt.audienceCorrectTotal} correct</span></div>
                 <div><span>VRF nonce</span><span>{ep.vrfNonce}</span></div>
-                <div><span>Settlement path</span><span>{receipt.settlementSource === 4 ? "program finalize · source 4" : receipt.settlementSource === 3 ? "aborted · refund" : "base receipt"}</span></div>
+                <div><span>Settlement path</span><span>{receipt.settlementSource === 1 ? "Magic Action · source 1" : receipt.settlementSource === 4 ? "program fallback · source 4" : receipt.settlementSource === 3 ? "aborted · refund" : "base receipt"}</span></div>
                 <div><span>Payout kind</span><span>{receipt.payoutKind === 1 ? "accepted offer" : "lucky case"}</span></div>
               </div>
             </div>

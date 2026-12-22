@@ -15,8 +15,8 @@ const VIDEO = "/demo/banker-demo.mp4";
 const PROGRAM = proofs.programId;
 
 const STATS = [
-  { label: "PROGRAM", value: "Live on devnet", sub: `slot 535682182 · ${PROGRAM.slice(0, 8)}…${PROGRAM.slice(-5)}` },
-  { label: "CANONICAL RUN", value: "Episode 007", sub: "7 base txs · 16 ER sigs · 5 offers" },
+  { label: "PROGRAM", value: "Live on devnet", sub: `slot 535770992 · ${PROGRAM.slice(0, 8)}…${PROGRAM.slice(-5)}` },
+  { label: "MAGIC ACTION", value: "Episode 021", sub: "commit + undelegate · source 1 · +0.05 SOL" },
   { label: "PRIVACY PROBE", value: "Episode 011", sub: "CaseBook null · PredictionBox null live" },
   { label: "PRODUCTION RUNS", value: "Episodes 013 · 015 · 016", sub: "TAKE path + lucky-case win path" },
 ];
@@ -29,7 +29,7 @@ const CRITERIA = [
   },
   {
     icon: Layers, title: "Technical depth", kicker: "Load-bearing integrations",
-    body: "Six MagicBlock primitives do real work in one episode: Private ER/TEE, no-member PER, VRF, Pricing Oracle, eSPL payout and Ephemeral Rollup. Timeout fallback, negative tests and operator recovery are verified too.",
+    body: "Seven MagicBlock primitives do real work in one flow: Private ER/TEE, no-member PER, VRF, Pricing Oracle, eSPL payout, Ephemeral Rollup and Magic Actions commit + undelegate. Magic Router + Payments API add live checks; timeout fallback, negative tests and recovery are verified too.",
     proof: "Stack in this build", href: "#matrix",
   },
   {
@@ -44,7 +44,7 @@ const CRITERIA = [
   },
   {
     icon: BadgeCheck, title: "Actually works", kicker: "Fresh production E2E",
-    body: "No wallet extension. Embedded devnet burner + faucet, private TEE accounts, VRF deal, live offer, OPEN/TAKE, timeout tick, payout, base receipt and 0.05 SOL bonus. Verified on production in episodes 013, 015 and 016; desktop and mobile checked.",
+    body: "No wallet extension. Embedded devnet burner + faucet, private TEE accounts, VRF deal, live offer, OPEN/TAKE, timeout tick, payout, Magic Action base receipt and 0.05 SOL bonus. Verified on production in episodes 013, 015 and 016 and with Magic Actions in episode 021; desktop and mobile checked.",
     proof: "Open episode 16", href: "/episode/16",
   },
   {
@@ -61,6 +61,7 @@ const STACK = [
   { product: "MagicBlock VRF", job: "ER request + callback shuffle the six cases; nonce recorded", proof: "deal callback + nonce in episode 007 receipt", href: "/proofs#vrf-er" },
   { product: "Pricing Oracle", job: "Pinned Pyth Lazer SOL/USD feed; owner/freshness/bounds checks; deterministic offer", proof: "formula on /rules; offer vectors in Rust tests", href: "/rules#formula" },
   { product: "eSPL / test USDC", job: "Program-controlled HouseVault payout once on the ER; payout_paid guard", proof: "receipts on base + ER finalize sigs; test USDC no cash value", href: "/proofs#espl" },
+  { product: "Magic Actions", job: "finalize schedules commit_and_undelegate + post-undelegate record_episode; base tx undelegates 3 accounts and writes receipt + bonus", proof: "episode 021 action tx + source-1 receipt + 3 undelegations", href: "/proofs#magic-action" },
   { product: "Magic Router", job: "Live JSON-RPC route discovery + delegation status probe for show accounts", proof: "live stack panel below + /api/router", href: "#live-stack" },
   { product: "Payments API", job: "Live balance + delegation checks for HouseVault across base / Private ER (devnet-private)", proof: "live stack panel below + /api/payments", href: "#live-stack" },
 ];
@@ -73,6 +74,7 @@ const ARTIFACTS = [
   ["Production runs 013/015/016 receipts + base sigs", `${GITHUB}/blob/master/docs/evidence/prod-episodes.json`],
   ["Lucky-case win path (production ep 016)", `${GITHUB}/blob/master/docs/evidence/prod-lucky-win.json`],
   ["Local UI re-test episode 017", `${GITHUB}/blob/master/docs/evidence/local-episode-17-ui-e2e.json`],
+  ["Magic Actions + commit/undelegate (episode 021)", `${GITHUB}/blob/master/docs/evidence/magic-action-episode-21.json`],
   ["Deploy slot + SHA-256 hash evidence", `${GITHUB}/blob/master/docs/evidence/final-deploy.json`],
   ["Rust unit test output (7 passed)", `${GITHUB}/blob/master/docs/evidence/unit-tests.txt`],
   ["Demo video (real production run)", VIDEO],
@@ -127,7 +129,7 @@ export default function JudgesPage() {
                 <CopyableCommand label="web gate" command="pnpm --dir apps/web exec tsc --noEmit && pnpm --dir apps/web build" />
               </div>
               <p className="muted-small" style={{ margin: "12px 0 0" }}>
-                Expected: all required checks pass (last run: <b>70/70</b>), 7 Rust tests pass, build green. The repo also includes <code>scripts/e2e/core.ts</code> and <code>scripts/e2e/web-evidence.ts</code> for full devnet replays; keys stay local and are never committed.
+                Expected: all required checks pass (last run: <b>74/74</b>), 7 Rust tests pass, build green. The repo also includes <code>scripts/e2e/core.ts</code> and <code>scripts/e2e/web-evidence.ts</code> for full devnet replays; keys stay local and are never committed.
               </p>
               <div className="row" style={{ marginTop: 14, gap: 8 }}>
                 <a href={`${GITHUB}/blob/master/JUDGE-GUIDE.md`} target="_blank" rel="noreferrer" className="btn sm">Judge guide doc ↗</a>
@@ -139,10 +141,10 @@ export default function JudgesPage() {
               <div className="label" style={{ color: "var(--signal)", marginBottom: 8 }}>WHAT WE STAND BEHIND</div>
               <h2 className="h-md" style={{ fontSize: 30 }}>Claims match the chain.</h2>
               <ul className="job-list">
-                <li><ShieldCheck size={16} />Eight MagicBlock integrations are live and evidenced in this build — six core show primitives plus Magic Router discovery and Payments API balance/delegation checks; every row has a transaction or reproducible check.</li>
+                <li><ShieldCheck size={16} />Nine MagicBlock products are live and evidenced in this build — seven core show primitives including Magic Actions commit + undelegate, plus Magic Router discovery and Payments API balance/delegation checks; every row has a transaction or reproducible check.</li>
                 <li><ShieldCheck size={16} />No-member PER privacy is proven with a fresh outsider keypair: CaseBook and PredictionBox read <code>null</code> while live, public after finalize.</li>
                 <li><ShieldCheck size={16} />The Banker offer is a deterministic formula over the hidden book and a pinned Pyth Lazer SOL/USD feed — no host override.</li>
-                <li><ShieldCheck size={16} />Settlement is one ER payout + permission flip, followed by the public base receipt (<code>settlement_source = 4</code>) and 0.05 SOL bonus.</li>
+                <li><ShieldCheck size={16} />Settlement is one ER payout + permission flip, then <code>finalize</code> schedules commit_and_undelegate with a post-undelegate Magic Action that writes the public base receipt (<code>source 1</code>, episode 021) + 0.05 SOL bonus and restores all 3 accounts to the program on base. <code>admin_finalize_episode</code> (<code>source 4</code>) is fallback.</li>
                 <li><ShieldCheck size={16} />Devnet only, free entry, sponsor-funded test USDC + devnet SOL bonus, <b>no cash value</b>, no paid chance.</li>
               </ul>
               <p className="muted-small" style={{ margin: "12px 0 0" }}>TEE privacy is hardware operator trust, not ZK. ER signatures are rollup signatures confirmed via TEE RPC, not base transactions. Base txs open in Solana Explorer.</p>
@@ -226,10 +228,11 @@ export default function JudgesPage() {
                 <li><Radio size={16} />Duplicate audience prediction in same round → rejected <code>Custom 6034</code>; UI disables the round and explains.</li>
                 <li><Terminal size={16} />Contestant stalls past 20s → permissionless <code>client_tick</code> auto-opens lowest openable case; tested local ep 009 and prod ep 013.</li>
                 <li><Vault size={16} />Stuck episode before valid settlement → ER <code>abort_show</code> + base <code>admin_cancel_episode</code> released lock; exercised on episode 010.</li>
-                <li><ShieldCheck size={16} />Both terminal paths verified: TAKE offer (ep 007/011/013/015) and lucky-case win after five opens (prod ep 016).</li>
+                <li><ShieldCheck size={16} />Both terminal paths verified: TAKE offer (ep 007/011/013/015/021) and lucky-case win after five opens (prod ep 016).</li>
+                <li><ShieldCheck size={16} />Magic Action settlement verified live: episode 021 base tx ran <code>ProcessUndelegation</code> ×3 + <code>RecordEpisode</code>, receipt source 1 + bonus, accounts owned by program on base.</li>
                 <li><ShieldCheck size={16} />Operator admin cannot change case contents, offer formula, contestant move, or mint arbitrary payout.</li>
               </ul>
-              <p className="muted-small" style={{ margin: "10px 0 0" }}>Pilot boundaries are clear: devnet test value only, TEE operator trust, program-authority base receipt <code>source=4</code>. Read the full scope in <Link href="/rules#limits" style={{ textDecoration: "underline" }}>Rules</Link> and <code>LIMITS.md</code>.</p>
+              <p className="muted-small" style={{ margin: "10px 0 0" }}>Pilot boundaries are clear: devnet test value only, TEE operator trust, Magic Action base receipt (<code>source=1</code>, ep 021) with <code>source=4</code> fallback. Read the full scope in <Link href="/rules#limits" style={{ textDecoration: "underline" }}>Rules</Link> and <code>LIMITS.md</code>.</p>
             </section>
           </div>
 

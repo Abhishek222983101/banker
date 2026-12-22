@@ -41,7 +41,7 @@ export default function ProofsPage() {
         <div className="wrap">
           <div className="page-head">
             <div>
-              <div className="section-kicker">EVIDENCE · DEVNET · EPISODE 007</div>
+              <div className="section-kicker">EVIDENCE · DEVNET · EPISODES 007 + 021</div>
               <h1>Proof wall.</h1>
               <p className="lead">Every verified claim links to a real devnet transaction, a real signed ER receipt, or an onchain account. No badge claims — every row opens a receipt, a script or a proof file.</p>
             </div>
@@ -55,7 +55,7 @@ export default function ProofsPage() {
           <div className="banner" role="note">
             <ShieldCheck size={18} style={{ flex: "0 0 auto", marginTop: 2 }} />
             <div>
-              <b>Read this first.</b> BASE transactions are real Solana devnet transactions and open on Solana Explorer. ER signatures execute on the MagicBlock TEE rollup (validator <code>MTEW…xzo</code>) and are confirmed by rollup signature status — they are <b>not</b> Solana base-layer transactions and are not linked to Explorer. The base receipt is written after ER finalize by the program authority (source 4).
+              <b>Read this first.</b> BASE transactions are real Solana devnet transactions and open on Solana Explorer. ER signatures execute on the MagicBlock TEE rollup (validator <code>MTEW…xzo</code>) and are confirmed by rollup signature status — they are <b>not</b> Solana base-layer transactions and are not linked to Explorer. The primary base receipt is written by the post-undelegate Magic Action (episode 021, source 1) in the base transaction that undelegates the three show accounts; older episodes and fallbacks use the program authority path (source 4).
             </div>
           </div>
 
@@ -143,6 +143,27 @@ export default function ProofsPage() {
             <p className="muted-small" style={{ margin: "10px 0 0" }}>ER signatures are not base-layer transactions. They were submitted to <code>devnet-tee.magicblock.app</code> with a signed TEE auth token and confirmed by signature status. Re-verify with the recorded evidence script or any MagicBlock ER client; base commitment is the separate base receipt above.</p>
           </div>
 
+          <section className="frame" id="magic-action" style={{ marginBottom: 22 }}>
+            <div className="row" style={{ justifyContent: "space-between", marginBottom: 10, gap: 10, flexWrap: "wrap" }}>
+              <span className="label">MAGIC ACTIONS · EPISODE 021 · COMMIT_AND_UNDELEGATE</span>
+              <span className="chip good"><span className="dot" style={{ background: "var(--good)" }} />source 1 · base receipt · 3 undelegations</span>
+            </div>
+            <h2 className="h-md">Finalize settles itself on base.</h2>
+            <p className="muted" style={{ fontSize: 14.5 }}>On finalize the ER pays test USDC once and flips both private books public. In the same ER transaction, the program schedules the SDK <code>commit_and_undelegate</code> builder for Episode, CaseBook and PredictionBox with a post-undelegate <code>record_episode</code> Magic Action bound to the program action-authority PDA and escrow. The committor base transaction processes all three undelegations, then invokes <code>RecordEpisode</code>: receipt source 1, 0.05 SOL champion bonus, and all three accounts owned by the program on base again. No admin fallback was needed.</p>
+            <div className="mini-board" style={{ margin: "14px 0" }}>
+              <div className="mini-row"><span>ER FINALIZE</span><b>payout once · books public · schedule action</b></div>
+              <div className="mini-row"><span>COMMITTOR BASE TX</span><span>{short("B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu", 12)}</span></div>
+              <div className="mini-row"><span>BASE EFFECT</span><b>ProcessUndelegation ×3 → RecordEpisode</b></div>
+              <div className="mini-row"><span>RECEIPT</span><b>outcome 1 · $31.53 test USDC · source 1 · +0.05 SOL</b></div>
+              <div className="mini-row"><span>BASE ACCOUNTS</span><b>Episode · CaseBook · PredictionBox owned by program</b></div>
+            </div>
+            <div className="row" style={{ gap: 8 }}>
+              <a className="btn sm" href="https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet" target="_blank" rel="noreferrer">Base action tx ↗</a>
+              <a className="btn sm ghost" href="https://github.com/Abhishek222983101/banker/blob/master/docs/evidence/magic-action-episode-21.json" target="_blank" rel="noreferrer">Evidence JSON ↗</a>
+              <Link href="/episode/21" className="btn sm ghost">Episode 21 result</Link>
+            </div>
+          </section>
+
           <div className="split-2" style={{ marginBottom: 22 }}>
             <section className="frame" id="privacy">
               <span id="per" />
@@ -221,6 +242,7 @@ export default function ProofsPage() {
                   <li><BadgeCheck size={16} />MagicBlock VRF deal + nonce receipt</li>
                   <li><BadgeCheck size={16} />Pricing Oracle (Pyth Lazer SOL/USD) + deterministic offer</li>
                   <li><BadgeCheck size={16} />eSPL test-USDC vault + single payout</li>
+                  <li><BadgeCheck size={16} />Magic Actions commit_and_undelegate + post-undelegate receipt action</li>
                   <li><BadgeCheck size={16} />Magic Router live route discovery</li>
                   <li><BadgeCheck size={16} />Payments API live balance + delegation checks</li>
                   <li><BadgeCheck size={16} />Base receipt + devnet SOL champion bonus</li>
@@ -231,14 +253,14 @@ export default function ProofsPage() {
                 <h3 style={{ fontSize: 16, marginBottom: 8 }}>Pilot trust notes</h3>
                 <ul className="job-list">
                   <li><ShieldCheck size={16} />TEE privacy is hardware operator trust + PER enforcement, not ZK.</li>
-                  <li><ShieldCheck size={16} />The base receipt is written by the program authority after ER finalize (<code>source 4</code>); ER payout and permission flip are ER signatures.</li>
+                  <li><ShieldCheck size={16} />The base receipt is written automatically by the post-undelegate Magic Action (<code>source 1</code>, episode 021) with the three undelegations + 0.05 SOL bonus in one base transaction. <code>admin_finalize_episode</code> (<code>source 4</code>) remains fallback for older episodes/recoveries; ER payout and permission flip are separate ER signatures.</li>
                   <li><ShieldCheck size={16} />Devnet only; free entry; test USDC + devnet SOL bonus have no cash value; no paid chance.</li>
                   <li><ShieldCheck size={16} />Embedded burner + faucet is demo UX; no extension or real funds required.</li>
                   <li><ShieldCheck size={16} />Operator admin cannot edit hidden cases, change the offer formula, make the move or pay arbitrary amounts.</li>
                 </ul>
               </div>
             </div>
-            <p className="muted-small" style={{ margin: "16px 0 0" }}>Run <code>node --import tsx scripts/verify/verify-proofs.ts</code> for the public 70-check verification. Full detail in <code>PROOFS.md</code> and <code>LIMITS.md</code>.</p>
+            <p className="muted-small" style={{ margin: "16px 0 0" }}>Run <code>node --import tsx scripts/verify/verify-proofs.ts</code> for the public 74-check verification. Full detail in <code>PROOFS.md</code> and <code>LIMITS.md</code>.</p>
           </section>
 
           <p className="mono muted-small" style={{ marginTop: 20 }}>Evidence snapshot: docs/evidence/e2e-core.json · Program HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX · Devnet only · test USDC has no cash value.</p>

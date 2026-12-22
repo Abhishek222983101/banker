@@ -1,4 +1,4 @@
-# BANKER — demo film (97s, voiced, captioned, scored)
+# BANKER — demo film (97.9s, voiced, captioned, scored)
 
 **Final film:** `../docs/demo/banker-demo.mp4` · served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
 **Format:** 1920×1080, 30fps, H.264/AAC, loudness-normalized −14 LUFS / −1 dBTP, burned captions.  
@@ -16,8 +16,8 @@
 | 0:31–0:42 | **C · Privacy** | "Inside MagicBlock's private ephemeral rollup, the case book and every audience prediction are protected by no-member permissions. A fresh outsider reads null." | Private ER card with CaseBook + PredictionBox, terminal strip `CaseBook null · PredictionBox null`; then "after finalize: both readable" chip |
 | 0:42–0:51 | **C · Pricing** | "A pinned Pyth Lazer SOL/USD feed prices the hidden cases. A public formula turns that into the offer. No producer can type it." | Formula board with value_i, remaining_ev, offer, factor curve, feed chips; live Oracle chip |
 | 0:51–1:00 | **C · Decide** | "Hold to take the offer, or open a sealed case and force a reprice. The audience locks a free TAKE or OPEN prediction before every move." | Real contestant stage (round 2 offer `$34.81`) + overlapping phone frame with live audience view; callouts HOLD TO TAKE · OPEN → REPRICE |
-| 1:00–1:11 | **D · Settle** | "When the deal closes, test USDC pays once on the rollup. Every case flips public, and the base receipt records the result plus a champion bonus." | Real settled result page with PAID stamp animating in; chips eSPL · 0.05 SOL bonus · all 6 public |
-| 1:11–1:24 | **D · Proof** | "Magic Router finds the rollup routes. Payments API confirms the vault. One public verifier re-checks the program hash, receipts, privacy probe and every test — no admin key required." | Two live cards (Magic Router 3 ER routes; Payments API HouseVault delegated / TEE validator / health ok) + dark `70 / 70 CHECKS PASSED` verifier bar + evidence chips |
+| 1:00–1:11 | **D · Settle** | "When the deal closes, test USDC pays once on the rollup. Every case flips public, and a Magic Action writes the base receipt plus the champion bonus." | Real settled result page with PAID stamp animating in; chips eSPL · Magic Action source 1 · 0.05 SOL bonus · all 6 public |
+| 1:11–1:24 | **D · Proof** | "Magic Actions settle the receipt. Magic Router finds the rollup routes. Payments API confirms the vault. One verifier re-checks the hash, receipts, privacy probe and every test — no admin key required." | Two live cards (Magic Router 3 ER routes; Payments API HouseVault delegated / TEE validator / health ok) + dark `74 / 74 CHECKS PASSED` verifier bar + evidence chips (Magic Action ep 021) |
 | 1:24–1:31 | **E · Close** | "Six cases. The Banker is the market. BANKER — live on devnet." | Baize end card: BANKER, tagline, URL, PROOFS / JUDGES / DEMO / DEVNET PILOT, test-value line |
 | 1:31–1:37 | **Hold** | (music resolves) | End card holds for readability |
 
@@ -39,4 +39,4 @@ cp out/banker-demo.mp4 ../docs/demo/banker-demo.mp4
 cp out/banker-demo.mp4 ../apps/web/public/demo/banker-demo.mp4
 ```
 
-QA gate from `finish.sh`: duration `97.5s`, loudness `I: -14.0 LUFS`, `LRA 5.7`, peak `-0.9 dBFS`, 0 black frames, 0 silences >0.6s.
+QA gate from `finish.sh`: duration `97.9s`, loudness `I: -14.0 LUFS`, `LRA 5.6`, peak `-0.8 dBFS`, 0 black frames, 0 silences >0.6s.

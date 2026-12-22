@@ -5,13 +5,13 @@
 **Proof wall:** https://banker-web-beryl.vercel.app/proofs  
 **Judge room:** https://banker-web-beryl.vercel.app/judges · **Judge guide:** [JUDGE-GUIDE.md](JUDGE-GUIDE.md)  
 **Rules & limits:** https://banker-web-beryl.vercel.app/rules  
-**Demo film (97s, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
+**Demo film (98s, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
 **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
 **Repo:** https://github.com/Abhishek222983101/banker
 
 ![BANKER live stage on devnet](docs/assets/banker-live-stage.png)
 
-BANKER is a live onchain game show built for **Solana Blitz v11 — Play the Market (Entertainment Finance) on MagicBlock**. Six prize cases are sealed inside a MagicBlock Private ER (TEE) with no-member Ephemeral Permissions. MagicBlock VRF shuffles the case catalog. The Banker is not a producer with a hunch: every offer is a deterministic formula over the hidden cases' live USD values from a pinned Pyth Lazer SOL/USD feed on the TEE. The contestant chooses **TAKE** or **OPEN**; a free audience locks sealed **TAKE / OPEN** predictions each round. A win pays devnet test USDC once from a program-controlled eSPL vault on the rollup, then an operator-attested base receipt records the outcome and pays a `0.05` devnet SOL champion bonus.
+BANKER is a live onchain game show built for **Solana Blitz v11 — Play the Market (Entertainment Finance) on MagicBlock**. Six prize cases are sealed inside a MagicBlock Private ER (TEE) with no-member Ephemeral Permissions. MagicBlock VRF shuffles the case catalog. The Banker is not a producer with a hunch: every offer is a deterministic formula over the hidden cases' live USD values from a pinned Pyth Lazer SOL/USD feed on the TEE. The contestant chooses **TAKE** or **OPEN**; a free audience locks sealed **TAKE / OPEN** predictions each round. A win pays devnet test USDC once from a program-controlled eSPL vault on the rollup. `finalize` then commits and undelegates the show accounts from the TEE with a post-undelegate **Magic Action** that writes the public base receipt and pays the `0.05` devnet SOL champion bonus.
 
 **Devnet pilot. Free entry. Sponsor-funded test-USDC prizes with no cash value. Test USDC and devnet SOL have no cash value. Not affiliated with any TV format.**
 
@@ -35,9 +35,9 @@ pnpm install
 node --import tsx scripts/verify/verify-proofs.ts   # public devnet + repo + prod check
 ```
 
-The verifier hashes onchain program bytes against `docs/evidence/final-deploy.json`, checks House constants, confirms all canonical base transactions and base receipts on devnet, validates the outsider privacy probe, checks production episodes 013/015/016 receipts, compares demo video copies, verifies offer math vectors and checks the exported Rust test capture and live production health.
+The verifier hashes onchain program bytes against `docs/evidence/final-deploy.json`, checks House constants, confirms all canonical base transactions and base receipts on devnet, validates the outsider privacy probe, checks production episodes 013/015/016 receipts, verifies the episode-021 Magic Action base transaction + source-1 receipt + three undelegated accounts, compares demo video copies, verifies offer math vectors and checks the exported Rust test capture and live production health.
 
-**The MagicBlock stack is live in this build:** **Ephemeral Rollup · Private ER/TEE · Ephemeral Permissions · VRF · Pricing Oracle · eSPL/test USDC · Magic Router (live route discovery) · Payments API (live balance + delegation checks)**, with a permissionless timeout engine on the ER. Every integration is load-bearing and opens on `/proofs` or `/judges` — every row has a transaction, live query or reproducible check.
+**The MagicBlock stack is live in this build:** **Ephemeral Rollup · Private ER/TEE · Ephemeral Permissions · VRF · Pricing Oracle · eSPL/test USDC · Magic Actions (commit_and_undelegate + post-undelegate receipt action) · Magic Router (live route discovery) · Payments API (live balance + delegation checks)**, with a permissionless timeout engine on the ER. Every integration is load-bearing and opens on `/proofs` or `/judges` — every row has a transaction, live query or reproducible check.
 
 ## What runs in one episode
 
@@ -48,7 +48,7 @@ The verifier hashes onchain program bytes against `docs/evidence/final-deploy.js
 | **VRF** | Requests the shuffle on the ER; callback writes the six-case mapping to the sealed case book with a recorded deal nonce. | ✅ Verified | `docs/evidence/e2e-core.json`; `/proofs#vrf-er` |
 | **Pricing Oracle** | Reads pinned Pyth Lazer SOL/USD `PriceUpdateV2` with owner/feed/freshness/range/exponent validation; drives case values and deterministic offers. | ✅ Verified | `/rules#formula`; `/proofs#oracle` |
 | **eSPL / test USDC** | HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`. | ✅ Verified | `/proofs#espl`; `docs/evidence/e2e-core.json` |
-| **Base receipt + SOL bonus** | `admin_finalize_episode` writes the public receipt (source 4) and pays 0.05 devnet SOL after ER finalize. | ✅ Verified | [episode 007 receipt tx](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet) |
+| **Magic Actions + base receipt** | `finalize` schedules commit_and_undelegate with a post-undelegate `record_episode` Magic Action; the committor base tx undelegates Episode/CaseBook/PredictionBox and writes the public receipt (source 1) + 0.05 SOL bonus. `admin_finalize_episode` (source 4) remains fallback. | ✅ Verified | [episode 021 action tx](https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet) · `docs/evidence/magic-action-episode-21.json` |
 | **Timeout fallback** | After 20s with no move, permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced. | ✅ Verified | Tested locally (episode 009) and production (episode 013) |
 | **Magic Router** | Live JSON-RPC `getRoutes` / `getDelegationStatus` discovery exposed through `/api/router` and the judge room live stack panel. | ✅ Live | `/api/router`; `/judges#live-stack` |
 | **Payments API** | Live health, balance + delegation verification for HouseVault on `devnet-private` via `/api/payments` and the judge room. | ✅ Live | `/api/payments`; `/judges#live-stack` |
@@ -56,7 +56,7 @@ The verifier hashes onchain program bytes against `docs/evidence/final-deploy.js
 ### Trust & pilot scope
 
 - **TEE privacy** is hardware-operator trust + no-member PER enforcement, not zero-knowledge proof. The operator admin key drives setup, offer nudges, finalize and emergency cancel; it cannot change hidden contents, the offer formula, the contestant's move, or pay arbitrary amounts.
-- **Base receipt** is written after ER finalize by the program authority (`settlement_source = 4`) and pays the champion bonus; the ER payout and permission flip are separate ER signatures.
+- **Base receipt** is written automatically by the post-undelegate Magic Action (`settlement_source = 1`, episode 021) in the same base transaction that undelegates the three show accounts and pays the champion bonus. `admin_finalize_episode` (`source 4`) remains the fallback used by older episodes and recoveries; ER payout and permission flips are separate ER signatures.
 - **Devnet only, free entry, sponsor-paid test USDC + devnet SOL bonus with no cash value, no paid chance.** No TV format affiliation.
 - Full scope and reproducibility notes: **[PROOFS.md](PROOFS.md)** and **[LIMITS.md](LIMITS.md)**.
 
@@ -79,7 +79,8 @@ Catalog: `0.035/5`, `0.055/8`, `0.085/12`, `0.115/16`, `0.180/24`, `0.260/35` (S
 - **Privacy probe on final deployed binary (episode 011):** fresh outsider keypair with its own TEE token reads `CaseBook: null`, `PredictionBox: null`, public `Episode: readable`; after finalize both books readable. Payout `$40.71` test USDC + 0.05 SOL bonus. `docs/evidence/web-flow-and-privacy.json`.
 - **Lucky-case win path (production episode 016):** chose lucky case 6, opened cases 1–5 across all five offers; final non-lucky open moved to outcome 2 / payout kind 2, ER payout `$3.16` test USDC + `0.05` SOL bonus, base receipt recorded. `docs/evidence/prod-lucky-win.json`, `/episode/16`.
 - **Production runs (Vercel):** episode 013 full no-wallet flow with audience prediction, timeout tick auto-open, TAKE `$28.65`, receipt + bonus, 12 tx rows; episode 015 recorded demo run with audience OPEN prediction (`1 sealed / 1 correct`), TAKE `$28.50`, bonus paid, base receipt. Evidence in `docs/evidence/prod-episodes.json`; demo video `docs/demo/banker-demo.mp4` (also served at `/demo/banker-demo.mp4`).
-- **Deployment:** program upgrade slot `535682182`, SHA-256 `a9f9f6e7dfed7d30…` matches onchain dump. `docs/evidence/final-deploy.json`.
+- **Magic Actions + commit_and_undelegate (episode 021):** `finalize` paid `$31.53` test USDC on the ER, flipped both PER books public, then scheduled commit_and_undelegate for Episode/CaseBook/PredictionBox. Base tx `B6K1ngJy…` processed three undelegations and invoked `RecordEpisode`, writing receipt source `1` + `0.05` SOL bonus; all three accounts are owned by the program on base again. `docs/evidence/magic-action-episode-21.json`.
+- **Deployment:** program upgrade slot `535770992`, SHA-256 `b77cef8b782f9408…` matches onchain dump. `docs/evidence/final-deploy.json`.
 - **Verify deeper:** **[PROOFS.md](PROOFS.md)**.
 
 ## Product & business angle
@@ -97,15 +98,17 @@ BANKER is designed as a repeatable live-show format, not a one-off demo:
 ```
 programs/banker/              Anchor 1.2.2 program (Rust) + IDL
 apps/web/                     Next.js 16.5.0 + React 19.3.1 app (Vercel root)
-  src/app/                    /, /play, /episode/[id], /episode/[id]/watch, /proofs, /rules, /api/*
-  src/components/             StageReplay, EpisodeClient, WatchClient, PlayClient, interface primitives
+  src/app/                    /, /play, /episode/[id], /episode/[id]/watch, /proofs, /judges, /rules, /api/*
+  src/components/             StageReplay, ShowStory, EpisodeClient, WatchClient, PlayClient, LiveStack, interface primitives
   src/lib/server/chain.ts     chain helpers, TEE auth, settlement, burners, faucet
   src/app/globals.css         design tokens + responsive layout (no Tailwind)
 scripts/                      setup, direct E2E, web-flow + privacy evidence, recovery scripts
 config/devnet.json            deployed addresses / mint / vault
-docs/                         research, product/architecture docs, as-built doc, evidence, design specs
+judge/                        judge + agent dossier (README, manifest, EVIDENCE, ARCHITECTURE, PROMPT)
+video/                        Remotion demo film source + storyboard + voice/score tools
+docs/                         as-built docs, evidence, demo film, assets, handoff/changelog
 PROOFS.md · LIMITS.md         proof index + pilot scope
-docs/demo/banker-demo.mp4     demo video (also in apps/web/public/demo/)
+docs/demo/banker-demo.mp4     demo film (also in apps/web/public/demo/)
 ```
 
 **Local development:**
@@ -133,7 +136,7 @@ Production env names are listed in `.env.example`; Vercel Production has `ADMIN_
 - **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — criteria → proof map, live stack verification, copy-paste skeptical reviewer prompt.
 - **[PROOFS.md](PROOFS.md)** — proof index, evidence files and reproduction commands.
 - **[LIMITS.md](LIMITS.md)** — pilot scope, trust boundaries, technical notes.
-- **[video/README.md](video/README.md)** — 97s film storyboard, voiceover script, audio/score, rebuild + QA pipeline.
+- **[video/README.md](video/README.md)** — 98s film storyboard, voiceover script, audio/score, rebuild + QA pipeline.
 - **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact architecture, APIs, constants, deployment notes.
 - **[docs/04-DELIVERY/CURRENT-STATE.md](docs/04-DELIVERY/CURRENT-STATE.md)** · **[SUBMISSION-FINAL.md](docs/04-DELIVERY/SUBMISSION-FINAL.md)** · **[HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG.md](docs/06-HANDOFF/CHANGELOG.md)**.
 - **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — clean read order.

@@ -5,7 +5,7 @@ import { StageReplay } from "@/components/StageReplay";
 import { LandingTabs } from "@/components/LandingTabs";
 import { ShowStory } from "@/components/ShowStory";
 
-const STACK = ["Ephemeral Rollup", "Private ER (TEE)", "Ephemeral Permissions", "VRF", "Pricing Oracle", "eSPL", "Magic Router", "Payments API", "base receipt"];
+const STACK = ["Ephemeral Rollup", "Private ER (TEE)", "Ephemeral Permissions", "VRF", "Pricing Oracle", "eSPL", "Magic Actions", "Magic Router", "Payments API"];
 
 export default function Home() {
   return (
@@ -104,7 +104,7 @@ export default function Home() {
                 <div className="inside-img"><img src="/shots/result.png" alt="BANKER settled episode receipt with PAID stamp and revealed prize cases" /></div>
                 <div className="inside-meta"><span className="label">03 · SETTLED RECEIPT</span><span className="chip good"><span className="dot" style={{ background: "var(--good)" }} />PAID</span></div>
                 <h3>One payout. Every case public.</h3>
-                <p>Test USDC pays once on the rollup. Finalize flips both books public and writes the base receipt + SOL bonus.</p>
+                <p>Test USDC pays once on the rollup. Finalize flips both books public, then commits + undelegates with a Magic Action that writes the base receipt + SOL bonus.</p>
                 <span className="inside-link">Open episode 16 <ArrowUpRight size={13} /></span>
               </Link>
             </div>
@@ -232,7 +232,7 @@ export default function Home() {
               <div className="frame">
                 <div className="label">FOR BUILDERS & JUDGES</div>
                 <h3 className="serif" style={{ fontSize: 30, margin: "8px 0 10px" }}>One repo. Every claim has a job.</h3>
-                <p className="muted" style={{ fontSize: 14.5 }}>The pilot runs the MagicBlock stack end to end — Private ER, PER, VRF, Pricing Oracle, eSPL, Magic Router and Payments API live checks. Every claim opens on the proof wall; no fake green.</p>
+                <p className="muted" style={{ fontSize: 14.5 }}>The pilot runs the MagicBlock stack end to end — Private ER, PER, VRF, Pricing Oracle, eSPL, Magic Actions commit + undelegate, Magic Router and Payments API live checks. Every claim opens on the proof wall; no fake green.</p>
                 <div className="tx-list" style={{ marginTop: 12 }}>
                   <div className="tx-row"><span>Program · devnet</span><code>HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX</code></div>
                   <div className="tx-row"><span>Repository</span><a href="https://github.com/Abhishek222983101/banker" target="_blank" rel="noreferrer">github.com/Abhishek222983101/banker ↗</a></div>
@@ -264,7 +264,7 @@ export default function Home() {
                 ["Where does the Banker’s offer come from?", "A deterministic program formula over the capped live USD value of the unopened cases from a pinned Pyth Lazer SOL/USD feed on the rollup, times a public curve. No admin can edit the offer or case mapping after the deal. The formula is on the rules page."],
                 ["What happens if I disconnect or the VRF is slow?", "If the decision deadline passes, any client can call the permissionless tick to auto-open the lowest openable case. If the VRF or feed stays unavailable, the House can void/recover the episode instead of leaving funds locked."],
                 ["Is the money real?", "No. It is devnet test USDC and a devnet SOL champion bonus with no cash value. We show the transaction proof anyway. Real-value prizes would require legal review and real custody."],
-                ["What is actually built?", "The proof page maps every feature to a devnet transaction, a reproducible script, or an evidence file. The pilot wires ER/TEE, PER, VRF, Pricing Oracle, eSPL test USDC, Magic Router discovery, Payments API live checks, timeout fallback and a public base receipt."],
+                ["What is actually built?", "The proof page maps every feature to a devnet transaction, a reproducible script, or an evidence file. The pilot wires ER/TEE, PER, VRF, Pricing Oracle, eSPL test USDC, Magic Actions commit + undelegate with a post-undelegate receipt action, Magic Router discovery, Payments API live checks, timeout fallback and a public base receipt."],
               ].map(([q, a]) => (
                 <details key={q}>
                   <summary>{q}</summary>

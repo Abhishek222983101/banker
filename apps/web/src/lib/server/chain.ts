@@ -211,9 +211,22 @@ const staticSigStore: Record<string, Record<string, string>> = {
   },
 };
 function rememberSigs(id: string, sigs: Record<string, string>) { const st = sigStore(); st[id] = { ...(st[id] || {}), ...sigs }; }
+async function readEpisodeRawAny(id: bigint | number) {
+  let erErr: unknown = null;
+  try {
+    const er = await erAdmin();
+    const raw = await readAccount(er, "Episode", episodePda(id));
+    if (raw) return raw;
+  } catch (e) { erErr = e; }
+  // Only fall back to base for accounts that have been undelegated back to this
+  // program (Magic Actions / commit+undelegate); delegated accounts keep stale base data.
+  const ai = await baseConn.getAccountInfo(episodePda(id), "confirmed").catch(() => null);
+  if (ai && ai.owner.equals(PROGRAM_ID)) return decodeAccount("Episode", ai.data);
+  if (erErr) throw erErr;
+  return null;
+}
 export async function readEpisodeView(id: bigint | number) {
-  const er = await erAdmin();
-  const raw = await readAccount(er, "Episode", episodePda(id));
+  const raw = await readEpisodeRawAny(id);
   if (!raw) return null;
   const episode = normalizeEpisode(raw);
   const receipt = await readAccount(baseConn, "EpisodeReceipt", receiptPda(id)).catch(() => null);
@@ -326,9 +339,10 @@ export async function finalizeEpisode(id: bigint | number) {
   const cfg = CONFIG;
   const mint = new PublicKey(cfg.mint);
   const sigs: Record<string, string> = {};
-  let raw = await readAccount(er, "Episode", episodePda(id));
+  let raw = await readEpisodeRawAny(id);
   if (!raw) throw new Error("Episode not found");
   let ep = normalizeEpisode(raw);
+  let receipt: PublicReceipt | null = null;
   if (ep.phase === 7 || ep.phase === 8) {
     sigs.finalize = await sendEr(er, [
       ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
@@ -337,15 +351,25 @@ export async function finalizeEpisode(id: bigint | number) {
         vault_token: new PublicKey(cfg.houseVault), contestant_token: ata(new PublicKey(ep.contestant), mint),
         token_program: TOKEN_PROGRAM_ID, house: housePda(), case_permission: permissionPda(casebookPda(id)),
         pred_permission: permissionPda(predictionPda(id)), ephemeral_vault: EPHEMERAL_VAULT_ID,
-        permission_program: PERMISSION_PROGRAM_ID, action_authority: actionAuthorityPda(),
+        permission_program: PERMISSION_PROGRAM_ID, action_authority: actionAuthorityPda(), program_id: PROGRAM_ID,
       }),
     ], admin, "finalize");
-    raw = await readAccount(er, "Episode", episodePda(id));
-    ep = normalizeEpisode(raw);
+    // finalize schedules commit+undelegate with a post-undelegate Magic Action that
+    // writes the base receipt and pays the champion bonus. Wait for the base effect
+    // before deciding whether the admin fallback is needed.
+    for (let i = 0; i < 15; i++) {
+      await sleep(1000);
+      const r = await readAccount(baseConn, "EpisodeReceipt", receiptPda(id)).catch(() => null);
+      if (r && normalizeReceipt(r).outcome !== 0) { receipt = normalizeReceipt(r); break; }
+    }
+    const rawNow = await readEpisodeRawAny(id).catch(() => null);
+    if (rawNow) { raw = rawNow; ep = normalizeEpisode(rawNow); }
   }
   if (ep.phase !== 10) throw new Error(`Episode not finalized on ER (phase ${ep.phase})`);
-  const r0 = await readAccount(baseConn, "EpisodeReceipt", receiptPda(id));
-  let receipt = r0 ? normalizeReceipt(r0) : null;
+  if (!receipt) {
+    const r0 = await readAccount(baseConn, "EpisodeReceipt", receiptPda(id));
+    receipt = r0 ? normalizeReceipt(r0) : null;
+  }
   if (!receipt || receipt.outcome === 0) {
     const houseView = await getHouseView();
     if (!houseView.hasActive || houseView.activeEpisode !== Number(id)) {
@@ -361,10 +385,17 @@ export async function finalizeEpisode(id: bigint | number) {
       audience_predictions: ep.audiencePredicted.reduce((a, b) => a + b, 0), audience_correct_total: ep.audienceCorrectTotal,
       result_digest: Array.from(raw.deal_digest) as number[],
     };
-    sigs.adminFinalize = await sendTx([buildInstruction("admin_finalize_episode", {
-      authority: admin.publicKey, house: housePda(), bonus_vault: bonusPda(), receipt: receiptPda(id), contestant: new PublicKey(ep.contestant),
-    }, { args })], [admin], "admin-finalize-episode");
-    receipt = normalizeReceipt((await readAccount(baseConn, "EpisodeReceipt", receiptPda(id)))!);
+    try {
+      sigs.adminFinalize = await sendTx([buildInstruction("admin_finalize_episode", {
+        authority: admin.publicKey, house: housePda(), bonus_vault: bonusPda(), receipt: receiptPda(id), contestant: new PublicKey(ep.contestant),
+      }, { args })], [admin], "admin-finalize-episode");
+      receipt = normalizeReceipt((await readAccount(baseConn, "EpisodeReceipt", receiptPda(id)))!);
+    } catch (e) {
+      // A delayed Magic Action may have settled the receipt first; re-read before failing.
+      const r2 = await readAccount(baseConn, "EpisodeReceipt", receiptPda(id)).catch(() => null);
+      if (r2 && normalizeReceipt(r2).outcome !== 0) receipt = normalizeReceipt(r2);
+      else throw e;
+    }
   }
   rememberSigs(String(id), sigs);
   return { sigs, episode: ep, receipt };

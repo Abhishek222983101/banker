@@ -10,12 +10,12 @@ last_updated: 2026-12-22 05:50 UTC
 
 - **Production app:** https://banker-web-beryl.vercel.app (Vercel project `banker-web`, root `apps/web`, Node 22). Env secrets only server-side.
 - **Repo:** https://github.com/Abhishek222983101/banker (public, `master`).
-- **Program:** devnet `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`, ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`, final slot `535682182`, SHA-256 prefix `a9f9f6e7dfed7d30` matching onchain bytes. Evidence: `docs/evidence/final-deploy.json`.
+- **Program:** devnet `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`, ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`, final slot `535770992`, SHA-256 prefix `b77cef8b782f9408` matching onchain bytes. Evidence: `docs/evidence/final-deploy.json`.
 - **Routes:** `/` landing (auto-dealing VRF replay stage, interactive four-beat story, real product gallery, tabbed MagicBlock jobs, formula, sponsor/product angle, FAQ), `/play`, `/episode/[id]` live + result, `/episode/[id]/watch`, `/proofs`, `/judges`, `/rules`; APIs health/current/session/faucet/episodes/advance/choice/predict/finalize/router/payments.
-- **Live MagicBlock stack:** Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle (Pyth Lazer SOL/USD), eSPL/test USDC, **Magic Router** (live `getRoutes` + `getDelegationStatus` via `/api/router` + judge room), **Payments API** (live health/balance/delegation via `/api/payments` + judge room), plus permissionless `client_tick` timeout and emergency `admin_cancel_episode` recovery.
+- **Live MagicBlock stack:** Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle (Pyth Lazer SOL/USD), eSPL/test USDC, **Magic Actions** (`commit_and_undelegate` + post-undelegate `record_episode` action; base receipt source 1 + 0.05 SOL bonus, episode 021), **Magic Router** (live `getRoutes` + `getDelegationStatus` via `/api/router` + judge room), **Payments API** (live health/balance/delegation via `/api/payments` + judge room), plus permissionless `client_tick` timeout and emergency `admin_cancel_episode` recovery.
 - **UI/UX:** Instrument Serif + Instrument Sans + IBM Plex Mono; daylight studio shell; dark baize/brass stage; on-air broadcast strip; auto-playing VRF shuffle → six cases deal → Banker offer loop (stops on interaction, reduced-motion safe); interactive ShowStory; result ceremony ribbon + animated payout/stamp/cases; showroom footer; mobile responsive 390 / 900 / 1440.
 - **Judge/agent dossier:** `/judges` page, `judge/README.md`, `judge/manifest.json`, `judge/EVIDENCE.md`, `judge/ARCHITECTURE.md`, `judge/PROMPT.md`, `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`.
-- **Public proof verifier:** `scripts/verify/verify-proofs.ts` → **70/70 required checks passed**, no admin key, no writes (onchain program hash, House constants, base tx confirmations + base receipts for episodes 7/11/13/15/16/17, privacy JSON, demo film hashes, offer vectors, Rust test capture, production health, live Magic Router, live Payments API).
+- **Public proof verifier:** `scripts/verify/verify-proofs.ts` → **74/74 required checks passed**, no admin key, no writes (onchain program hash, House constants, base tx confirmations + base receipts for episodes 7/11/13/15/16/17, privacy JSON, episode 021 Magic Action base tx + source-1 receipt + three undelegated accounts, demo film hashes, offer vectors, Rust test capture, production health, live Magic Router, live Payments API).
 - **Verification:** `cargo test` 7/7; `tsc --noEmit`; `next build`; Vercel production build green.
 
 ## Evidence and recorded runs
@@ -30,17 +30,19 @@ last_updated: 2026-12-22 05:50 UTC
 | Episode 016 (production lucky-case) | five OPENs → outcome 2 / payout kind 2, `$3.16` + bonus, base receipt | `docs/evidence/prod-lucky-win.json` |
 | Episode 017 (local UI E2E) | fresh burner, audience 1/1, TAKE `$34.90`, receipt + bonus, 11 tx rows, 0 console errors | `docs/evidence/local-episode-17-ui-e2e.json` |
 | Episode 018 (local live stage capture, post hero/story upgrade) | offer `$40.15` → OPEN case 2 → `$34.81` → mobile audience predict 1/1 → TAKE; receipt + bonus; 0 console errors | live screenshots `video/public/shots/live-stage*.png`, `watch-live-mobile.png` |
+| Episode 020 (dev finalize sanity, source-4 fallback) | TAKE `$28.18`, fallback `admin_finalize_episode` settled receipt source 4 + bonus; used to verify fallback still works | verified onchain |
+| **Episode 021 (Magic Actions live)** | offer `$39.93` → OPEN case 1 → `$31.53` → TAKE. TEE `finalize` payout + public flip + `commit_and_undelegate`; base action tx `B6K1ngJy…` ran `ProcessUndelegation` ×3 + `RecordEpisode`; receipt source `1`, bonus paid; Episode/CaseBook/PredictionBox owned by program on base; no admin fallback | `docs/evidence/magic-action-episode-21.json` |
 
 ## Demo film
 
-- **97.5s, 1920×1080, H.264/AAC, loudness −14 LUFS, −1 dBTP, captions, voiceover, synthesized score + SFX**; zero black frames, zero audio silences >0.6s.
+- **97.9s, 1920×1080, H.264/AAC, loudness −14 LUFS, −1 dBTP, captions, voiceover, synthesized score + SFX**; zero black frames, zero audio silences >0.6s.
 - Files: `docs/demo/banker-demo.mp4`, `apps/web/public/demo/banker-demo.mp4`, served at `/demo/banker-demo.mp4`.
 - Source: `video/` (Remotion scenes, `script.json`, word-timestamp timeline, voice/music tools, `README.md` storyboard).
 - Hero on landing has **Watch the demo**; footer and README linked.
 
 ## House / funds
 
-- House inactive after episodes 013–018; next episode 019.
+- House inactive after episodes 013–021; next episode 022. Episode 021's three show accounts are undelegated back to the program on base; older episodes remain delegated to the TEE.
 - HouseVault topped up with devnet test USDC; BonusVault ~0.6 SOL; faucet ~1.9 SOL; admin ~7.7 SOL; extra 13 SOL key untouched and unspent. Test value only.
 
 ## Owner-only remaining

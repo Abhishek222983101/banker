@@ -1576,7 +1576,31 @@
           "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
         },
         {
-          "name": "action_authority"
+          "name": "action_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_id",
+          "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
         },
         {
           "name": "magic_program",
@@ -2425,7 +2449,27 @@
           "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
         },
         {
-          "name": "escrow_auth"
+          "name": "escrow_auth",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
         },
         {
           "name": "escrow",

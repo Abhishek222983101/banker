@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-22T06:26:45.684Z",
+  "network": "devnet",
+  "episodeId": "21",
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "programSlot": 535770992,
+  "programSha256": "b77cef8b782f94082c5944aa3f9fff3398f3744e5c5066df51cff583aeed89d8",
+  "title": "Magic Actions + commit_and_undelegate live run (post-undelegate base receipt)",
+  "note": "finalize on the TEE pays test USDC once, flips PER books public, schedules commit_and_undelegate for Episode/CaseBook/PredictionBox, and attaches the post-undelegate Magic Action record_episode. The committor base transaction undelegates all three accounts and invokes RecordEpisode, writing receipt source 1 and paying the 0.05 SOL champion bonus. No admin fallback was needed.",
+  "flow": [
+    "TEE finalize: payout + flip books public + schedule commit_and_undelegate + post-undelegate RecordEpisode action",
+    "DLP committor base tx: ProcessUndelegation x3 then RecordEpisode",
+    "Base receipt source 1 + bonus paid; Episode/CaseBook/PredictionBox owned by program on base (undelegated)"
+  ],
+  "signatures": {
+    "erFinalize": "4mcgUZTVhaAtba6sYqNyE7CcxbKE2vzhqFmBAoQzGpze2fkvofuEtMMf784QRHfuW4nRQyL3MYWJnbbSpwgxJY6D",
+    "baseAction": "B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu",
+    "baseOpen": "5Sx6pxtZVSQUwHMbLm7xosuLtrt3FeioUHsGrF7VgMrqaqcVdo4CgE5vfLx9NYw7Z1zA1rwrNmtbFD7PB3m9gn5y",
+    "adminFallback": null
+  },
+  "explorer": {
+    "baseAction": "https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet",
+    "baseOpen": "https://explorer.solana.com/tx/5Sx6pxtZVSQUwHMbLm7xosuLtrt3FeioUHsGrF7VgMrqaqcVdo4CgE5vfLx9NYw7Z1zA1rwrNmtbFD7PB3m9gn5y?cluster=devnet"
+  },
+  "baseActionTx": {
+    "slot": 535772364,
+    "err": null,
+    "logCount": 59,
+    "highlights": [
+      "Program log: WARN: noop; empty diff sent",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: RecordEpisode"
+    ]
+  },
+  "accounts": {
+    "episode": {
+      "address": "DXZfnUiLRNLwnu7UWjqjjs9aKqDfakJSSatZkyFMbAUM",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 1544
+    },
+    "casebook": {
+      "address": "6yU2uzuScuGNpDtkwS6HGcakw35cfZ1gW5kavDyvg4ku",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 520
+    },
+    "predictionBox": {
+      "address": "4CpUprPNNuoLNbCMC2o3StL1oD2DG3nZxAaEG3Hgre9c",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 264
+    },
+    "receipt": {
+      "address": "GEuHLkp2cFYg1UYZVJLKVADVEZr2QuVAWVKdzyaQrpVm",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 520
+    },
+    "house": {
+      "address": "5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 520
+    },
+    "bonusVault": {
+      "address": "ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 136
+    }
+  },
+  "receipt": {
+    "episodeId": "21",
+    "contestant": "HwKLwaELDqnyNBGu1ZcdfnUHz8yz8CegEbPSxTgn5guA",
+    "outcome": 1,
+    "payoutAmount": 31534353,
+    "payoutKind": 1,
+    "luckyCase": 0,
+    "revealedMask": 63,
+    "offerCount": 2,
+    "finalOfferAmount": 31534353,
+    "audiencePredictions": 0,
+    "audienceCorrectTotal": 0,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 1,
+    "abortReason": 0,
+    "settledTs": 1797920672
+  },
+  "offerPath": {
+    "offers": 2,
+    "firstOfferMicroUsdc": 39925047,
+    "afterOpenCase": 1,
+    "secondOfferMicroUsdc": 31534353,
+    "move": "TAKE"
+  },
+  "undelegatedOnBase": {
+    "episode": {
+      "isDelegated": false
+    }
+  },
+  "episodePhaseOnBase": 10
+}

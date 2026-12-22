@@ -8,8 +8,8 @@
   {
     "id": "A2",
     "scene": "A",
-    "text": "BANKER removes the house — and turns every rule into a game show.",
-    "caption": "BANKER removes the house — and turns every rule into a game show."
+    "text": "BANKER removes the house \u2014 and turns every rule into a game show.",
+    "caption": "BANKER removes the house \u2014 and turns every rule into a game show."
   },
   {
     "id": "B1",
@@ -44,19 +44,19 @@
   {
     "id": "D1",
     "scene": "D",
-    "text": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and the base receipt records the result plus a champion bonus.",
-    "caption": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and the base receipt records the result plus a champion bonus."
+    "text": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and a Magic Action writes the base receipt plus the champion bonus.",
+    "caption": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and a Magic Action writes the base receipt plus the champion bonus."
   },
   {
     "id": "D2",
     "scene": "D",
-    "text": "Magic Router finds the rollup routes. Payments API confirms the vault. One public verifier re-checks the program hash, receipts, privacy probe and every test — no admin key required.",
-    "caption": "Magic Router finds the rollup routes. Payments API confirms the vault. One public verifier re-checks the program hash, receipts, privacy probe and every test — no admin key required."
+    "text": "Magic Actions settle the receipt. Magic Router finds the rollup routes. Payments API confirms the vault. One verifier re-checks the hash, receipts, privacy probe and every test \u2014 no admin key required.",
+    "caption": "Magic Actions settle the receipt. Magic Router finds the rollup routes. Payments API confirms the vault. One verifier re-checks the hash, receipts, privacy probe and every test \u2014 no admin key required."
   },
   {
     "id": "E1",
     "scene": "E",
-    "text": "Six cases. The Banker is the market. BANKER — live on devnet.",
-    "caption": "Six cases. The Banker is the market. BANKER — live on devnet."
+    "text": "Six cases. The Banker is the market. BANKER \u2014 live on devnet.",
+    "caption": "Six cases. The Banker is the market. BANKER \u2014 live on devnet."
   }
 ]

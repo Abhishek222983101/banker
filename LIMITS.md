@@ -22,7 +22,7 @@ Every row is load-bearing in a real episode and opens on `/proofs`, `/judges` or
 - **MagicBlock VRF:** ER request + callback shuffle the six cases into the private CaseBook; deal nonce is recorded.
 - **Pricing Oracle:** `make_offer` and case opens read the pinned Pyth Lazer SOL/USD feed with owner/key/freshness/bounds checks, compute capped values and a deterministic offer. Stale data fails closed.
 - **eSPL test USDC:** HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`.
-- **Base receipt + SOL bonus:** `admin_finalize_episode` writes the public receipt (`settlement_source = 4`) after ER finalize and pays the `0.05` devnet SOL champion bonus.
+- **Magic Actions + base receipt:** `finalize` schedules `commit_and_undelegate` for Episode/CaseBook/PredictionBox with a post-undelegate `record_episode` Magic Action. The committor base transaction undelegates all three accounts and invokes `record_episode`, writing the public receipt (`settlement_source = 1`) and paying the `0.05` devnet SOL champion bonus. Evidence: episode 021 (`docs/evidence/magic-action-episode-21.json`).
 - **Magic Router:** live JSON-RPC `getRoutes` / `getDelegationStatus` discovery exposed at `/api/router` and in the judge room live stack panel.
 - **Payments API:** live health, balance and delegation checks for HouseVault on `devnet-private` via `/api/payments` and the judge room live stack panel.
 - **Timeout engine:** after the 20-second decision window, permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced.
@@ -38,15 +38,15 @@ Every row is load-bearing in a real episode and opens on `/proofs`, `/judges` or
 ## Trust model
 
 - **TEE privacy is hardware operator trust + PER enforcement, not zero knowledge.** The MagicBlock TEE operator can observe execution; no-client PER blocks every other client while live and finalize flips both books public.
-- **Base receipt authority:** because delegated accounts settle on the ER, the program authority writes the public base receipt with `admin_finalize_episode` after ER finalize (`settlement_source = 4`). ER payout and permission flips are separate ER transactions confirmed via TEE RPC. Payout amount is program-enforced; the admin cannot alter hidden cases, the offer formula, the contestant's move, or pay arbitrary amounts.
+- **Base receipt authority:** the primary path is trustless in the sense of atomic ER-initiated settlement: `finalize` schedules `MagicIntentBundleBuilder::commit_and_undelegate` with a post-undelegate `record_episode` action bound to the program's action-authority PDA and escrow. The base transaction restores program ownership, writes the receipt (`settlement_source = 1`) and pays the bonus once. `admin_finalize_episode` (`settlement_source = 4`) remains as the operator fallback for older episodes or a stripped/failed Magic Action, and `admin_cancel_episode` handles stuck-before-settlement recovery. ER payout and permission flips are separate ER transactions confirmed via TEE RPC. Payout amount is program-enforced; the admin cannot alter hidden cases, the offer formula, the contestant's move, or pay arbitrary amounts.
 - **Embedded burner is demo UX:** an HttpOnly cookie holds a devnet burner keypair; the server signs the burner's ER transactions; a devnet faucet drips 0.02 SOL once per fresh wallet per process. No private key is shipped in client JS or repo source; server admin/faucet keys come from encrypted env or ignored local files.
 - **Emergency recovery:** `abort_show` on the ER makes both books public; the House authority can release the liability lock and write an aborted receipt with `admin_cancel_episode`. It cannot pay a prize and is not used while the show is healthy.
 - **Faucet limits are in-memory:** demo anti-abuse only; serverless cold starts reset them.
-- **Known devnet liveness:** devnet RPC/TEE latency may make finalize take a few seconds; the UI retries automatic finalize and shows last known state on poll failure.
+- **Known devnet liveness:** the Magic Action base transaction normally lands within seconds; the app polls the base receipt before using the source-4 fallback, retries automatic finalize, and shows last known state on poll failure. Devnet RPC/TEE latency can occasionally delay the commit.
 
 ## Production-grade next steps
 
-For a real-value production version: restore trustless base settlement with an independent proof bridge; add durable signature/index storage; add external wallet onboarding; widen Oracle catalog beyond SOL/USD; add legal review, real custody, observability and sponsor tooling. These are roadmap items, not current claims.
+For a real-value production version: harden base settlement with an independent proof bridge and remove the admin fallback; add durable signature/index storage; add external wallet onboarding; widen the Oracle catalog beyond SOL/USD; add legal review, real custody, observability and sponsor tooling. These are roadmap items, not current claims.
 
 ## Proof verification
 
