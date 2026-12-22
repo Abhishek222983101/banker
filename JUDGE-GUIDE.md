@@ -93,6 +93,7 @@ Also verified in the show: Magic Actions + commit_and_undelegate (episode 021, s
 | Production lucky-case win path (episode 016) | `docs/evidence/prod-lucky-win.json` |
 | Local browser E2E re-test (episode 017, 11 tx rows, 0 console errors) | `docs/evidence/local-episode-17-ui-e2e.json` |
 | Magic Actions + commit/undelegate run (episode 021, source 1 base receipt + 3 undelegations) | `docs/evidence/magic-action-episode-21.json` |
+| Production Vercel Magic Action repeat (episode 022, 2.839s finalize, base tx `5mMnrr48…`, source 1) | `docs/evidence/prod-episode-22-magic-action.json` |
 | Final deploy slot + binary SHA-256 | `docs/evidence/final-deploy.json` |
 | Rust unit tests (7 passed) | `docs/evidence/unit-tests.txt` |
 | Demo film (98s, voiced + captioned) | `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; source `video/` |
@@ -111,6 +112,7 @@ Also verified in the show: Magic Actions + commit_and_undelegate (episode 021, s
 - **Episode 016 (production lucky-case path):** lucky case 6 held; cases 1–5 opened across all five offers ($40.31 → $35.98 → $24.30 → $10.56 → $4.83); final non-lucky open triggers outcome 2 / payout kind 2; payout `$3.16` + bonus.
 - **Episode 017 (local browser E2E after judge/footer update):** fresh burner; mobile audience prediction; OPEN case 2; round-2 TAKE `$34.90`; ER payout + base receipt + bonus; 11 tx rows, 0 console errors.
 - **Episode 021 (Magic Actions live run):** offer `$39.93` → OPEN case 1 → round-2 offer `$31.53` → TAKE. TEE `finalize` paid test USDC, flipped both books public, scheduled `commit_and_undelegate` with post-undelegate `RecordEpisode`; base action tx `B6K1ngJy…` processed all three undelegations and wrote receipt `source 1` + `0.05` SOL bonus. No admin fallback transaction; all three accounts back under program ownership on base.
+- **Episode 022 (production Vercel Magic Action repeat):** offer `$39.73` → OPEN case 1 → round-2 offer `$31.38` → TAKE. Production finalize endpoint completed in **2.839s**; base action tx `5mMnrr48…` ran `ProcessUndelegation` ×3 + `RecordEpisode`; receipt source `1`, bonus paid, all three accounts owned by program on base, no admin fallback tx. Evidence: `docs/evidence/prod-episode-22-magic-action.json`.
 
 ## 6. Trust notes
 

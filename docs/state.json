@@ -51,7 +51,8 @@
     "localUiRetest": "docs/evidence/local-episode-17-ui-e2e.json",
     "deploy": "docs/evidence/final-deploy.json",
     "unitTests": "docs/evidence/unit-tests.txt",
-    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json"
+    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json",
+    "productionMagicActionEpisode22": "docs/evidence/prod-episode-22-magic-action.json"
   },
   "latestRuns": {
     "episode007": "canonical TAKE + audience",
@@ -63,7 +64,8 @@
     "episode018": "local UI retest after hero/story upgrade",
     "episode019": "local UI flow retest (source-4 fallback)",
     "episode020": "fallback source-4 receipt verified",
-    "episode021": "Magic Actions + commit_and_undelegate live (source 1 receipt + 3 undelegations)"
+    "episode021": "Magic Actions + commit_and_undelegate live (source 1 receipt + 3 undelegations)",
+    "episode022": "Production Vercel Magic Action E2E: $31.38 TAKE, finalize 2.839s, base tx 5mMnrr48..., source 1 receipt + bonus, 3 undelegations, no fallback"
   },
   "ownerActions": [
     "Build portal login (wallet + Telegram/OTP)",

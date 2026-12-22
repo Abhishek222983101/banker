@@ -32,6 +32,7 @@ last_updated: 2026-12-22 05:50 UTC
 | Episode 018 (local live stage capture, post hero/story upgrade) | offer `$40.15` → OPEN case 2 → `$34.81` → mobile audience predict 1/1 → TAKE; receipt + bonus; 0 console errors | live screenshots `video/public/shots/live-stage*.png`, `watch-live-mobile.png` |
 | Episode 020 (dev finalize sanity, source-4 fallback) | TAKE `$28.18`, fallback `admin_finalize_episode` settled receipt source 4 + bonus; used to verify fallback still works | verified onchain |
 | **Episode 021 (Magic Actions live)** | offer `$39.93` → OPEN case 1 → `$31.53` → TAKE. TEE `finalize` payout + public flip + `commit_and_undelegate`; base action tx `B6K1ngJy…` ran `ProcessUndelegation` ×3 + `RecordEpisode`; receipt source `1`, bonus paid; Episode/CaseBook/PredictionBox owned by program on base; no admin fallback | `docs/evidence/magic-action-episode-21.json` |
+| **Episode 022 (production Vercel Magic Action E2E)** | offer `$39.73` → OPEN case 1 → `$31.38` → TAKE. Production `POST /api/episodes/22/finalize` completed in 2.839s; base action tx `5mMnrr48…` ran `ProcessUndelegation` ×3 + `RecordEpisode`; receipt source `1`, bonus paid, accounts owned by program on base; no admin fallback tx | `docs/evidence/prod-episode-22-magic-action.json` |
 
 ## Demo film
 
@@ -42,7 +43,7 @@ last_updated: 2026-12-22 05:50 UTC
 
 ## House / funds
 
-- House inactive after episodes 013–021; next episode 022. Episode 021's three show accounts are undelegated back to the program on base; older episodes remain delegated to the TEE.
+- House inactive after episodes 013–022; next episode 023. Episodes 021 and 022 have all three show accounts undelegated back to the program on base; older episodes remain delegated to the TEE.
 - HouseVault topped up with devnet test USDC; BonusVault ~0.6 SOL; faucet ~1.9 SOL; admin ~7.7 SOL; extra 13 SOL key untouched and unspent. Test value only.
 
 ## Owner-only remaining

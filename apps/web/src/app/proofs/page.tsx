@@ -157,6 +157,7 @@ export default function ProofsPage() {
               <div className="mini-row"><span>RECEIPT</span><b>outcome 1 · $31.53 test USDC · source 1 · +0.05 SOL</b></div>
               <div className="mini-row"><span>BASE ACCOUNTS</span><b>Episode · CaseBook · PredictionBox owned by program</b></div>
             </div>
+            <p className="muted-small" style={{ margin: "0 0 12px" }}>Production Vercel episode 022 repeated the same path end-to-end: finalize returned in 2.839s, base action tx <code>5mMnrr48…</code> ran three undelegations + <code>RecordEpisode</code>, receipt source 1 + bonus, accounts owned by program, no admin fallback. <a href="https://github.com/Abhishek222983101/banker/blob/master/docs/evidence/prod-episode-22-magic-action.json" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>prod-episode-22 JSON ↗</a></p>
             <div className="row" style={{ gap: 8 }}>
               <a className="btn sm" href="https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet" target="_blank" rel="noreferrer">Base action tx ↗</a>
               <a className="btn sm ghost" href="https://github.com/Abhishek222983101/banker/blob/master/docs/evidence/magic-action-episode-21.json" target="_blank" rel="noreferrer">Evidence JSON ↗</a>

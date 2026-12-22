@@ -40,7 +40,7 @@ last_updated: 2026-12-22 05:50 UTC
 - `cargo test`: 7/7; `tsc --noEmit`; `next build`; Vercel prod build green.
 - Local Playwright E2E ep 017 and ep 018 (new hero/story/font): fresh burner, mobile audience prediction 1/1, OPEN case, next offer, TAKE, ER payout + base receipt + bonus, 0 console errors; 390/900/1440 no overflow.
 - Production pages checked: `/`, `/judges`, `/proofs`, `/rules`, `/play`, `/episode/17` (desktop/mobile, 0 console errors, no overflow); `/api/router` + `/api/payments` live.
-- HouseVault/BonusVault funded for demos; House inactive after episode 021; next episode 022. Episode 021 verified Magic Action base receipt + three undelegations.
+- HouseVault/BonusVault funded for demos; House inactive after episode 022; next episode 023. Episodes 021 (local) and 022 (production Vercel, 2.839s) verified Magic Action base receipt (source 1) + three undelegations.
 
 ## Notes
 

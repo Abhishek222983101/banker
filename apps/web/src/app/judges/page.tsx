@@ -61,7 +61,7 @@ const STACK = [
   { product: "MagicBlock VRF", job: "ER request + callback shuffle the six cases; nonce recorded", proof: "deal callback + nonce in episode 007 receipt", href: "/proofs#vrf-er" },
   { product: "Pricing Oracle", job: "Pinned Pyth Lazer SOL/USD feed; owner/freshness/bounds checks; deterministic offer", proof: "formula on /rules; offer vectors in Rust tests", href: "/rules#formula" },
   { product: "eSPL / test USDC", job: "Program-controlled HouseVault payout once on the ER; payout_paid guard", proof: "receipts on base + ER finalize sigs; test USDC no cash value", href: "/proofs#espl" },
-  { product: "Magic Actions", job: "finalize schedules commit_and_undelegate + post-undelegate record_episode; base tx undelegates 3 accounts and writes receipt + bonus", proof: "episode 021 action tx + source-1 receipt + 3 undelegations", href: "/proofs#magic-action" },
+  { product: "Magic Actions", job: "finalize schedules commit_and_undelegate + post-undelegate record_episode; base tx undelegates 3 accounts and writes receipt + bonus", proof: "episode 021 + prod 022 action tx · source-1 receipt · 3 undelegations", href: "/proofs#magic-action" },
   { product: "Magic Router", job: "Live JSON-RPC route discovery + delegation status probe for show accounts", proof: "live stack panel below + /api/router", href: "#live-stack" },
   { product: "Payments API", job: "Live balance + delegation checks for HouseVault across base / Private ER (devnet-private)", proof: "live stack panel below + /api/payments", href: "#live-stack" },
 ];
@@ -75,6 +75,7 @@ const ARTIFACTS = [
   ["Lucky-case win path (production ep 016)", `${GITHUB}/blob/master/docs/evidence/prod-lucky-win.json`],
   ["Local UI re-test episode 017", `${GITHUB}/blob/master/docs/evidence/local-episode-17-ui-e2e.json`],
   ["Magic Actions + commit/undelegate (episode 021)", `${GITHUB}/blob/master/docs/evidence/magic-action-episode-21.json`],
+  ["Production Vercel Magic Action repeat (episode 022)", `${GITHUB}/blob/master/docs/evidence/prod-episode-22-magic-action.json`],
   ["Deploy slot + SHA-256 hash evidence", `${GITHUB}/blob/master/docs/evidence/final-deploy.json`],
   ["Rust unit test output (7 passed)", `${GITHUB}/blob/master/docs/evidence/unit-tests.txt`],
   ["Demo video (real production run)", VIDEO],

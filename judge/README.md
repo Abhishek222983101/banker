@@ -68,7 +68,7 @@ Also: live Magic Actions `commit_and_undelegate` + post-undelegate receipt actio
 - **Canonical run (episode 007):** 7 base txs + 16 ER sigs, 5 offers, 6 predictions / 4 correct, TAKE `$10.27`, bonus paid → `docs/evidence/e2e-core.json`, `apps/web/src/data/proofs.json`.
 - **Privacy probe (episode 011, final deployed binary):** `docs/evidence/web-flow-and-privacy.json`.
 - **Production E2E (Vercel):** episode 013 (audience + timeout tick + TAKE), episode 015 (recorded demo), episode 016 (lucky-case win across five OPENs), episode 017 (local UI re-test) → `docs/evidence/prod-episodes.json`, `prod-lucky-win.json`, `local-episode-17-ui-e2e.json`.
-- **Magic Actions live run (episode 021):** TAKE `$31.53` → TEE `finalize` → `commit_and_undelegate` → base tx processed three undelegations + `RecordEpisode` (receipt `source 1`, bonus paid) → `docs/evidence/magic-action-episode-21.json`.
+- **Magic Actions live run (episode 021 + production ep 022):** TAKE `$31.53` (ep 021) and `$31.38` (prod ep 022) → TEE `finalize` → `commit_and_undelegate` → base tx processed three undelegations + `RecordEpisode` (receipt `source 1`, bonus paid); production finalize took 2.839s, no admin fallback → `docs/evidence/magic-action-episode-21.json`, `docs/evidence/prod-episode-22-magic-action.json`.
 - **Deploy evidence:** `docs/evidence/final-deploy.json` (slot 535770992 + hash).
 - **Tests:** `docs/evidence/unit-tests.txt` (7 passed).
 - **Film source & storyboard:** `video/` (`script.json`, `src/`, `tools/`, `README.md`).

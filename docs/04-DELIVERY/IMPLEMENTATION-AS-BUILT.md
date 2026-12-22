@@ -69,7 +69,7 @@ UI: Instrument Serif display, Instrument Sans UI, IBM Plex Mono data; light stud
 
 - `node --import tsx scripts/verify/verify-proofs.ts` → **74/74** required checks (onchain bytes hash, House constants, base confirmations, receipts 7/11/13/15/16/17, privacy JSON, episode 021 Magic Action base tx + source-1 receipt + three undelegated accounts, lucky path, demo copy hashes, offer vectors, Rust capture, prod `/api/health`, `/api/router`, `/api/payments`).
 - `cargo test` 7/7; `tsc --noEmit`; `next build`; Vercel prod build.
-- Production E2E episodes 013/015/016; local E2E 009/011/017/018/019/020/021; episode 021 verified Magic Actions live (source-1 receipt, no admin fallback) and episode 020 verified the source-4 fallback; 0 console errors/no overflow desktop+mobile.
+- Production E2E episodes 013/015/016/022; local E2E 009/011/017/018/019/020/021; episodes 021 (local) and 022 (production Vercel, 2.839s) verified Magic Actions live (source-1 receipt, three undelegations, no admin fallback) and episode 020 verified the source-4 fallback; 0 console errors/no overflow desktop+mobile.
 - Demo film QA: 97.9s, −14.0 LUFS, peak −0.9 dBFS, 0 black frames, 0 silences >0.6s.
 
 ## 7. Deployment notes

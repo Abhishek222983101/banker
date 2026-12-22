@@ -115,7 +115,8 @@
     "demoVideoMirror": "apps/web/public/demo/banker-demo.mp4",
     "videoSource": "video/README.md",
     "localUiRetestHero": "docs/evidence/local-episode-18-ui-e2e.json",
-    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json"
+    "magicActionEpisode21": "docs/evidence/magic-action-episode-21.json",
+    "productionMagicActionEpisode22": "docs/evidence/prod-episode-22-magic-action.json"
   },
   "verification": {
     "command": "node --import tsx scripts/verify/verify-proofs.ts",
@@ -201,6 +202,19 @@
         "predictionBox"
       ],
       "baseActionSig": "B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu"
+    },
+    "episode022Production": {
+      "path": "Production Vercel Magic Actions + commit_and_undelegate (TAKE offer)",
+      "payoutMicroUsdc": 31383136,
+      "receiptSource": 1,
+      "bonusPaid": true,
+      "finalizeMs": 2839,
+      "undelegatedAccounts": [
+        "episode",
+        "casebook",
+        "predictionBox"
+      ],
+      "baseActionSig": "5mMnrr48Q8R3SVmbSCFtvCE34V2N7m2oLZzN7DHfcLyJ3jmAUjrqkG8EBe57GZJMWtP3EAFXrL6F37yKcjyYfoHL"
     }
   },
   "ownerOnlyRemaining": [

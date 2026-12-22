@@ -1,0 +1,81 @@
+{
+  "at": "2026-12-22T06:48:00.462Z",
+  "network": "devnet",
+  "episodeId": "22",
+  "environment": "production Vercel (https://banker-web-beryl.vercel.app)",
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "programSlot": 535770992,
+  "programSha256": "b77cef8b782f94082c5944aa3f9fff3398f3744e5c5066df51cff583aeed89d8",
+  "title": "Production E2E: Magic Actions + commit_and_undelegate finalize through Vercel",
+  "note": "Fresh production run on Vercel. Embedded burner opened episode 22, VRF dealt, offer $39.73 -> OPEN case 1 -> offer $31.38 -> TAKE. TEE finalize scheduled commit_and_undelegate + post-undelegate RecordEpisode; finalize endpoint completed in 2.839s with source-1 receipt and no admin fallback.",
+  "flow": [
+    "Vercel /api/episodes POST -> TEE delegation + PER + VRF deal (phase 4)",
+    "POST advance -> offer $39.73; POST choice OPEN case 1; advance -> offer $31.38; POST choice TAKE",
+    "POST finalize -> TEE finalize + commit_and_undelegate + Magic Action; base receipt source 1 + bonus; 2.839s"
+  ],
+  "signatures": {
+    "erFinalize": "2nce3x7f4RiNyW19C6Mjwagb8UkWTpCdYmgSoJPiaMrCWX37x3xjssbgN2kT5sN2DXALGWkAFLzKE1VANeGcv1wx",
+    "baseAction": "5mMnrr48Q8R3SVmbSCFtvCE34V2N7m2oLZzN7DHfcLyJ3jmAUjrqkG8EBe57GZJMWtP3EAFXrL6F37yKcjyYfoHL"
+  },
+  "explorer": {
+    "baseAction": "https://explorer.solana.com/tx/5mMnrr48Q8R3SVmbSCFtvCE34V2N7m2oLZzN7DHfcLyJ3jmAUjrqkG8EBe57GZJMWtP3EAFXrL6F37yKcjyYfoHL?cluster=devnet"
+  },
+  "baseActionTx": {
+    "slot": 535778074,
+    "err": null,
+    "logCount": 59,
+    "highlights": [
+      "Program log: WARN: noop; empty diff sent",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: ProcessUndelegation",
+      "Program log: Instruction: RecordEpisode"
+    ]
+  },
+  "accounts": {
+    "episode": {
+      "address": "3f19JxyzkMJuu5mhYcHQYpR1wiRv7ypRBNSrCNqbb3Hh",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 1544
+    },
+    "casebook": {
+      "address": "6XTRVZNdVribUnVKuiY4K1jSgS2UdVDiyd2W1nBjcDdD",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 520
+    },
+    "predictionBox": {
+      "address": "CZvpxEGZ2JxztWkr17qwLBRQVZWVEuvvha4jawNax69e",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 264
+    },
+    "receipt": {
+      "address": "64qGCZTEj9DovCBK7QqP4HqkeuLhnQXbZB6MEvtubcdS",
+      "owner": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+      "bytes": 520
+    }
+  },
+  "receipt": {
+    "episodeId": "22",
+    "contestant": "Ckm861HnxfoRV9oGoHncQ8ZjBCPpCi86Dzga72tw12zL",
+    "outcome": 1,
+    "payoutAmount": 31383136,
+    "payoutKind": 1,
+    "luckyCase": 0,
+    "revealedMask": 63,
+    "offerCount": 2,
+    "finalOfferAmount": 31383136,
+    "audiencePredictions": 0,
+    "audienceCorrectTotal": 0,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 1,
+    "abortReason": 0,
+    "settledTs": 1797922040
+  },
+  "undelegatedOnBase": {
+    "episode": false
+  },
+  "episodePhaseOnBase": 10,
+  "productionFinalizeMs": 2839,
+  "adminFallbackSig": null
+}
