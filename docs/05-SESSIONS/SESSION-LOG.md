@@ -1,10 +1,18 @@
 ---
 doc: session-log
 status: filled
-last_updated: 2026-12-21 19:40 UTC
+last_updated: 2026-12-22 01:30 UTC
 ---
 
 # SESSION-LOG
+
+## 2026-12-22 01:30 UTC — BANKER shipped, deployed, proven and recorded; owner submit remaining
+- Built and deployed Anchor 1.2.2 program `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (final slot 535682182, debug instructions removed, binary hash verified). Private ER/TEE, no-member PER, VRF, Pyth Lazer SOL/USD Oracle, eSPL single payout, client_tick timeout, operator-attested base receipt + SOL bonus, admin recovery; 7 Rust tests pass.
+- Built Next.js 16.5.0 app (`apps/web`) with landing, play, live episode, audience watch, result/receipt, proof wall, rules, APIs; embedded burner + faucet + TEE auth; desktop 1440 / mobile 390 verified; adapted 4 21st components with credits.
+- Devnet evidence: canonical episode 007 (7 base + 16 ER sigs); final-binary privacy probe episode 011 (null/null live -> readable after finalize); local E2E 009; production Vercel runs 013 (audience + timeout tick + TAKE $28.65), 015 (recorded demo, audience 1/1, TAKE $28.50), 016 (lucky-case win path, 5 opens, payout $3.16). Evidence in `docs/evidence/`.
+- Deployed production `https://banker-web-beryl.vercel.app` (Node 22 + rpc-websockets 9.3.0 override fix); recorded 58.2s captioned demo video `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; OG image added.
+- Wrote as-built docs: README, LIMITS, PROOFS, IMPLEMENTATION-AS-BUILT, CURRENT-STATE, SUBMISSION-FINAL, HANDOFF, CHANGELOG, DECISIONS D-012..D-017, OPEN-QUESTIONS resolution; pushed public repo commits through 723a027 + follow-up docs/scripts commit.
+- Honest cuts: Magic Actions, Hydra, SessionTokenV2, Ephemeral AudienceRoom, Payments API, Router, multi-asset Oracle, leaderboard/clips/sponsor admin, durable signature DB. Devnet/test value only; TEE operator trust. Owner remaining: Build portal login (wallet + Telegram/OTP), real X/Telegram/team handles, final submit + confirmation, post-event key rotation. Preserved devnet SOL/funds (~7.7 SOL admin, ~1.97 SOL faucet, ~0.65 SOL bonus vault; provided 13 SOL key not stored/spent).
 
 ## 2026-12-21 21:10 UTC — docs, 21st plan, diagrams, toolkit + OpenCode mirror complete; awaiting Q-001
 - Wrote complete six-doc set + supporting docs: idea stress-test, PRD, WORKFLOWS, APP-FLOW, TRD, DATA-MODEL, SYSTEM-ARCHITECTURE, UI-UX-BRIEF, DESIGN-SYSTEM, LANDING-SPEC, COMPONENTS-21ST, THREAT-MODEL, CANON, SUBMISSION-KIT, BUILD-PLAN (T0-relative 10.5h), SETUP-AND-TOOLKIT; updated START-HERE/state/CURRENT-STATE/DECISIONS/OPEN-QUESTIONS/CHANGELOG/HANDOFF/SCENARIOS/.env.example per later step.

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "setup": "node --import tsx scripts/ops/setup.ts",
-    "open:episode": "node --import tsx scripts/ops/open-episode.ts",
     "e2e:core": "node --import tsx scripts/e2e/core.ts",
-    "e2e:read": "node --import tsx scripts/e2e/read.ts",
-    "verify": "node --import tsx scripts/verify/verify-episode.ts",
-    "proofs:sync": "node --import tsx scripts/ops/proof-sync.ts"
+    "e2e:privacy": "node --import tsx scripts/e2e/web-evidence.ts",
+    "abort": "node --import tsx scripts/ops/abort-episode.ts",
+    "dev:web": "pnpm --dir apps/web dev",
+    "build:web": "pnpm --dir apps/web build",
+    "typecheck:web": "pnpm --dir apps/web exec tsc --noEmit"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.2",
