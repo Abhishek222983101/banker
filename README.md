@@ -69,6 +69,16 @@ Catalog: `0.035/5`, `0.055/8`, `0.085/12`, `0.115/16`, `0.180/24`, `0.260/35` (S
 - **Deployment:** program upgrade slot `535682182`, SHA-256 `a9f9f6e7dfed7d30…` matches onchain dump. `docs/evidence/final-deploy.json`.
 - **Verify deeper:** **[PROOFS.md](PROOFS.md)**.
 
+## Product & business angle
+
+BANKER is designed as a repeatable live-show format, not a one-off demo:
+
+- **Repeatable episodes:** one live episode at a time, ~15–60 seconds of real app play per offer window, instant ER moves, deterministic rules, and a public receipt after every show. It can run as a weekly devnet show or streamed segment.
+- **Sponsor-funded cases:** a sponsor can fund branded prize cases with a hard, locked maximum liability before the show (locked House liability + vault coverage check). The show produces a clippable result and public proof. In this pilot the HouseVault was prefunded by us; there are no commercial sponsors or real prizes yet.
+- **Free audience league:** audience seats are free and the same PredictionBox resolves each round. A future season leaderboard (not built in this pilot) can turn correct calls into retention and sponsor impressions without paid-entry or gambling mechanics.
+- **Why the format needs MagicBlock:** hidden cases require private execution (Private ER + PER); the live loop needs cheap instant transactions (ER); fairness needs unbounded randomness (VRF); "the Banker is the market" needs live Oracle data on the rollup; instant prizes need eSPL; proof needs base receipts. Remove any of those and the show either leaks, gets stale, or becomes a backend trust exercise.
+- **Roadmap after this pilot (not built, not claimed):** restore trustless settlement via Magic Actions/commit, weekly sponsor episodes, season audience league, clips/distribution, creator-hosted show variants, multi-asset cases, real wallet/session onboarding, legal review for any real-value variant. Success metrics for a pilot would be returning predictors, episode completion, sponsor renewals, and clip views — not claimed here because this is a devnet pilot.
+
 ## Stack & repo map
 
 ```
