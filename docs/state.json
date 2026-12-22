@@ -2,7 +2,7 @@
   "project_name": "BANKER",
   "onboarded": true,
   "stage": "built-deployed-proven-awaiting-owner-submit",
-  "current_focus": "BANKER is built, deployed on devnet + Vercel, verified end-to-end, committed and pushed (public repo). Production flows 013/015 recorded; 58.2s demo video live at /demo/banker-demo.mp4; docs/proofs/limits as-built complete. Remaining owner-only: Build portal login (wallet+Telegram/OTP), real X/Telegram/team handles, final submit + confirmation; post-event key rotation.",
+  "current_focus": "BANKER is built, deployed devnet + Vercel, verified end-to-end, committed/pushed. Added /judges verification room, JUDGE-GUIDE.md, JUDGE-PROMPT.md, public verifier scripts/verify/verify-proofs.ts (68/68 checks, no admin key), redesigned showroom footer and responsive judge matrix; local episode 017 E2E re-test passed (34.90 USDC TAKE, audience 1/1, 11 tx rows, 0 errors). Remaining owner-only: Build portal login (wallet+Telegram/OTP), real X/Telegram/team handles, final submit + confirmation; post-event key rotation.",
   "next_question": "Owner: log into https://build.magicblock.app/?event=18&stage=blitz (wallet + Telegram/OTP), paste docs/04-DELIVERY/SUBMISSION-FINAL.md, fill real X/Telegram/team handles, submit by 08:00-08:30 UTC (hard 10:00 UTC), save confirmation; rotate devnet admin/faucet keys after event.",
   "open_questions": 0,
   "resolved_questions": [
@@ -31,10 +31,17 @@
   "repo": "https://github.com/Abhishek222983101/banker",
   "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
   "last_session": "2026-12-21 22:00-2026-12-22 01:00 UTC \u2014 built and deployed BANKER end-to-end, recorded demo video, wrote as-built docs/limits/proofs/submission draft, fixed production Vercel runtime (Node 22 + rpc-websockets override), verified home/play/live/watch/result/proofs/rules on desktop+mobile and production flow.",
-  "last_updated": "2026-12-22T01:35:00Z",
-  "repo_commit": "b070218",
+  "last_updated": "2026-12-22T02:20:00Z",
+  "repo_commit": "master (latest commit in git log)",
   "production_episodes": [
     "013",
     "015"
-  ]
+  ],
+  "judge_verification": {
+    "page": "https://banker-web-beryl.vercel.app/judges",
+    "guide": "JUDGE-GUIDE.md",
+    "prompt": "JUDGE-PROMPT.md",
+    "verifier": "scripts/verify/verify-proofs.ts",
+    "last_run": "68/68 required checks passed"
+  }
 }

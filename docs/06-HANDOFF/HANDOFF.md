@@ -13,6 +13,7 @@ last_updated: 2026-12-22 00:55 UTC
 - **App:** https://banker-web-beryl.vercel.app
 - **Play:** https://banker-web-beryl.vercel.app/play
 - **Proofs:** https://banker-web-beryl.vercel.app/proofs
+- **Judge room:** https://banker-web-beryl.vercel.app/judges (docs: `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`)
 - **Rules/limits:** https://banker-web-beryl.vercel.app/rules
 - **Demo video:** `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4` (file also at `docs/demo/banker-demo.mp4`)
 - **Repo:** https://github.com/Abhishek222983101/banker (public, `master`)
@@ -24,7 +25,7 @@ last_updated: 2026-12-22 00:55 UTC
 
 1. `README.md` — judge-facing front door, live links, what works, cuts, credits.
 2. `LIMITS.md` — honest cuts, trust model, devnet/test-value warnings.
-3. `PROOFS.md` — proof index and evidence files.
+3. `PROOFS.md` — proof index and evidence files. `JUDGE-GUIDE.md` / `JUDGE-PROMPT.md` — judge verification room and copy-paste reviewer prompt; run `node --import tsx scripts/verify/verify-proofs.ts` (68/68 checks).
 4. `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` — exact shipped architecture, APIs, deployment fixes.
 5. `docs/04-DELIVERY/CURRENT-STATE.md`, `DECISIONS.md` (D-012 onward), `OPEN-QUESTIONS.md` resolution log.
 
@@ -46,7 +47,9 @@ last_updated: 2026-12-22 00:55 UTC
 - Production E2E episode 013: burner faucet, open, offer, mobile audience predict, timeout auto-open, TAKE `$28.65`, bonus, receipt, 12 tx rows, settled watch. `/api/health` and `/api/episodes/7` 200.
 - Production demo episode 015: mobile audience OPEN prediction landed (1 sealed / 1 correct), contestant OPEN -> next offer -> TAKE `$28.50`, base receipt + bonus; recorded 58.2s captioned demo pinned in README/footer. Evidence `docs/evidence/prod-episodes.json`.
 - Production lucky-case path episode 016: lucky case 6 held, cases 1–5 opened across five offers, final non-lucky open triggers outcome 2 / payout kind 2, payout `$3.16` + bonus, base receipt; evidence `docs/evidence/prod-lucky-win.json`.
-- HouseVault topped up with test USDC and BonusVault with devnet SOL for demo runs (test value only). House inactive after production episodes 013–016; next episode 17. HouseVault/BonusVault topped up for demo runs (test/devnet value only).
+- Local browser E2E episode 017 after judge/footer update: fresh burner, mobile audience prediction, OPEN case 2, `$34.90` TAKE, ER payout + receipt + bonus, 11 tx rows, 0 console errors; `docs/evidence/local-episode-17-ui-e2e.json`.
+- Public verifier `node --import tsx scripts/verify/verify-proofs.ts`: **68/68 required checks passed** (no writer/admin key); `/judges`, enhanced dark footer, CopyableCommand cards verified prod 1440/390/900 with 0 errors/overflow.
+- HouseVault topped up with test USDC and BonusVault with devnet SOL for demo runs (test value only). House inactive after episodes 013–017; next episode 18. HouseVault/BonusVault topped up for demo runs (test/devnet value only).
 - No secrets in git/working tree/client: `.keys/`, `.env*`, `.vercel/`, `.env.local` ignored; verified before commit.
 
 ## Known risks / notes
@@ -64,11 +67,11 @@ last_updated: 2026-12-22 00:55 UTC
 ## Key files
 
 ```
-README.md · LIMITS.md · PROOFS.md
+README.md · LIMITS.md · PROOFS.md · JUDGE-GUIDE.md · JUDGE-PROMPT.md
 programs/banker/src/lib.rs
-apps/web/src/app/** · apps/web/src/components/** · apps/web/src/lib/server/chain.ts
+apps/web/src/app/** (incl. judges/) · apps/web/src/components/** · apps/web/src/lib/server/chain.ts
 apps/web/src/data/{banker-idl,devnet,proofs,replay}.json
-scripts/{ops/setup.ts,e2e/core.ts,e2e/web-evidence.ts,ops/abort-episode.ts}
+scripts/{ops/setup.ts,e2e/core.ts,e2e/web-evidence.ts,verify/verify-proofs.ts,ops/abort-episode.ts}
 config/devnet.json
 docs/evidence/{e2e-core,web-flow-and-privacy,setup,final-deploy}.json
 docs/04-DELIVERY/{IMPLEMENTATION-AS-BUILT,CURRENT-STATE,SUBMISSION-FINAL,DECISIONS}.md

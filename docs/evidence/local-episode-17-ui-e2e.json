@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-22T02:13:51.209Z",
+  "note": "Local dev server browser E2E after judge room/footer update: libs same devnet program; fresh burner, audience prediction, OPEN case 2, next offer, TAKE, ER payout + base receipt + bonus, 0 errors. UI test episode 017.",
+  "episodeId": "17",
+  "url": "http://localhost:3000/episode/17",
+  "phase": 10,
+  "contestant": "6KYSLRCseKkQ14xcCwtEGB4ffPWf8BRJ3Ff9CBWptmjM",
+  "offerCount": 2,
+  "audiencePredicted": [
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "audienceCorrect": [
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "receipt": {
+    "episodeId": "17",
+    "contestant": "6KYSLRCseKkQ14xcCwtEGB4ffPWf8BRJ3Ff9CBWptmjM",
+    "outcome": 1,
+    "payoutAmount": 34898607,
+    "payoutKind": 1,
+    "luckyCase": 3,
+    "revealedMask": 63,
+    "offerCount": 2,
+    "finalOfferAmount": 34898607,
+    "audiencePredictions": 1,
+    "audienceCorrectTotal": 1,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 4,
+    "abortReason": 0,
+    "settledTs": 1797905608
+  },
+  "baseReceiptSigs": [
+    {
+      "signature": "4X9TBM5uU4whj8N7D1oGDM5ch7wzod4aJ9Tp6AgQSfSZE43YSc6N7GH37b8y176T1JsMcF5LWicVfNCDULs93Svt",
+      "slot": 535709483,
+      "explorer": "https://explorer.solana.com/tx/4X9TBM5uU4whj8N7D1oGDM5ch7wzod4aJ9Tp6AgQSfSZE43YSc6N7GH37b8y176T1JsMcF5LWicVfNCDULs93Svt?cluster=devnet"
+    },
+    {
+      "signature": "43FM1NqZ9GWSaNK8P6zEZxTbsMKqrDT1iD9y292KXgKc9ZGhxjCyHmmMnVQL9rHYbSej2Hg5e4tvKpjkezBvD9th",
+      "slot": 535709382,
+      "explorer": "https://explorer.solana.com/tx/43FM1NqZ9GWSaNK8P6zEZxTbsMKqrDT1iD9y292KXgKc9ZGhxjCyHmmMnVQL9rHYbSej2Hg5e4tvKpjkezBvD9th?cluster=devnet"
+    }
+  ]
+}

@@ -20,6 +20,8 @@ last_updated: 2026-12-22 00:55 UTC
 | Play link | https://banker-web-beryl.vercel.app/play |
 | GitHub repo | https://github.com/Abhishek222983101/banker |
 | Proof wall | https://banker-web-beryl.vercel.app/proofs |
+| Judge room | https://banker-web-beryl.vercel.app/judges (paper guide `JUDGE-GUIDE.md`, reviewer prompt `JUDGE-PROMPT.md`) |
+| Public proof verifier | `node --import tsx scripts/verify/verify-proofs.ts` (no admin key, 68/68 required checks at last run) |
 | Rules & limits | https://banker-web-beryl.vercel.app/rules |
 | Demo video | https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (file: `docs/demo/banker-demo.mp4`) |
 | Program ID (devnet) | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet |
@@ -37,6 +39,8 @@ BANKER — Solana Blitz v11 (Play the Market)
 Live: https://banker-web-beryl.vercel.app
 Play: https://banker-web-beryl.vercel.app/play
 Proofs: https://banker-web-beryl.vercel.app/proofs
+Judges (verify criteria, matrix, cuts): https://banker-web-beryl.vercel.app/judges
+Verifier: node --import tsx scripts/verify/verify-proofs.ts (no admin key; 68/68 checks)
 Rules & limits: https://banker-web-beryl.vercel.app/rules
 Code: https://github.com/Abhishek222983101/banker
 Video: https://banker-web-beryl.vercel.app/demo/banker-demo.mp4
@@ -80,7 +84,7 @@ Stack: Anchor 1.2.2 program + ephemeral-rollups-sdk 0.20.2 + pyth-solana-receive
 - [x] No-wallet flow works on production (episode 013).
 - [x] Repo public with README first screen, LIMITS, PROOFS, live/proof/links after final push.
 - [x] Program explorer address + base receipt + ER evidence + privacy evidence + deploy hash JSON.
-- [x] `/rules` formula/curve/caps match deployed code; `/proofs` separates base vs ER and marks operator-attested/core cuts.
+- [x] `/rules` formula/curve/caps match deployed code; `/proofs` separates base vs ER and marks operator-attested/core cuts; `/judges` shows criteria map + honest 6-verified/6-cut MagicBlock matrix; `JUDGE-GUIDE.md`/`JUDGE-PROMPT.md` + `scripts/verify/verify-proofs.ts` pass 68/68 public checks (no admin key).
 - [x] No secrets in repo; keys only Vercel Production env / ignored files.
 - [ ] Owner fills real X/Telegram/team handles and verifies video plays incognito (or replaces with YouTube upload).
 - [ ] Owner logs into Build portal, pastes fields, submits, saves confirmation screenshot/text.

@@ -8,6 +8,7 @@
     "e2e:core": "node --import tsx scripts/e2e/core.ts",
     "e2e:privacy": "node --import tsx scripts/e2e/web-evidence.ts",
     "abort": "node --import tsx scripts/ops/abort-episode.ts",
+    "verify:proofs": "node --import tsx scripts/verify/verify-proofs.ts",
     "dev:web": "pnpm --dir apps/web dev",
     "build:web": "pnpm --dir apps/web build",
     "typecheck:web": "pnpm --dir apps/web exec tsc --noEmit"

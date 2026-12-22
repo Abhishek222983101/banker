@@ -1,10 +1,17 @@
 ---
 doc: session-log
 status: filled
-last_updated: 2026-12-22 01:30 UTC
+last_updated: 2026-12-22 02:20 UTC
 ---
 
 # SESSION-LOG
+
+## 2026-12-22 02:20 UTC — judge verification room, public verifier, reviewer prompt + showroom footer
+
+- Added `/judges` ("Inspect the show.") with criteria cards, honest 6-verified/6-cut MagicBlock matrix, no-bluff clause, copyable commands (`CopyableCommand`), artifact links, failure-case tests; added Judges to header nav + landing/proofs/footer links.
+- Added `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`, `scripts/verify/verify-proofs.ts` (`pnpm verify:proofs`); verifier passes **68/68** required checks (onchain program hash, House constants, base tx/receipts for 7/11/13/15/16/17, privacy JSON, video hashes, offer vectors, Rust tests, production health) with no admin key/writes.
+- Redesigned footer into dark baize showroom shell (title, CTAs, Show/Verify/Build columns, status strip, legal, wordmark); fixed `.job-list` mixed-node wrap bug; mobile judge matrix stacks as cards; command boxes stack for full visibility.
+- Re-tested local live episode 017 after additions (fresh burner, mobile audience prediction 1/1, OPEN case 2, TAKE `$34.90`, ER payout + base receipt + bonus, 11 tx rows, 0 console errors; `docs/evidence/local-episode-17-ui-e2e.json`); production `/`, `/judges`, `/proofs`, `/rules`, `/play`, `/episode/17` checked desktop/mobile 0 errors, no overflow; deployed Vercel. Owner-only Build submit remains.
 
 ## 2026-12-22 01:30 UTC — BANKER shipped, deployed, proven and recorded; owner submit remaining
 - Built and deployed Anchor 1.2.2 program `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (final slot 535682182, debug instructions removed, binary hash verified). Private ER/TEE, no-member PER, VRF, Pyth Lazer SOL/USD Oracle, eSPL single payout, client_tick timeout, operator-attested base receipt + SOL bonus, admin recovery; 7 Rust tests pass.

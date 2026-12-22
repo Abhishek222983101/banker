@@ -226,6 +226,7 @@ export default function Home() {
                 </div>
                 <div className="row" style={{ marginTop: 18 }}>
                   <Link href="/proofs" className="btn sm">Open proof wall</Link>
+                  <Link href="/judges" className="btn sm">Judge verification room</Link>
                   <Link href="/rules#limits" className="btn sm ghost">Read limits</Link>
                 </div>
               </div>

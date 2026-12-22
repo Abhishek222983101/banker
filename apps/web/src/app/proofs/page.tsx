@@ -47,6 +47,7 @@ export default function ProofsPage() {
             </div>
             <div className="row">
               <Link href={`/episode/${proofs.episodeId}`} className="btn">Open episode result</Link>
+              <Link href="/judges" className="btn">Judge guide</Link>
               <Link href="/rules#limits" className="btn ghost">Read limits</Link>
             </div>
           </div>

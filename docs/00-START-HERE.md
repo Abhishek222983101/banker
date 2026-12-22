@@ -15,6 +15,7 @@ last_updated: 2026-12-22 01:05 UTC
 | Live app | https://banker-web-beryl.vercel.app |
 | Play | https://banker-web-beryl.vercel.app/play |
 | Proofs | https://banker-web-beryl.vercel.app/proofs |
+| Judge room | https://banker-web-beryl.vercel.app/judges · `JUDGE-GUIDE.md` / `JUDGE-PROMPT.md` (public verifier 68/68 checks) |
 | Rules & limits | https://banker-web-beryl.vercel.app/rules |
 | Repo | https://github.com/Abhishek222983101/banker |
 | Demo video | `docs/demo/banker-demo.mp4` · https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 |
@@ -26,7 +27,7 @@ last_updated: 2026-12-22 01:05 UTC
 
 1. `README.md` — live links, what works, honest cuts, run commands, UI credits.
 2. `LIMITS.md` — cuts, TEE/operator trust, devnet/test-value disclaimers, production gaps.
-3. `PROOFS.md` — proof index: canonical episode 007 evidence, privacy probe episode 011, production episodes 013/015, final-deploy hash, Rust unit tests.
+3. `PROOFS.md` — proof index: canonical episode 007 evidence, privacy probe episode 011, production episodes 013/015/016, final-deploy hash, Rust unit tests. `JUDGE-GUIDE.md` / `JUDGE-PROMPT.md` / `/judges` — judge verification room + copy-paste reviewer prompt; `node --import tsx scripts/verify/verify-proofs.ts` (68/68 checks, no admin key).
 4. `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` — exact shipped program/API/UI flow, constants, deployment notes, deviations.
 5. `docs/04-DELIVERY/CURRENT-STATE.md` · `DECISIONS.md` (D-012 onward) · `OPEN-QUESTIONS.md` (resolution log) · `docs/06-HANDOFF/HANDOFF.md` · `CHANGELOG.md`.
 6. `docs/04-DELIVERY/SUBMISSION-FINAL.md` · `SUBMISSION-KIT.md` (pre-build plan; final note points to final fields).

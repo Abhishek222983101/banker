@@ -6,6 +6,13 @@ last_updated: 2026-12-21 18:40 UTC
 
 # CHANGELOG
 
+## 2026-12-22 02:15 UTC — judge verification room, public proof verifier, reviewer prompt + showroom footer
+
+- Added `/judges` page ("Inspect the show.") with stat cards, one-command verification panel (`CopyableCommand` copy buttons), no-bluff clause, six criteria cards, honest MagicBlock integration matrix (6 verified / 6 cut), artifact links, failure-case tests, CTA; responsive cards at mobile; added Judges to header nav and links from landing/proofs/README/footer.
+- Added root `JUDGE-GUIDE.md` and `JUDGE-PROMPT.md` (copy-paste skeptical judge prompt); added public verifier `scripts/verify/verify-proofs.ts` + `pnpm verify:proofs`; verifier passes **68/68 required checks** (onchain program hash, House constants, base tx/receipt checks for episodes 7/11/13/15/16/17, privacy JSON, demo video hashes, offer vectors, Rust tests, prod health). Removed unused broken scaffold scripts from root `package.json`.
+- Redesigned footer into dark baize showroom shell: brand/CTA/title, Play + Judge guide + 58s demo actions, Show/Verify/Build columns, status strip with program/slot/tests, legal/credits, oversized BANKER wordmark; fixed job-list inline flow and mobile matrix card layout; stacked command cards.
+- Re-tested end-to-end: local browser episode 017 (fresh burner, mobile audience prediction 1/1, OPEN case 2, TAKE `$34.90`, ER payout + base receipt + bonus, 11 tx rows, 0 errors; evidence `local-episode-17-ui-e2e.json`), production pages `/`, `/judges`, `/proofs`, `/rules`, `/play`, `/episode/17` at 1440/390 with 0 console errors and no overflow, `/judges` at 900w. Redeployed production; docs/state sync updated.
+
 ## 2026-12-22 00:55 UTC — BANKER built, deployed, proven (final build entry)
 
 - **Program:** Anchor 1.2.2 program `programs/banker/src/lib.rs` implemented and deployed devnet at `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (slot 535682182). Accounts: base House/BonusVault; TEE Episode/CaseBook/PredictionBox; base EpisodeReceipt. Private ER/TEE, no-member PER, VRF, Pricing Oracle, eSPL payout, permissionless client_tick, emergency cancel. Debug instructions removed before final deploy; binary hash verified against onchain dump.

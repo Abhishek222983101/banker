@@ -3,6 +3,7 @@
 
 **Live:** https://banker-web-beryl.vercel.app  
 **Proof wall:** https://banker-web-beryl.vercel.app/proofs  
+**Judge room:** https://banker-web-beryl.vercel.app/judges · **Judge guide:** [JUDGE-GUIDE.md](JUDGE-GUIDE.md)  
 **Rules & limits:** https://banker-web-beryl.vercel.app/rules  
 **Demo video:** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
 **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
@@ -24,6 +25,19 @@ BANKER is a live onchain game show built for **Solana Blitz v11 — Play the Mar
 6. Result page shows the payout, every revealed case, the receipt, and the transaction log. `/proofs` links the canonical evidence.
 
 Quick tour without playing: `/` (interactive episode-007 replay) → `/proofs` → `/rules`.
+
+## Judges: verify us from bytes, not screenshots
+
+Open the in-app **Judge verification room** at **https://banker-web-beryl.vercel.app/judges** (paper version: [JUDGE-GUIDE.md](JUDGE-GUIDE.md); copy-paste reviewer prompt: [JUDGE-PROMPT.md](JUDGE-PROMPT.md)). No admin key or write transaction is needed:
+
+```bash
+pnpm install
+node --import tsx scripts/verify/verify-proofs.ts   # public devnet + repo + prod check
+```
+
+The verifier hashes onchain program bytes against `docs/evidence/final-deploy.json`, checks House constants, confirms all canonical base transactions and base receipts on devnet, validates the outsider privacy probe, checks production episodes 013/015/016 receipts, compares demo video copies, verifies offer math vectors and checks the exported Rust test capture and live production health.
+
+**MagicBlock integration, honest version:** 6 products are load-bearing and verified — **Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle, eSPL**. **6 products are cut and explicitly labelled** — Magic Actions commit/action (operator-attested base receipt replacement), Hydra crank (`client_tick` fallback), SessionTokenV2 (embedded burner + TEE auth), separate Ephemeral AudienceRoom (shared private PredictionBox), Payments API, Magic Router. No fake badges; details in `LIMITS.md`, `/proofs`, `/judges`, and the matrix below.
 
 ## What runs in one episode
 
@@ -103,6 +117,7 @@ pnpm install
 pnpm --dir apps/web dev          # http://localhost:3000
 pnpm --dir apps/web exec tsc --noEmit
 pnpm --dir apps/web build
+node --import tsx scripts/verify/verify-proofs.ts   # public proof verifier
 ```
 
 Chain scripts need a funded devnet key and the test-USDC mint key (NOT committed): local defaults are `~/.config/solana/id.json` and `.keys/faucet.json`, or set `ADMIN_KEYPAIR_PATH` / `FAUCET_KEYPAIR_PATH`. `config/devnet.json` contains deployed public addresses and the existing House/mint. With those local keys present:
@@ -116,6 +131,7 @@ Production env names are listed in `.env.example`; Vercel Production has `ADMIN_
 
 ## Documentation
 
+- **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — judge verification guide, criteria map, integration matrix, copy-paste skeptical reviewer prompt; live at `/judges`.
 - **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact shipped architecture, API/state flow, deployment notes, deviations.
 - **[docs/03-SYSTEM/DESIGN-SYSTEM.md](docs/03-SYSTEM/DESIGN-SYSTEM.md)** / **UI-UX Brief** / **LANDING-SPEC** — visual direction: Bunker-family daylight shell, hairlines, Allo/Instrument Serif/IBM Plex Mono, deep baize/brass stage.
 - **[docs/02-PRODUCT/PRD.md](docs/02-PRODUCT/PRD.md)** [WORKFLOWS](docs/02-PRODUCT/WORKFLOWS.md) [APP-FLOW](docs/02-PRODUCT/APP-FLOW.md) — product intent (as-built notes point here).

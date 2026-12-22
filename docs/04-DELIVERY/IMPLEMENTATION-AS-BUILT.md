@@ -17,7 +17,10 @@ last_updated: 2026-12-22 00:55 UTC
 | Live contestant episode | `/episode/[id]` | Live Private ER stage, TAKE hold-to-confirm, OPEN case picker, 20s countdown, auto offer/finalize, timeout tick, tx log, result/receipt view after settlement. |
 | Audience watch | `/episode/[id]/watch` | Free sealed TAKE/OPEN prediction per round; settled view exposes round-by-round correctness and case book. |
 | Proof wall | `/proofs` | Canonical episode-007 base/ER evidence table, privacy probe (episode 011), Oracle/VRF/eSPL/limits sections. |
+| Judge room | `/judges` | Criteria-by-criteria proof map, MagicBlock integration matrix (6 verified / 6 cut), no-bluff clause, copyable verification commands, artifact links, failure-case tests; linked from header, footer, landing, proof wall and README. |
 | Rules | `/rules` | Format, catalog, actual factor curve, timeout/abort, audience, settlement, honest limits/trust model. |
+| Judge docs (repo root) | `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md` | Paper judge guide + copy-paste skeptical reviewer prompt; `scripts/verify/verify-proofs.ts` public verifier (`68/68` required checks at last run, no admin key/writes). |
+| Footer | `SiteChrome.tsx` + globals.css | Showroom baize footer: CTA title, primary actions, three link columns (Show/Verify/Build), status strip (program/slot/tests), legal/credits, oversized BANKER wordmark; responsive 390/1440. |
 | APIs | `/api/*` | `health`, `current`, `session`, `faucet`, `episodes` (GET/POST), `episodes/[id]`, `episodes/[id]/advance`, `choice`, `predict`, `finalize`. |
 | Repo | `https://github.com/Abhishek222983101/banker` | Public; all source, docs, scripts, evidence. |
 | Production app | `https://banker-web-beryl.vercel.app` | Vercel project `abhishek-s-projects-c6c0ff0c/banker-web`, root `apps/web`, Node 22 runtime. |
@@ -104,6 +107,10 @@ Icons/design: neutral daylight shell; hairlines; deep baize stage `#0b2b24`; bra
 - Final-binary privacy probe `scripts/e2e/web-evidence.ts` episode 11: outsider reads null/null while live, readable after finalize; audience prediction; TAKE; payout `40,705,839` micro-USDC; bonus paid; evidence `web-flow-and-privacy.json`.
 - Emergency abort/recovery tested on episode 10 during development: ER `abort_show` + base `admin_cancel_episode`; informed the cut documentation.
 - Production Playwright full flow episode 13 on `banker-web-beryl.vercel.app`: session burner, faucet, open, offer, audience prediction in separate mobile context, timeout tick auto-open, contestant TAKE, finalize, result page 12 tx rows, settled audience page.
+- Production demo episode 015 (58.2s video) and lucky-case win episode 016 (five OPENs → outcome 2, $3.16 + bonus); evidence `prod-episodes.json`, `prod-lucky-win.json`.
+- Local browser E2E after judge-room/footer update (episode 017): fresh burner + faucet, mobile audience prediction, OPEN case 2, round-2 TAKE `$34.90`, ER payout + base receipt + bonus, 11 tx rows, 0 console errors; evidence `local-episode-17-ui-e2e.json`.
+- Public proof verifier `scripts/verify/verify-proofs.ts`: 68/68 required checks passed (no admin key, no writes) verifying onchain program hash, House constants, base confirmations/receipts, privacy evidence, video hashes, offer vectors, unit tests and production health.
+- Judge room `/judges`, footer redesign and CopyableCommand tested at 1440 / 900 / 390 with zero console errors and zero horizontal overflow; mobile matrix switches to stacked cards.
 - After production test, HouseVault was topped up further with devnet test USDC (mint authority + eSPL deposit + `fund_house_vault`) so demo users can open multiple max-liability episodes; BonusVault funded with devnet SOL.
 
 ## 5. Environment and deployment
