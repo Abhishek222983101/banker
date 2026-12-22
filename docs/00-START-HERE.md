@@ -16,7 +16,7 @@ last_updated: 2026-12-22 05:50 UTC
 | Judge room | https://banker-web-beryl.vercel.app/judges |
 | Proof wall | https://banker-web-beryl.vercel.app/proofs |
 | Rules & scope | https://banker-web-beryl.vercel.app/rules |
-| Demo film | `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4` · `docs/demo/banker-demo.mp4` (98s, voiced + captioned + scored) |
+| Demo film | `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4` · `docs/demo/banker-demo.mp4` (2:57, voiced + captioned + scored) |
 | Repo | https://github.com/Abhishek222983101/banker |
 | Program (devnet) | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` · slot `535770992` · hash `b77cef8b782f9408…` |
 

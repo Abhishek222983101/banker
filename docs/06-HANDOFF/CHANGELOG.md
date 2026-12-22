@@ -6,6 +6,12 @@ last_updated: 2026-12-22 05:50 UTC
 
 # CHANGELOG
 
+## 2026-12-22 — new 2:57 pitch film
+
+- Replaced the 98s film with a 2:57 pitch: why MagicBlock, problem and market, a real show (episode 023) and its Solana transaction, proof, next steps.
+- Episode 023 settled through the Magic Action: tx `53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe`.
+- Archive footage: *The Story of Television* (1956), Prelinger Archives, public domain.
+
 ## 2026-12-22 — final polish, live stack expansion, voiced demo film, judge dossier
 
 - **Program:** Anchor 1.2.2 devnet `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (slot 535770992, hash verified), 7 Rust tests; Private ER/TEE, no-member PER, VRF, Pricing Oracle, eSPL payout, timeout fallback, emergency recovery. Finalize now flushes mutated Episode data, schedules `MagicIntentBundleBuilder::commit_and_undelegate` for Episode/CaseBook/PredictionBox with a post-undelegate `record_episode` Magic Action bound to the action-authority PDA; base tx undelegates all three accounts + writes receipt source 1 + pays 0.05 SOL bonus. `admin_finalize_episode` source 4 remains fallback.

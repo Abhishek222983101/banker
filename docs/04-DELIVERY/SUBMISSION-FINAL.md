@@ -21,7 +21,7 @@ last_updated: 2026-12-22 06:50 UTC
 | Judge room | https://banker-web-beryl.vercel.app/judges |
 | Proof wall | https://banker-web-beryl.vercel.app/proofs |
 | Rules & scope | https://banker-web-beryl.vercel.app/rules |
-| Demo film (98s, voiced, captioned, scored) | https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 · `docs/demo/banker-demo.mp4` |
+| Demo film (2:57, voiced, captioned, scored) | https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 · `docs/demo/banker-demo.mp4` |
 | Repo | https://github.com/Abhishek222983101/banker |
 | Judge dossier | `judge/README.md` · `judge/manifest.json` · `JUDGE-GUIDE.md` · `JUDGE-PROMPT.md` |
 | Public verifier | `node --import tsx scripts/verify/verify-proofs.ts` (no admin key, **74/74 required checks**) |
@@ -42,7 +42,7 @@ Judge room: https://banker-web-beryl.vercel.app/judges
 Proofs: https://banker-web-beryl.vercel.app/proofs
 Rules & scope: https://banker-web-beryl.vercel.app/rules
 Repo: https://github.com/Abhishek222983101/banker
-Film (98s, voiced + captioned): https://banker-web-beryl.vercel.app/demo/banker-demo.mp4
+Film (2:57, voiced + captioned): https://banker-web-beryl.vercel.app/demo/banker-demo.mp4
 Program (devnet): HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX
 
 WHAT IT IS
@@ -90,7 +90,7 @@ BANKER is a repeatable live-show format: sponsor-funded branded prize cases with
 - [x] Repo public; README, judge dossier, `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`, `PROOFS.md`, `LIMITS.md`, `manifest.json`, video source present.
 - [x] Program explorer address + base receipts + ER evidence + Magic Action episode 021 base tx/receipt/undelegations + privacy probe + deploy hash + 7 Rust tests + 74/74 verifier.
 - [x] `/rules` formula/curve/caps match deployed code; `/proofs` separates base vs ER and links episode 021 Magic Action; `/judges` shows criteria map, 9-product live stack matrix, live Magic Router + Payments API panels.
-- [x] Demo film 97.9s voiced/captioned/scored at `/demo/banker-demo.mp4` + repo copies.
+- [x] Demo film 2:57 voiced/captioned/scored at `/demo/banker-demo.mp4` + repo copies.
 - [x] No secrets in repo or client; env secrets only in Vercel Production.
 - [ ] Owner fills real X/Telegram/team handles and Build portal login.
 - [ ] Owner submits, saves confirmation screenshot/text, rotates devnet keys after event.

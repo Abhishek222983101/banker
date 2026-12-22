@@ -6,7 +6,7 @@ last_updated: 2026-12-22 05:50 UTC
 
 # HANDOFF — BANKER
 
-**State:** build, devnet program (Magic Actions + commit_and_undelegate live), Vercel production, judge room, 74/74 public verifier, 97.9s voiced demo film, evidence and docs complete. Owner-only remaining: Build portal login/submit + real handles + post-event key rotation.
+**State:** build, devnet program (Magic Actions + commit_and_undelegate live), Vercel production, judge room, 74/74 public verifier, 2:57 voiced demo film, evidence and docs complete. Owner-only remaining: Build portal login/submit + real handles + post-event key rotation.
 
 ## Live
 
@@ -15,7 +15,7 @@ last_updated: 2026-12-22 05:50 UTC
 - Judge room: https://banker-web-beryl.vercel.app/judges
 - Proofs: https://banker-web-beryl.vercel.app/proofs
 - Rules: https://banker-web-beryl.vercel.app/rules
-- Film: https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`, 97.9s, voiced + captioned + scored)
+- Film: https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`, 2:57, voiced + captioned + scored)
 - Repo: https://github.com/Abhishek222983101/banker
 - Program devnet: `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (slot `535770992`, hash `b77cef8b782f9408…`)
 - Submission copy: `docs/04-DELIVERY/SUBMISSION-FINAL.md`
@@ -29,7 +29,7 @@ last_updated: 2026-12-22 05:50 UTC
 
 ## Owner next actions
 
-1. Review 97.9s demo film; if replacing/upload elsewhere keep real product flows, voice/captions, no secrets.
+1. Review 2:57 demo film; if replacing/upload elsewhere keep real product flows, voice/captions, no secrets.
 2. Log into Build portal (wallet + Telegram/OTP); copy fields from `docs/04-DELIVERY/SUBMISSION-FINAL.md`; fill real X/Telegram/team handles; submit; save confirmation.
 3. Rotate devnet admin/faucet/mint keys after event. The extra 13 SOL key pasted in chat was never stored/spent; rotate it.
 4. Keep prod alive for judging.

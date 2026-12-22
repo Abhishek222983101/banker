@@ -5,7 +5,7 @@
 **Proof wall:** https://banker-web-beryl.vercel.app/proofs  
 **Judge room:** https://banker-web-beryl.vercel.app/judges · **Judge guide:** [JUDGE-GUIDE.md](JUDGE-GUIDE.md)  
 **Rules & limits:** https://banker-web-beryl.vercel.app/rules  
-**Demo film (98s, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
+**Demo film (2:57, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
 **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
 **Repo:** https://github.com/Abhishek222983101/banker
 
@@ -105,7 +105,7 @@ apps/web/                     Next.js 16.5.0 + React 19.3.1 app (Vercel root)
 scripts/                      setup, direct E2E, web-flow + privacy evidence, recovery scripts
 config/devnet.json            deployed addresses / mint / vault
 judge/                        judge + agent dossier (README, manifest, EVIDENCE, ARCHITECTURE, PROMPT)
-video/                        Remotion demo film source + storyboard + voice/score tools
+video/                        Remotion source of the earlier 98s film
 docs/                         as-built docs, evidence, demo film, assets, handoff/changelog
 PROOFS.md · LIMITS.md         proof index + pilot scope
 docs/demo/banker-demo.mp4     demo film (also in apps/web/public/demo/)
@@ -136,7 +136,7 @@ Production env names are listed in `.env.example`; Vercel Production has `ADMIN_
 - **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — criteria → proof map, live stack verification, copy-paste skeptical reviewer prompt.
 - **[PROOFS.md](PROOFS.md)** — proof index, evidence files and reproduction commands.
 - **[LIMITS.md](LIMITS.md)** — pilot scope, trust boundaries, technical notes.
-- **[video/README.md](video/README.md)** — 98s film storyboard, voiceover script, audio/score, rebuild + QA pipeline.
+- **[video/README.md](video/README.md)** — earlier 98s film: storyboard, voiceover script, audio/score, rebuild + QA pipeline.
 - **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact architecture, APIs, constants, deployment notes.
 - **[docs/04-DELIVERY/CURRENT-STATE.md](docs/04-DELIVERY/CURRENT-STATE.md)** · **[SUBMISSION-FINAL.md](docs/04-DELIVERY/SUBMISSION-FINAL.md)** · **[HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG.md](docs/06-HANDOFF/CHANGELOG.md)**.
 - **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — clean read order.

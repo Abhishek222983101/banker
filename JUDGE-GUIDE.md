@@ -9,7 +9,7 @@ This is the paper version of the in-app **[Judge verification room](https://bank
 - **Proof wall:** https://banker-web-beryl.vercel.app/proofs
 - **Rules & scope:** https://banker-web-beryl.vercel.app/rules
 - **Repo:** https://github.com/Abhishek222983101/banker
-- **Demo film (98s, voiced + captioned):** https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`)
+- **Demo film (2:57, voiced + captioned):** https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 (`docs/demo/banker-demo.mp4`)
 - **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`
 - **Copy-paste reviewer prompt:** [`JUDGE-PROMPT.md`](JUDGE-PROMPT.md)
 
@@ -96,7 +96,7 @@ Also verified in the show: Magic Actions + commit_and_undelegate (episode 021, s
 | Production Vercel Magic Action repeat (episode 022, 2.839s finalize, base tx `5mMnrr48…`, source 1) | `docs/evidence/prod-episode-22-magic-action.json` |
 | Final deploy slot + binary SHA-256 | `docs/evidence/final-deploy.json` |
 | Rust unit tests (7 passed) | `docs/evidence/unit-tests.txt` |
-| Demo film (98s, voiced + captioned) | `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; source `video/` |
+| Demo film (2:57, voiced + captioned) | `docs/demo/banker-demo.mp4` + `/demo/banker-demo.mp4`; source `video/` |
 | Proof index / reproduction | `PROOFS.md` |
 | Pilot scope / trust notes | `LIMITS.md` |
 | Exact as-built architecture, APIs, deployment fixes | `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` |
