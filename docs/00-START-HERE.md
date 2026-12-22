@@ -20,13 +20,13 @@ last_updated: 2026-12-22 01:05 UTC
 | Demo video | `docs/demo/banker-demo.mp4` · https://banker-web-beryl.vercel.app/demo/banker-demo.mp4 |
 | Program (devnet) | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — slot 535682182; SHA-256 prefix `a9f9f6e7dfed7d30` matches dump |
 | Submission draft | `docs/04-DELIVERY/SUBMISSION-FINAL.md` (copy/paste; owner completes handles + login + submit) |
-| Time left | ~9 h to 10:00 UTC; target 08:00–08:30 UTC |
+| Time left | ~8.5 h to 10:00 UTC; target 08:00–08:30 UTC |
 
 ## Read first
 
 1. `README.md` — live links, what works, honest cuts, run commands, UI credits.
 2. `LIMITS.md` — cuts, TEE/operator trust, devnet/test-value disclaimers, production gaps.
-3. `PROOFS.md` — proof index: canonical episode 007 evidence, privacy probe episode 011, production episode 013, final-deploy hash.
+3. `PROOFS.md` — proof index: canonical episode 007 evidence, privacy probe episode 011, production episodes 013/015, final-deploy hash, Rust unit tests.
 4. `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` — exact shipped program/API/UI flow, constants, deployment notes, deviations.
 5. `docs/04-DELIVERY/CURRENT-STATE.md` · `DECISIONS.md` (D-012 onward) · `OPEN-QUESTIONS.md` (resolution log) · `docs/06-HANDOFF/HANDOFF.md` · `CHANGELOG.md`.
 6. `docs/04-DELIVERY/SUBMISSION-FINAL.md` · `SUBMISSION-KIT.md` (pre-build plan; final note points to final fields).
@@ -37,7 +37,7 @@ Pre-build specs (`docs/01-BUSINESS`, `02-PRODUCT`, `03-SYSTEM`, `BUILD-PLAN.md`)
 
 - **Program (`programs/banker/src/lib.rs`):** Anchor 1.2.2 + ephemeral-rollups-sdk 0.20.2 + pyth-solana-receiver-sdk 2.0.0, deployed devnet. Base House/BonusVault; TEE Episode/CaseBook/PredictionBox; base EpisodeReceipt. Private ER/TEE, no-member PER + public flip, VRF deal, Pricing Oracle SOL/USD, eSPL HouseVault single payout, permissionless `client_tick` timeout, admin finalize attestation, emergency cancel. Debug instructions removed before final deploy.
 - **App (`apps/web`):** Next.js 16.5.0 + React 19.3.1; Bunker-family daylight shell + deep baize/brass stage; Allo/Instrument Serif/IBM Plex Mono; `/`, `/play`, `/episode/[id]`, `/episode/[id]/watch`, `/proofs`, `/rules`; APIs for session/faucet/episode lifecycle. Embedded burner cookie + devnet faucet + TEE auth, mobile + desktop, no wallet extension.
-- **Evidence:** episode 007 full base+ER run (`docs/evidence/e2e-core.json`); episode 011 final-binary privacy probe (`web-flow-and-privacy.json`: outsider CaseBook/PredictionBox null while live, readable after finalize; payout $40.71 + bonus); local episode 009 browser E2E; production episode 013 Vercel flow (audience prediction, timeout tick, TAKE $28.65, receipt + 12 tx rows); deploy hash/slot (`final-deploy.json`); 61.6s captioned demo video.
+- **Evidence:** episode 007 full base+ER run (`docs/evidence/e2e-core.json`); episode 011 final-binary privacy probe (`web-flow-and-privacy.json`: outsider CaseBook/PredictionBox null while live, readable after finalize; payout $40.71 + bonus); local episode 009 browser E2E; production episodes 013/015 Vercel flows (audience prediction, timeout tick, TAKE $28.65/$28.50, receipts + tx rows; episode 015 audience 1/1 correct); deploy hash/slot (`final-deploy.json`); 58.2s captioned demo video.
 - **Cuts (honest):** Magic Actions commit/undelegate (base receipt is operator-attested source 4), Hydra crank (`client_tick` instead), SessionTokenV2 (embedded burner), separate Ephemeral AudienceRoom (shared Episode+PredictionBox), Payments API/Router (free direct RPC), multi-asset Oracle, leaderboard/clips/sponsor admin, durable signature DB. TEE is operator-trust privacy, not ZK. Devnet only; test USDC/devnet SOL have no cash value.
 
 ## Hard rules still in force

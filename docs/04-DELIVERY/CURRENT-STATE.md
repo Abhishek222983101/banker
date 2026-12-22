@@ -19,8 +19,9 @@ last_updated: 2026-12-22 00:55 UTC
   - Episode 009 local browser E2E: open, audience predict, contestant OPEN, next offer, timeout auto-tick, duplicate predict rejected (6034), TAKE, finalize, result & settled watch.
   - Episode 011 final-binary API/chain probe: outsider reads CaseBook null / PredictionBox null / Episode readable while live; both readable after finalize; payout `$40.71`, bonus paid. `docs/evidence/web-flow-and-privacy.json`.
   - Episode 013 production browser E2E on Vercel: fresh burner + faucet, show opened, offer live, separate mobile audience locked prediction, timeout tick auto-opened case, contestant TAKE `$28.65`, base receipt + bonus, 12 tx rows on result page, audience settled page showed correct round.
+  - Episode 015 production demo run recorded as video: audience OPEN prediction landed (1 sealed / 1 correct), contestant OPEN → next offer → TAKE `$28.50`, base receipt + bonus paid; 58.2s captioned MP4 in `docs/demo/` + `/demo/banker-demo.mp4`. Receipts + base signatures: `docs/evidence/prod-episodes.json`.
   - Mobile 390px checks: no horizontal overflow on all six top pages; desktop 1440px screenshots reviewed.
-- **House funding:** HouseVault topped up with additional test USDC via mint + eSPL deposit + `fund_house_vault` after payouts; BonusVault restored with devnet SOL. House inactive after production episode 013; next episode 14. Test USDC only, no cash value.
+- **House funding:** HouseVault topped up with additional test USDC via mint + eSPL deposit + `fund_house_vault` after payouts; BonusVault restored with devnet SOL. House inactive after production episodes 013/014/015; next episode 16 (totalOpened 15, totalPaidOut 214,997,564 micro-USDC at last check). Test USDC only, no cash value.
 - **Docs:** `LIMITS.md`, `PROOFS.md`, `README.md`, `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` are authoritative. Spec docs carry an AS-BUILT NOTE; factor curve lines corrected where wrong.
 - **21st.dev:** 14/14 fetched on 2026-12-21; 4 components actually adapted (OfferTicker #29806, HoldButton #23527, ReceiptStamp #52971, TicketCard #44106), attributed in README; rest rejected/spare/not integrated. No key values printed/committed.
 
@@ -39,7 +40,7 @@ last_updated: 2026-12-22 00:55 UTC
 
 ## Open / remaining for owner
 
-- Demo video file (produced in `docs/demo/` + `apps/web/public/demo/`, served at `/demo/banker-demo.mp4`; README linked).
+- Demo video file produced: `docs/demo/banker-demo.mp4` + `apps/web/public/demo/banker-demo.mp4`, served at `/demo/banker-demo.mp4`; README + footer linked.
 - Build portal login/submission: owner handles wallet + Telegram/OTP login, project X/Telegram/team handles and final submission form. Copy-paste draft in `docs/04-DELIVERY/SUBMISSION-FINAL.md`.
 - Project X/Telegram/team handles are not known; use placeholders in form, do not invent.
 - Post-event: rotate admin/faucet devnet keys because one devnet keypair was pasted into chat earlier (not committed/logged); rotate the test-USDC mint authority/admin after judging. No secrets in repo.

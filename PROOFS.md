@@ -51,7 +51,7 @@ Episode 007 receipt summary: outcome 1 (offer accepted), payout `10,270,522` mic
 
 ## Limits on these proofs
 
-- Episode 007 was recorded before a final program upgrade that **only removed two debug instructions**; the settlement math and account schema did not change. Episode 011 and production episode 013 exercise the final deployed binary. Details: `LIMITS.md`, `docs/evidence/final-deploy.json`.
+- Episode 007 was recorded before a final program upgrade that **only removed two debug instructions**; the settlement math and account schema did not change. Episode 011 and production episodes 013/015 exercise the final deployed binary. Details: `LIMITS.md`, `docs/evidence/final-deploy.json`.
 - The base receipt is an **operator-attested** `admin_finalize_episode` transaction because Magic Action commit/undelegate was cut. The ER payout and permission flips happen in the preceding ER `finalize` signature. Do not read the base receipt as an onchain Magic Action.
 - ER signatures are rollup-level signatures. They confirm via MagicBlock TEE RPC (`getSignatureStatuses`), not via Solana base Explorer.
 - Test USDC and devnet SOL have no cash value. No claim here implies real-money prizes.
