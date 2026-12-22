@@ -58,6 +58,13 @@ export default function ProofsPage() {
             </div>
           </div>
 
+          <div className="banner" role="note">
+            <BadgeCheck size={18} style={{ flex: "0 0 auto", marginTop: 2 }} />
+            <div>
+              <b>Production runs also verified on Vercel:</b> episode 013 &amp; 015 covered no-wallet TAKE, mobile audience prediction and timeout fallback ($28.65 / $28.50 test USDC + bonus); episode 016 covered the lucky-case win path across five OPEN moves (outcome 2, $3.16 test USDC + bonus). Receipts and base signatures: <a href="https://github.com/Abhishek222983101/banker/blob/master/docs/evidence/prod-episodes.json" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>prod-episodes.json</a> · <a href="https://github.com/Abhishek222983101/banker/blob/master/docs/evidence/prod-lucky-win.json" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>prod-lucky-win.json</a>.
+            </div>
+          </div>
+
           <div className="split-2" style={{ marginBottom: 22 }}>
             <div className="frame">
               <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
