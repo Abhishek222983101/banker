@@ -167,6 +167,21 @@ async function main() {
   } catch (e: any) {
     check(false, "production /api/health reachable", String(e?.message || e));
   }
+  try {
+    const r = await fetch("https://banker-web-beryl.vercel.app/api/router", { cache: "no-store" });
+    const j: any = await r.json();
+    check(r.ok && j.ok === true && Array.isArray(j.routes) && j.routes.length > 0, "Magic Router live route discovery (production /api/router)", `${j.routes?.length} ER routes · endpoint ${j.endpoint}`);
+  } catch (e: any) {
+    check(false, "Magic Router production probe reachable", String(e?.message || e));
+  }
+  try {
+    const r = await fetch("https://banker-web-beryl.vercel.app/api/payments", { cache: "no-store" });
+    const j: any = await r.json();
+    const d = j.balance?.delegation;
+    check(r.ok && j.ok === true && j.health?.status === "ok" && d?.validator === TEE_VALIDATOR.toBase58(), "Payments API live balance + delegation check (production /api/payments)", `${d?.status} · ${d?.validator?.slice(0, 8)}… · ${d?.endpoint}`);
+  } catch (e: any) {
+    check(false, "Payments API production probe reachable", String(e?.message || e));
+  }
 
   // ---- Report ----
   console.log("\nBANKER public proof verification");

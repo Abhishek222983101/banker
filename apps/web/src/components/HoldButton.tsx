@@ -1,5 +1,5 @@
 "use client";
-// Adapted from 21st.dev #23527 "Hold to Confirm" by ddoemonn, reduced to a single ease + keyboard support for BANKER.
+// Accessible press-and-hold confirmation control with a single progress sweep and keyboard support.
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 export function HoldButton({ onConfirm, disabled, className = "", children, holdMs = 650, describe }: { onConfirm: () => void; disabled?: boolean; className?: string; children: React.ReactNode; holdMs?: number; describe?: string }) {

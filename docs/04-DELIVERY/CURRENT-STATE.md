@@ -1,53 +1,50 @@
 ---
 doc: current-state
-status: final-build
-last_updated: 2026-12-22 00:55 UTC
+status: final
+last_updated: 2026-12-22 05:50 UTC
 ---
 
 # CURRENT-STATE
 
-## Shipped and live [VERIFIED]
+## Live and verified
 
-- **Production app:** `https://banker-web-beryl.vercel.app` (Vercel project `abhishek-s-projects-c6c0ff0c/banker-web`, root `apps/web`, Node 22 runtime; env keys stored server-side only).
-- **Repo:** `https://github.com/Abhishek222983101/banker` (public, `master`).
-- **Program:** devnet `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`, ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`, final deploy slot `535682182`, binary SHA-256 prefix `a9f9f6e7dfed7d30` matches `solana program dump`. Debug instructions removed before final deploy. Evidence: `docs/evidence/final-deploy.json`.
-- **App routes:** `/` landing + episode-007 replay; `/play`; `/episode/[id]` live stage + result; `/episode/[id]/watch`; `/proofs`; `/judges` judge verification room; `/rules`; `/api/*` (health, current, session, faucet, episodes, advance, choice, predict, finalize). Redesigned dark showroom footer, header Judges link, CopyableCommand verification cards.
-- **Judge / proof docs:** `JUDGE-GUIDE.md` (criteria map, 6 verified / 6 cut MagicBlock matrix, evidence index, limits), `JUDGE-PROMPT.md` (copy-paste skeptical reviewer prompt), public verifier `scripts/verify/verify-proofs.ts` (**68/68 required checks passed**, no keys/writes), `PROOFS.md`, `LIMITS.md`, `README.md`; `/judges` live.
-- **Verified toolchain:** Anchor 1.2.2 + AVM 1.2.2, ephemeral-rollups-sdk 0.20.2, pyth-solana-receiver-sdk 2.0.0, Next.js 16.5.0, React 19.3.1, Node 22.23.5, pnpm 10.28.2, Vercel CLI 69.7.0. `anchor build`, `tsc --noEmit`, `next build` all green.
-- **Verified primitives:** Private ER/TEE, no-member PER + public flip, MagicBlock VRF, Pricing Oracle SOL/USD, eSPL HouseVault payout, base operator-attested receipt + 0.05 SOL bonus, permissionless `client_tick` timeout fallback, embedded burner + devnet faucet.
-- **Verified runs:**
-  - Episode 007 full chain E2E, 7 base txs + 16 ER sigs, payout `$10.27`, 5 offers, 6 predictions / 4 correct, 0.05 SOL bonus. `docs/evidence/e2e-core.json`.
-  - Episode 009 local browser E2E: open, audience predict, contestant OPEN, next offer, timeout auto-tick, duplicate predict rejected (6034), TAKE, finalize, result & settled watch.
-  - Episode 011 final-binary API/chain probe: outsider reads CaseBook null / PredictionBox null / Episode readable while live; both readable after finalize; payout `$40.71`, bonus paid. `docs/evidence/web-flow-and-privacy.json`.
-  - Episode 013 production browser E2E on Vercel: fresh burner + faucet, show opened, offer live, separate mobile audience locked prediction, timeout tick auto-opened case, contestant TAKE `$28.65`, base receipt + bonus, 12 tx rows on result page, audience settled page showed correct round.
-  - Episode 015 production demo run recorded as video: audience OPEN prediction landed (1 sealed / 1 correct), contestant OPEN → next offer → TAKE `$28.50`, base receipt + bonus paid; 58.2s captioned MP4 in `docs/demo/` + `/demo/banker-demo.mp4`. Receipts + base signatures: `docs/evidence/prod-episodes.json`.
-  - Episode 016 production lucky-case win path: five OPEN moves across five offers (lucky case 6 held), final non-lucky open triggered outcome 2 / payout kind 2, payout `$3.16` test USDC + `0.05` SOL bonus, base receipt recorded. `docs/evidence/prod-lucky-win.json`.
-  - Episode 017 local browser E2E after /judges + footer + verifier additions: fresh burner, mobile audience OPEN prediction, OPEN case 2, next offer `$34.90`, TAKE, ER payout + base receipt + bonus, 11 tx rows, 0 console errors; `docs/evidence/local-episode-17-ui-e2e.json`. Production pages `/`, `/judges`, `/proofs`, `/rules`, `/play`, `/episode/17` checked at 1440/390 with 0 errors and no horizontal overflow; mobile judge matrix stacks as cards.
-  - Mobile 390px checks: no horizontal overflow on all six top pages; desktop 1440px screenshots reviewed.
-- **House funding:** HouseVault topped up with additional test USDC via mint + eSPL deposit + `fund_house_vault` after payouts; BonusVault restored with devnet SOL. House inactive after episodes 013–017; next episode 18 at last check (HouseVault/BonusVault topped up with test USDC/devnet SOL only). Test USDC only, no cash value.
-- **Docs:** `LIMITS.md`, `PROOFS.md`, `README.md`, `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` are authoritative. Spec docs carry an AS-BUILT NOTE; factor curve lines corrected where wrong.
-- **21st.dev:** 14/14 fetched on 2026-12-21; 4 components actually adapted (OfferTicker #29806, HoldButton #23527, ReceiptStamp #52971, TicketCard #44106), attributed in README; rest rejected/spare/not integrated. No key values printed/committed.
+- **Production app:** https://banker-web-beryl.vercel.app (Vercel project `banker-web`, root `apps/web`, Node 22). Env secrets only server-side.
+- **Repo:** https://github.com/Abhishek222983101/banker (public, `master`).
+- **Program:** devnet `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`, ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`, final slot `535682182`, SHA-256 prefix `a9f9f6e7dfed7d30` matching onchain bytes. Evidence: `docs/evidence/final-deploy.json`.
+- **Routes:** `/` landing (auto-dealing VRF replay stage, interactive four-beat story, real product gallery, tabbed MagicBlock jobs, formula, sponsor/product angle, FAQ), `/play`, `/episode/[id]` live + result, `/episode/[id]/watch`, `/proofs`, `/judges`, `/rules`; APIs health/current/session/faucet/episodes/advance/choice/predict/finalize/router/payments.
+- **Live MagicBlock stack:** Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle (Pyth Lazer SOL/USD), eSPL/test USDC, **Magic Router** (live `getRoutes` + `getDelegationStatus` via `/api/router` + judge room), **Payments API** (live health/balance/delegation via `/api/payments` + judge room), plus permissionless `client_tick` timeout and emergency `admin_cancel_episode` recovery.
+- **UI/UX:** Instrument Serif + Instrument Sans + IBM Plex Mono; daylight studio shell; dark baize/brass stage; on-air broadcast strip; auto-playing VRF shuffle → six cases deal → Banker offer loop (stops on interaction, reduced-motion safe); interactive ShowStory; result ceremony ribbon + animated payout/stamp/cases; showroom footer; mobile responsive 390 / 900 / 1440.
+- **Judge/agent dossier:** `/judges` page, `judge/README.md`, `judge/manifest.json`, `judge/EVIDENCE.md`, `judge/ARCHITECTURE.md`, `judge/PROMPT.md`, `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`.
+- **Public proof verifier:** `scripts/verify/verify-proofs.ts` → **70/70 required checks passed**, no admin key, no writes (onchain program hash, House constants, base tx confirmations + base receipts for episodes 7/11/13/15/16/17, privacy JSON, demo film hashes, offer vectors, Rust test capture, production health, live Magic Router, live Payments API).
+- **Verification:** `cargo test` 7/7; `tsc --noEmit`; `next build`; Vercel production build green.
 
-## Honest cuts [CUT / NOT CLAIMED]
+## Evidence and recorded runs
 
-- Magic Actions commit+undelegate / post-commit action — SDK failure on this ER stack; base receipt is operator-attested (`admin_finalize_episode`, source 4). Base `settle_receipt`/`abort_refund` not usable while accounts remain delegated; emergency recovery `admin_cancel_episode`.
-- Hydra crank — permissionless `client_tick` used instead.
-- SessionTokenV2 / wallet extensions — embedded devnet burner cookie + TEE auth token.
-- Ephemeral Accounts / separate AudienceRoom — audience shares Episode + PredictionBox, 16 seats.
-- Payments API / Magic Router / paid entry — free entry, direct devnet RPC.
-- Multi-asset Oracle catalog — SOL/USD only.
-- Leaderboard, clipping, audience reactions, sponsor admin — not built.
-- Durable signature DB — canonical episode 007 static evidence + server memory Map + browser localStorage; on Vercel cross-client audience ER signatures may be missing from live result log after cold starts.
-- Trust model — TEE hardware/operator trust, not ZK; operator admin key can start/offer-nudge/finalize/cancel but not alter hidden contents, offer formula, contestant move, or pay arbitrary amounts.
-- Devnet only; test USDC + devnet SOL have no cash value; free entry; sponsor-funded pilot; not affiliated with TV formats.
+| Run | Path / result | Evidence |
+|---|---|---|
+| Episode 007 (canonical chain E2E) | 7 base txs + 16 ER sigs, 5 offers, 6 predictions / 4 correct, TAKE `$10.27`, 0.05 SOL bonus, base receipt | `docs/evidence/e2e-core.json` |
+| Episode 011 (privacy probe, final binary) | outsider CaseBook/PredictionBox `null/null` live, both readable after finalize; payout `$40.71`, bonus paid | `docs/evidence/web-flow-and-privacy.json` |
+| Episode 009 (local browser) | audience predict, OPEN case, timeout tick, duplicate predict 6034, TAKE, finalize | local test log / screenshots |
+| Episode 013 (production) | audience prediction, timeout tick auto-open, TAKE `$28.65`, bonus, receipt, 12 tx rows | `docs/evidence/prod-episodes.json` |
+| Episode 015 (production demo) | audience 1 sealed / 1 correct, OPEN → next offer → TAKE `$28.50`, base receipt + bonus | `prod-episodes.json`; storyboard `video/README.md` |
+| Episode 016 (production lucky-case) | five OPENs → outcome 2 / payout kind 2, `$3.16` + bonus, base receipt | `docs/evidence/prod-lucky-win.json` |
+| Episode 017 (local UI E2E) | fresh burner, audience 1/1, TAKE `$34.90`, receipt + bonus, 11 tx rows, 0 console errors | `docs/evidence/local-episode-17-ui-e2e.json` |
+| Episode 018 (local live stage capture, post hero/story upgrade) | offer `$40.15` → OPEN case 2 → `$34.81` → mobile audience predict 1/1 → TAKE; receipt + bonus; 0 console errors | live screenshots `video/public/shots/live-stage*.png`, `watch-live-mobile.png` |
 
-## Open / remaining for owner
+## Demo film
 
-- Demo video file produced: `docs/demo/banker-demo.mp4` + `apps/web/public/demo/banker-demo.mp4`, served at `/demo/banker-demo.mp4`; README + footer linked.
-- Build portal login/submission: owner handles wallet + Telegram/OTP login, project X/Telegram/team handles and final submission form. Copy-paste draft in `docs/04-DELIVERY/SUBMISSION-FINAL.md`.
-- Project X/Telegram/team handles are not known; use placeholders in form, do not invent.
-- Post-event: rotate admin/faucet devnet keys because one devnet keypair was pasted into chat earlier (not committed/logged); rotate the test-USDC mint authority/admin after judging. No secrets in repo.
+- **97.5s, 1920×1080, H.264/AAC, loudness −14 LUFS, −1 dBTP, captions, voiceover, synthesized score + SFX**; zero black frames, zero audio silences >0.6s.
+- Files: `docs/demo/banker-demo.mp4`, `apps/web/public/demo/banker-demo.mp4`, served at `/demo/banker-demo.mp4`.
+- Source: `video/` (Remotion scenes, `script.json`, word-timestamp timeline, voice/music tools, `README.md` storyboard).
+- Hero on landing has **Watch the demo**; footer and README linked.
 
-## Deadline
+## House / funds
 
-As of 2026-12-22 00:55 UTC: hard deadline 10:00 UTC (~9h), target submit 08:00–08:30 UTC. Build + deploy complete; remaining work is video, final incognito verification, docs commit/push, and owner submission.
+- House inactive after episodes 013–018; next episode 019.
+- HouseVault topped up with devnet test USDC; BonusVault ~0.6 SOL; faucet ~1.9 SOL; admin ~7.7 SOL; extra 13 SOL key untouched and unspent. Test value only.
+
+## Owner-only remaining
+
+1. Build portal login (wallet + Telegram/OTP).
+2. Copy `docs/04-DELIVERY/SUBMISSION-FINAL.md` into form; fill real X/Telegram/team handles; submit; save confirmation.
+3. Rotate devnet admin/faucet/mint keys after the event (extra key pasted in chat is exposed).

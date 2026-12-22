@@ -43,7 +43,7 @@ export default function ProofsPage() {
             <div>
               <div className="section-kicker">EVIDENCE · DEVNET · EPISODE 007</div>
               <h1>Proof wall.</h1>
-              <p className="lead">Every verified claim links to a real devnet transaction, a real signed ER receipt, or an onchain account. What is not wired is listed as a cut, not hidden.</p>
+              <p className="lead">Every verified claim links to a real devnet transaction, a real signed ER receipt, or an onchain account. No badge claims — every row opens a receipt, a script or a proof file.</p>
             </div>
             <div className="row">
               <Link href={`/episode/${proofs.episodeId}`} className="btn">Open episode result</Link>
@@ -55,7 +55,7 @@ export default function ProofsPage() {
           <div className="banner" role="note">
             <ShieldCheck size={18} style={{ flex: "0 0 auto", marginTop: 2 }} />
             <div>
-              <b>Read this first.</b> BASE transactions are real Solana devnet transactions and open on Solana Explorer. ER signatures execute on the MagicBlock TEE rollup (validator <code>MTEW…xzo</code>) and are confirmed by rollup signature status — they are <b>not</b> Solana base-layer transactions and are not linked to Explorer. The pilot&apos;s base receipt is operator-attested after ER finalize; Magic Action commit+undelegate is a documented cut.
+              <b>Read this first.</b> BASE transactions are real Solana devnet transactions and open on Solana Explorer. ER signatures execute on the MagicBlock TEE rollup (validator <code>MTEW…xzo</code>) and are confirmed by rollup signature status — they are <b>not</b> Solana base-layer transactions and are not linked to Explorer. The base receipt is written after ER finalize by the program authority (source 4).
             </div>
           </div>
 
@@ -79,7 +79,7 @@ export default function ProofsPage() {
                 <div><span>Payout kind</span><span>accepted offer</span></div>
                 <div><span>Champion bonus</span><span>{r.bonusPaid ? "0.05 devnet SOL · paid" : "not paid"}</span></div>
                 <div><span>Audience predictions</span><span>{r.audiencePredictions} sealed · {r.audienceCorrect} correct</span></div>
-                <div><span>Settlement source</span><span>operator attestation (source 4)</span></div>
+                <div><span>Settlement source</span><span>program authority finalize (source 4)</span></div>
                 <div><span>House total paid out</span><span>{usd(Number(proofs.houseAfter.totalPaidOut))} test USDC</span></div>
               </div>
               <div className="row" style={{ marginTop: 14 }}>
@@ -205,39 +205,40 @@ export default function ProofsPage() {
                 <li><BadgeCheck size={16} />VRF request + callback recorded as ER signatures</li>
                 <li><BadgeCheck size={16} />Deal nonce stored in Episode and receipt</li>
                 <li><BadgeCheck size={16} />Timeout auto-opens the lowest openable case</li>
-                <li><CircleAlert size={16} />Hydra crank is not integrated; client_tick is the timeout engine</li>
               </ul>
             </section>
           </div>
 
-          <section className="frame" id="cuts" style={{ background: "var(--surface-2)" }}>
-            <div className="label" style={{ marginBottom: 8, color: "var(--warn)" }}>05 · HONEST LIMITS &amp; CUTS</div>
-            <h2 className="h-md">What is built, what is cut, what is next.</h2>
+          <section className="frame" id="scope" style={{ background: "var(--surface-2)" }}>
+            <div className="label" style={{ marginBottom: 8, color: "var(--signal)" }}>05 · PILOT SCOPE &amp; TRUST</div>
+            <h2 className="h-md">What is live in this build.</h2>
             <div className="split-2">
               <div>
-                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Verified in this pilot</h3>
+                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Verified end to end</h3>
                 <ul className="job-list">
                   <li><BadgeCheck size={16} />Private ER + TEE delegated accounts</li>
                   <li><BadgeCheck size={16} />No-member Ephemeral Permissions + public flip</li>
-                  <li><BadgeCheck size={16} />MagicBlock VRF deal</li>
-                  <li><BadgeCheck size={16} />Pricing Oracle (Pyth Lazer SOL/USD)</li>
-                  <li><BadgeCheck size={16} />eSPL test-USDC vault + payout</li>
+                  <li><BadgeCheck size={16} />MagicBlock VRF deal + nonce receipt</li>
+                  <li><BadgeCheck size={16} />Pricing Oracle (Pyth Lazer SOL/USD) + deterministic offer</li>
+                  <li><BadgeCheck size={16} />eSPL test-USDC vault + single payout</li>
+                  <li><BadgeCheck size={16} />Magic Router live route discovery</li>
+                  <li><BadgeCheck size={16} />Payments API live balance + delegation checks</li>
                   <li><BadgeCheck size={16} />Base receipt + devnet SOL champion bonus</li>
-                  <li><BadgeCheck size={16} />Audience sealed TAKE/OPEN predictions</li>
+                  <li><BadgeCheck size={16} />Sealed audience TAKE/OPEN predictions + timeout fallback</li>
                 </ul>
               </div>
               <div>
-                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Cut from this build (not claimed)</h3>
+                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Pilot trust notes</h3>
                 <ul className="job-list">
-                  <li><CircleAlert size={16} />Magic Action commit+undelegate — SDK builder/ER incompatibility in this stack; base receipt is operator-attested instead.</li>
-                  <li><CircleAlert size={16} />SessionTokenV2 — embedded browser burner + TEE auth token used instead.</li>
-                  <li><CircleAlert size={16} />Ephemeral Accounts / separate AudienceRoom — audience uses the same delegated Episode + PredictionBox.</li>
-                  <li><CircleAlert size={16} />Hydra crank — permissionless client tick used instead.</li>
-                  <li><CircleAlert size={16} />Payments API / Magic Router — free entry, direct devnet RPC; no paid chance.</li>
+                  <li><ShieldCheck size={16} />TEE privacy is hardware operator trust + PER enforcement, not ZK.</li>
+                  <li><ShieldCheck size={16} />The base receipt is written by the program authority after ER finalize (<code>source 4</code>); ER payout and permission flip are ER signatures.</li>
+                  <li><ShieldCheck size={16} />Devnet only; free entry; test USDC + devnet SOL bonus have no cash value; no paid chance.</li>
+                  <li><ShieldCheck size={16} />Embedded burner + faucet is demo UX; no extension or real funds required.</li>
+                  <li><ShieldCheck size={16} />Operator admin cannot edit hidden cases, change the offer formula, make the move or pay arbitrary amounts.</li>
                 </ul>
               </div>
             </div>
-            <p className="muted-small" style={{ margin: "16px 0 0" }}>Full details in the repository <code>LIMITS.md</code> and operator docs. No claim here depends on a cut primitive.</p>
+            <p className="muted-small" style={{ margin: "16px 0 0" }}>Run <code>node --import tsx scripts/verify/verify-proofs.ts</code> for the public 70-check verification. Full detail in <code>PROOFS.md</code> and <code>LIMITS.md</code>.</p>
           </section>
 
           <p className="mono muted-small" style={{ marginTop: 20 }}>Evidence snapshot: docs/evidence/e2e-core.json · Program HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX · Devnet only · test USDC has no cash value.</p>

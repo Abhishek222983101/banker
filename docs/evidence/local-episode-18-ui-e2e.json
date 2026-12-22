@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-22T05:54:16.776Z",
+  "note": "Local live stage capture after hero/story/font upgrade: fresh burner, $40.15 offer → OPEN case 2 → $34.81 round 2 → mobile audience prediction 1/1 → TAKE; payout + bonus; 0 console errors.",
+  "episodeId": "18",
+  "phase": 10,
+  "contestant": "DNC8KNBwoKeKSYBC8K9RQRyCVdqW4n3AmLhJ2synnfrN",
+  "offerCount": 2,
+  "audiencePredicted": [
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "audienceCorrect": [
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "receipt": {
+    "episodeId": "18",
+    "contestant": "DNC8KNBwoKeKSYBC8K9RQRyCVdqW4n3AmLhJ2synnfrN",
+    "outcome": 1,
+    "payoutAmount": 34811957,
+    "payoutKind": 1,
+    "luckyCase": 3,
+    "revealedMask": 63,
+    "offerCount": 2,
+    "finalOfferAmount": 34811957,
+    "audiencePredictions": 1,
+    "audienceCorrectTotal": 1,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 4,
+    "abortReason": 0,
+    "settledTs": 1797917051
+  },
+  "baseReceiptSigs": [
+    {
+      "signature": "4BHXDJhDR2wQzc9THi2Sezb5kvfG66jFLTUWFFLudoJ8M4BzSBxu5YB721xaA8jrvtiZtuUjqdc12BqWrRSTmJXv",
+      "slot": 535757264,
+      "explorer": "https://explorer.solana.com/tx/4BHXDJhDR2wQzc9THi2Sezb5kvfG66jFLTUWFFLudoJ8M4BzSBxu5YB721xaA8jrvtiZtuUjqdc12BqWrRSTmJXv?cluster=devnet"
+    },
+    {
+      "signature": "4VDUSvB1fuEXjc6Pp2fM41JkyCV3ki41EKp5g4GpLhCh5p5LdePwMZMQ3b4B99NY2hjC9cLyCCQnWJu8tY9z7M7a",
+      "slot": 535757170,
+      "explorer": "https://explorer.solana.com/tx/4VDUSvB1fuEXjc6Pp2fM41JkyCV3ki41EKp5g4GpLhCh5p5LdePwMZMQ3b4B99NY2hjC9cLyCCQnWJu8tY9z7M7a?cluster=devnet"
+    }
+  ]
+}

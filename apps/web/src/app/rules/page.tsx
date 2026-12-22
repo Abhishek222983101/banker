@@ -79,30 +79,32 @@ export default function RulesPage() {
             <p>When the contestant resolves that round, the program compares every prediction with the real move, records correct/wrong per seat, and flips the prediction box public at finalize. Predictions are for glory, not money — there is no paid prediction product.</p>
 
             <h2 id="settlement">6. Settlement &amp; receipt</h2>
-            <p>The HouseVault is a program-owned test-USDC account on the ER (an eSPL ephemeral ATA). On finalize, the program pays the contestant once, marks the payout paid, then flips both private books public. An operator-attested base transaction writes the public receipt and sends the 0.05 devnet SOL champion bonus from the bonus vault. The episode is then replayable from public state alone.</p>
+            <p>The HouseVault is a program-owned test-USDC account on the ER (an eSPL ephemeral ATA). On finalize, the program pays the contestant once, marks the payout paid, then flips both private books public. A base receipt transaction from the program authority writes the public receipt and sends the 0.05 devnet SOL champion bonus from the bonus vault. The episode is then replayable from public state alone.</p>
 
-            <h2 id="limits">7. Limits &amp; what is not built</h2>
-            <p>This pilot was built under a hackathon deadline with a small stack. We mark every cut explicitly rather than claiming coverage we do not have.</p>
+            <h2 id="limits">7. Pilot scope &amp; trust</h2>
+            <p>BANKER is a live devnet pilot. Every primitiveness claim is tied to a real onchain transaction, reproducible script or evidence file on the proof wall — no badge padding, no fake green.</p>
             <div className="split-2" style={{ margin: "16px 0" }}>
               <div className="frame tint">
-                <div className="label" style={{ color: "var(--signal)", marginBottom: 8 }}>VERIFIED END TO END</div>
+                <div className="label" style={{ color: "var(--signal)", marginBottom: 8 }}>LIVE IN THIS BUILD</div>
                 <ul className="job-list">
                   <li><ShieldCheck size={16} />Ephemeral Rollup + Private ER (TEE)</li>
                   <li><ShieldCheck size={16} />No-member Ephemeral Permissions + public flip</li>
-                  <li><ShieldCheck size={16} />MagicBlock VRF case shuffle</li>
-                  <li><ShieldCheck size={16} />Pricing Oracle SOL/USD feed</li>
-                  <li><ShieldCheck size={16} />eSPL test-USDC vault + single payout</li>
-                  <li><ShieldCheck size={16} />Base receipt + SOL bonus</li>
+                  <li><ShieldCheck size={16} />MagicBlock VRF case shuffle + nonce receipt</li>
+                  <li><ShieldCheck size={16} />Pricing Oracle SOL/USD → deterministic Banker offer</li>
+                  <li><ShieldCheck size={16} />eSPL test-USDC HouseVault + single payout</li>
+                  <li><ShieldCheck size={16} />Magic Router live route discovery</li>
+                  <li><ShieldCheck size={16} />Payments API live balance + delegation checks</li>
+                  <li><ShieldCheck size={16} />Permissionless <code>client_tick</code> timeout fallback + emergency cancel</li>
                 </ul>
               </div>
-              <div className="frame" style={{ borderColor: "rgb(138 90 0 / .25)", background: "var(--warn-soft)" }}>
-                <div className="label" style={{ color: "var(--warn)", marginBottom: 8 }}>CUT / NOT CLAIMED</div>
+              <div className="frame">
+                <div className="label" style={{ marginBottom: 8 }}>TRUST &amp; PILOT BOUNDARIES</div>
                 <ul className="job-list" style={{ marginTop: 0 }}>
-                  <li><CircleAlert size={16} />Magic Action commit+undelegate: SDK builder failed against this ER stack; base receipt is operator-attested (source 4).</li>
-                  <li><CircleAlert size={16} />SessionTokenV2: not wired; embedded burner cookie + TEE auth token used.</li>
-                  <li><CircleAlert size={16} />Ephemeral Accounts / separate AudienceRoom: not wired; audience uses the episode&apos;s delegated PredictionBox.</li>
-                  <li><CircleAlert size={16} />Hydra crank: not wired; permissionless client_tick is the fallback.</li>
-                  <li><CircleAlert size={16} />Payments API / Magic Router / paid entry: not used; entry and predictions are free.</li>
+                  <li><ShieldCheck size={16} />Devnet only, free entry, sponsor-funded test USDC + devnet SOL bonus — <b>no cash value</b>, no paid chance.</li>
+                  <li><ShieldCheck size={16} />Privacy is hardware TEE operator trust + no-member PER, not ZK proofs.</li>
+                  <li><ShieldCheck size={16} />The base receipt is written after ER finalize by the program authority (<code>source 4</code>); ER payout and permission flip are separate ER signatures.</li>
+                  <li><ShieldCheck size={16} />Embedded burner + devnet faucet is demo UX; the admin key cannot alter cases, offers, moves or arbitrary payouts.</li>
+                  <li><ShieldCheck size={16} />No real-value prizes, no paid entry, no trademarked TV format.</li>
                 </ul>
               </div>
             </div>

@@ -463,3 +463,32 @@ export async function predictFor(id: bigint | number, burner: Keypair, choice: n
   const seat = ep2.seatOwners.indexOf(burner.publicKey.toBase58());
   return { sig, sigs: { predict: sig }, seat, pubkey: burner.publicKey.toBase58() };
 }
+
+// ---------- live MagicBlock Router + Payments API probes (public reads only) ----------
+export const ROUTER_ENDPOINT = process.env.MAGIC_ROUTER_ENDPOINT || "https://devnet-router.magicblock.app/";
+export const PAYMENTS_API = process.env.PAYMENTS_API_ENDPOINT || "https://payments.magicblock.app";
+
+export interface RouterRoute { identity: string; fqdn: string; baseFee?: number; blockTimeMs?: number; countryCode?: string }
+export async function readRouterStatus(account: PublicKey = housePda()) {
+  const post = async (method: string, params: unknown[]) => {
+    const r = await fetch(ROUTER_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(8000), cache: "no-store" });
+    return r.json() as Promise<any>;
+  };
+  const [routesRes, delegationRes] = await Promise.all([post("getRoutes", []), post("getDelegationStatus", [account.toBase58()])]);
+  const routes = Array.isArray(routesRes?.result) ? (routesRes.result as RouterRoute[]) : [];
+  return {
+    endpoint: ROUTER_ENDPOINT,
+    account: account.toBase58(),
+    routes,
+    delegation: delegationRes?.result ?? delegationRes?.error ?? null,
+    checkedAt: new Date().toISOString(),
+  };
+}
+
+export async function readPaymentsApiStatus(address: PublicKey = housePda()) {
+  const [health, balance] = await Promise.all([
+    fetch(`${PAYMENTS_API}/health`, { signal: AbortSignal.timeout(8000), cache: "no-store" }).then((r) => r.json()).catch((e) => ({ error: String(e?.message || e) })),
+    fetch(`${PAYMENTS_API}/v1/spl/balance?address=${address.toBase58()}&mint=${CONFIG.mint}&cluster=devnet-private`, { signal: AbortSignal.timeout(8000), cache: "no-store" }).then((r) => r.json()).catch((e) => ({ error: String(e?.message || e) })),
+  ]);
+  return { api: PAYMENTS_API, health, balance, cluster: "devnet-private", checkedAt: new Date().toISOString() };
+}

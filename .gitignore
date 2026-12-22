@@ -26,3 +26,14 @@ test-ledger/
 # generated / local
 apps/web/AGENTS.md
 *.tsbuildinfo
+
+# video build artifacts / local audio
+video/node_modules/
+video/out/
+video/public/vo/
+video/public/music/
+video/public/sfx/
+video/**/__pycache__/
+__pycache__/
+
+video/node_modules

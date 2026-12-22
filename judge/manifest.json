@@ -1,0 +1,191 @@
+{
+  "project": "BANKER",
+  "tagline": "Six cases. The Banker is the market.",
+  "network": "devnet",
+  "event": "Solana Blitz v11 \u2014 Play the Market (MagicBlock)",
+  "links": {
+    "live": "https://banker-web-beryl.vercel.app",
+    "play": "https://banker-web-beryl.vercel.app/play",
+    "judges": "https://banker-web-beryl.vercel.app/judges",
+    "proofs": "https://banker-web-beryl.vercel.app/proofs",
+    "rules": "https://banker-web-beryl.vercel.app/rules",
+    "demo": "https://banker-web-beryl.vercel.app/demo/banker-demo.mp4",
+    "repo": "https://github.com/Abhishek222983101/banker",
+    "judgeGuide": "https://github.com/Abhishek222983101/banker/blob/master/JUDGE-GUIDE.md",
+    "reviewerPrompt": "https://github.com/Abhishek222983101/banker/blob/master/JUDGE-PROMPT.md"
+  },
+  "program": {
+    "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+    "programData": "4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ",
+    "authority": "HuHZuySqKNeHcBCUajcgBvdYdjWjtubJFA3iJr1j1c3P",
+    "deploySlot": 535682182,
+    "binarySha256": "a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4",
+    "testUsdcMint": "82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc",
+    "house": "5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S",
+    "houseVault": "GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf",
+    "bonusVault": "ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j",
+    "teeValidator": "MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo",
+    "solUsdFeed": "ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu",
+    "vrQueue": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+  },
+  "stack": {
+    "program": "Anchor 1.2.2 + ephemeral-rollups-sdk 0.20.2 + pyth-solana-receiver-sdk 2.0.0",
+    "web": "Next.js 16.5.0 + React 19.3.1 + @solana/web3.js 1.99.0",
+    "hosting": "Vercel (apps/web, Node 22)",
+    "video": "Remotion 4 + neural TTS voiceover + synthesized score + sound effects"
+  },
+  "integrations": [
+    {
+      "product": "Ephemeral Rollup",
+      "status": "verified",
+      "job": "live offers, choices, reveals, predictions, payout",
+      "proof": "docs/evidence/e2e-core.json"
+    },
+    {
+      "product": "Private ER / TEE",
+      "status": "verified",
+      "job": "sealed case book + prediction box execution",
+      "proof": "docs/evidence/e2e-core.json"
+    },
+    {
+      "product": "Ephemeral Permissions (PER)",
+      "status": "verified",
+      "job": "no-member private accounts + public flip at finalize",
+      "proof": "docs/evidence/web-flow-and-privacy.json"
+    },
+    {
+      "product": "MagicBlock VRF",
+      "status": "verified",
+      "job": "shuffle cases + nonce receipt",
+      "proof": "docs/evidence/e2e-core.json"
+    },
+    {
+      "product": "Pricing Oracle",
+      "status": "verified",
+      "job": "pinned Pyth Lazer SOL/USD feed \u2192 deterministic Banker offer",
+      "proof": "PROOFS.md"
+    },
+    {
+      "product": "eSPL / test USDC",
+      "status": "verified",
+      "job": "HouseVault single payout on ER",
+      "proof": "docs/evidence/prod-episodes.json"
+    },
+    {
+      "product": "Magic Router",
+      "status": "verified",
+      "job": "live JSON-RPC getRoutes + getDelegationStatus discovery",
+      "proof": "/judges#live-stack + GET /api/router"
+    },
+    {
+      "product": "Payments API",
+      "status": "verified",
+      "job": "live health + HouseVault balance/delegation check (devnet-private)",
+      "proof": "GET /api/payments"
+    },
+    {
+      "product": "Permissionless timeout",
+      "status": "verified",
+      "job": "client_tick auto-opens lowest openable case at deadline",
+      "proof": "docs/evidence/prod-episodes.json"
+    },
+    {
+      "product": "Emergency recovery",
+      "status": "verified",
+      "job": "abort_show + admin_cancel_episode releases stuck House lock",
+      "proof": "docs/evidence/prod-episodes.json"
+    }
+  ],
+  "evidence": {
+    "canonical": "docs/evidence/e2e-core.json",
+    "privacyProbe": "docs/evidence/web-flow-and-privacy.json",
+    "productionRuns": "docs/evidence/prod-episodes.json",
+    "luckyWin": "docs/evidence/prod-lucky-win.json",
+    "localUiRetest": "docs/evidence/local-episode-17-ui-e2e.json",
+    "deploy": "docs/evidence/final-deploy.json",
+    "unitTests": "docs/evidence/unit-tests.txt",
+    "demoVideo": "docs/demo/banker-demo.mp4",
+    "demoVideoMirror": "apps/web/public/demo/banker-demo.mp4",
+    "videoSource": "video/README.md",
+    "localUiRetestHero": "docs/evidence/local-episode-18-ui-e2e.json"
+  },
+  "verification": {
+    "command": "node --import tsx scripts/verify/verify-proofs.ts",
+    "requiredChecks": 70,
+    "lastResult": "70/70 required checks passed \u2014 ALL GOOD",
+    "requiresAdminKey": false,
+    "writesTransactions": false,
+    "otherCommands": [
+      "cd programs/banker && cargo test --color never",
+      "pnpm --dir apps/web exec tsc --noEmit",
+      "pnpm --dir apps/web build"
+    ]
+  },
+  "publicApis": [
+    "/api/health",
+    "/api/router",
+    "/api/payments",
+    "/api/episodes/[id]",
+    "/api/session",
+    "/api/faucet"
+  ],
+  "recordedRuns": {
+    "episode007": {
+      "path": "TAKE offer",
+      "offers": 5,
+      "payoutMicroUsdc": 10270522,
+      "audiencePredictions": 6,
+      "audienceCorrect": 4,
+      "bonusPaid": true
+    },
+    "episode011": {
+      "path": "privacy probe",
+      "outsiderLiveReads": [
+        "null",
+        "null"
+      ],
+      "afterFinalize": "both readable",
+      "payoutMicroUsdc": 40705839,
+      "bonusPaid": true
+    },
+    "episode013": {
+      "path": "production TAKE + timeout",
+      "payoutMicroUsdc": 28651815,
+      "audiencePredictions": 1,
+      "audienceCorrect": 1,
+      "bonusPaid": true
+    },
+    "episode015": {
+      "path": "production demo recording",
+      "payoutMicroUsdc": 28498399,
+      "audiencePredictions": 1,
+      "audienceCorrect": 1,
+      "bonusPaid": true
+    },
+    "episode016": {
+      "path": "lucky-case win (five OPENs)",
+      "outcome": 2,
+      "payoutMicroUsdc": 3164701,
+      "bonusPaid": true
+    },
+    "episode017": {
+      "path": "local UI E2E re-test",
+      "payoutMicroUsdc": 34898607,
+      "audiencePredictions": 1,
+      "audienceCorrect": 1,
+      "bonusPaid": true
+    },
+    "episode018": {
+      "path": "local UI E2E after hero/story upgrade",
+      "payoutMicroUsdc": 34811957,
+      "audiencePredictions": 1,
+      "audienceCorrect": 1,
+      "bonusPaid": true
+    }
+  },
+  "ownerOnlyRemaining": [
+    "Build portal login (wallet + Telegram/OTP)",
+    "Copy docs/04-DELIVERY/SUBMISSION-FINAL.md into form, fill real X/Telegram/team handles, submit + save confirmation",
+    "Rotate devnet admin/faucet/mint keys after event"
+  ]
+}

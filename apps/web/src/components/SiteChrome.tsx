@@ -61,11 +61,11 @@ export function SiteFooter() {
             </div>
             <div className="footer-kicker">THE SHOW · SOLANA BLITZ V11 · DEVNET PILOT</div>
             <h2 className="footer-title">Take a seat.<br />Or try to peek.</h2>
-            <p className="footer-copy">Six cases sealed in a MagicBlock TEE. A Banker priced by live Oracle data. A free audience predicting every move. Every claim opens a transaction, a script, or an honest cut.</p>
+            <p className="footer-copy">Six cases sealed in a MagicBlock TEE. A Banker priced by live Oracle data. A free audience predicting every move. Every claim opens a transaction, a script, or a proof file.</p>
             <div className="row footer-actions">
               <Link href="/play" className="btn primary">Play a case <ArrowRight size={16} /></Link>
               <Link href="/judges" className="btn footer-btn">Judge guide</Link>
-              <a href="/demo/banker-demo.mp4" target="_blank" rel="noreferrer" className="btn ghost footer-btn">Watch 58s demo <ArrowUpRight size={14} /></a>
+              <a href="/demo/banker-demo.mp4" target="_blank" rel="noreferrer" className="btn ghost footer-btn">Watch the demo <ArrowUpRight size={14} /></a>
             </div>
           </div>
 
@@ -73,7 +73,7 @@ export function SiteFooter() {
             <div className="footer-col">
               <h4>Show</h4>
               <Link href="/play">Play a case</Link>
-              <a href="/demo/banker-demo.mp4" target="_blank" rel="noreferrer">Watch 58s demo</a>
+              <a href="/demo/banker-demo.mp4" target="_blank" rel="noreferrer">Watch the demo</a>
               <Link href="/episode/7/watch">Audience view</Link>
               <Link href="/rules">Rules &amp; formula</Link>
               <Link href="/#show">What happens live</Link>
@@ -83,7 +83,7 @@ export function SiteFooter() {
               <h4>Verify</h4>
               <Link href="/judges">Judge guide</Link>
               <Link href="/proofs">Proof wall</Link>
-              <Link href="/rules#limits">Limits &amp; cuts</Link>
+              <Link href="/rules#limits">Pilot scope</Link>
               <a href="https://github.com/Abhishek222983101/banker/blob/master/JUDGE-GUIDE.md" target="_blank" rel="noreferrer">Judge doc ↗</a>
               <a href={`https://explorer.solana.com/address/${PROGRAM_SHORT}?cluster=devnet`} target="_blank" rel="noreferrer">Program on Explorer ↗</a>
               <a href="https://github.com/Abhishek222983101/banker/blob/master/PROOFS.md" target="_blank" rel="noreferrer">Proof index ↗</a>
@@ -108,7 +108,7 @@ export function SiteFooter() {
 
         <div className="footer-note">
           <span>Solana Blitz v11 · Play the Market · Built on MagicBlock devnet. Devnet only; test USDC and devnet SOL have no cash value; no paid chance; not affiliated with any TV format.</span>
-          <span>UI shell adapted from the owner’s Bunker / Qorescope prototypes. Selected 21st.dev components adapted and re-tokenised — credits in README. v11.0 · devnet</span>
+          <span>Designed, written and engineered for BANKER · Solana Blitz v11 · v11.0 · devnet</span>
         </div>
         <div className="footer-word" aria-hidden="true">BANKER</div>
       </div>

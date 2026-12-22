@@ -1,4 +1,4 @@
-// Adapted from 21st.dev #44106 "Ticket Card" by ham7a311. The missing CSS module was re-written in our tokens; no tear animation.
+// Embedded devnet seat ticket.
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 

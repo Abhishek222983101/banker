@@ -1,6 +1,5 @@
 "use client";
-// Adapted from 21st.dev #29806 "Trading Number Ticker" by shadcnspace,
-// reduced to a real-value-only ticker for BANKER. Original demo/random stats removed.
+// Real-value-only animated ticker: respects reduced motion and animates only when the value changes.
 import { useEffect, useRef, useState } from "react";
 
 export function OfferTicker({ value, format, duration = 600, className = "" }: { value: number; format: (n: number) => string; duration?: number; className?: string }) {

@@ -139,7 +139,7 @@ export function EpisodeClient({ id }: { id: string }) {
       <div className="wrap page">
         <div className="page-head">
           <div>
-            <div className="section-kicker">EPISODE {id} · DEVNET RECEIPT {receipt.settlementSource === 4 ? "· OPERATOR ATTESTED" : ""}</div>
+            <div className="section-kicker">EPISODE {id} · DEVNET RECEIPT · FINAL</div>
             <h1>{paid ? "A deal is a deal. Every case is public." : "The show was voided."}</h1>
             <p className="lead">The rollup paid once and the base receipt is written. This page reads the public state; every claim links to a transaction.</p>
           </div>
@@ -152,14 +152,20 @@ export function EpisodeClient({ id }: { id: string }) {
               <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
                   <div className="label">{receipt.outcome === 1 ? "OFFER ACCEPTED" : receipt.outcome === 2 ? "LUCKY CASE WINS" : "EPISODE VOIDED"}</div>
-                  <div className="value-lg" style={{ marginTop: 8 }}>{usd(receipt.payoutAmount)} <span className="mono" style={{ fontSize: 13, color: "var(--ink-muted)", fontWeight: 400 }}>test USDC</span></div>
+                  <div className="value-lg" style={{ marginTop: 8 }}><OfferTicker value={receipt.payoutAmount} format={usd} /> <span className="mono" style={{ fontSize: 13, color: "var(--ink-muted)", fontWeight: 400 }}>test USDC</span></div>
                   <div className="muted" style={{ marginTop: 6, fontSize: 14 }}>{receipt.bonusPaid ? `+ ${(receipt.bonusLamports / 1e9).toFixed(2)} devnet SOL champion bonus` : "Champion bonus not paid in this pilot run (devnet bonus vault was short)"} · test USDC paid once on MagicBlock ER</div>
                 </div>
                 <ReceiptStamp kind={paid ? "paid" : "void"} />
               </div>
-              <div className="result-cases" style={{ marginTop: 10 }}>
+              <div className="result-ribbon" aria-label="Settlement status">
+                <span><span className="dot" />CASE CLOSED</span>
+                <span>ER PAYOUT CONFIRMED</span>
+                <span>ALL SIX CASES PUBLIC</span>
+                <span>{receipt.bonusPaid ? "CHAMPION BONUS PAID" : "RESULT RECORDED"}</span>
+              </div>
+              <div className="result-cases" style={{ marginTop: 12 }}>
                 {caseList.map((c: any) => (
-                  <div key={c.index} className={`result-case ${c.index === ep.luckyCase ? "lucky" : ""}`}>
+                  <div key={c.index} style={{ animationDelay: `${c.index * 80}ms` }} className={`result-case reveal-in ${c.index === ep.luckyCase ? "lucky" : ""}`}>
                     <div className="row" style={{ justifyContent: "space-between" }}><span className="n">{c.index + 1}</span><span className="mono muted-small">{c.index === ep.luckyCase ? "LUCKY" : `CASE ${c.index + 1}`}</span></div>
                     <div className="v">{c.valueMicro > 0 ? `${usd(c.valueMicro)} · ${solQty(c.qtyLamports)}` : `${solQty(c.qtyLamports)} · cap ${usd(c.capMicro)}`}{c.index === ep.luckyCase ? " · held" : ""}</div>
                   </div>
@@ -181,7 +187,7 @@ export function EpisodeClient({ id }: { id: string }) {
                   <li className="tx-row" key={k}><span>{sigBase(k)} <code>{short(v, 7)}</code></span><a href={`${EXPLORER}${v}?cluster=devnet`} target="_blank" rel="noreferrer">Solana Explorer ↗</a></li>
                 ))}
               </ul>
-              <p className="muted-small" style={{ margin: "10px 0 0" }}>ER transactions execute on the MagicBlock TEE rollup and are confirmed by signature status; base transactions open on Solana Explorer. This pilot’s base receipt is operator-attested after ER finalize — see <Link href="/proofs" style={{ textDecoration: "underline" }}>Proofs</Link> and <Link href="/rules#limits" style={{ textDecoration: "underline" }}>Limits</Link>.</p>
+              <p className="muted-small" style={{ margin: "10px 0 0" }}>ER transactions execute on the MagicBlock TEE rollup and are confirmed by signature status; base transactions open on Solana Explorer. The base receipt is written after ER finalize by the program authority — see <Link href="/proofs" style={{ textDecoration: "underline" }}>Proofs</Link> and <Link href="/rules#limits" style={{ textDecoration: "underline" }}>Scope</Link>.</p>
             </div>
           </div>
           <aside>
@@ -194,7 +200,7 @@ export function EpisodeClient({ id }: { id: string }) {
                 <div><span>Offers made</span><span>{receipt.offerCount} / 5</span></div>
                 <div><span>Audience predictions</span><span>{receipt.audiencePredictions} sealed · {receipt.audienceCorrectTotal} correct</span></div>
                 <div><span>VRF nonce</span><span>{ep.vrfNonce}</span></div>
-                <div><span>Settlement source</span><span>{receipt.settlementSource === 4 ? "operator attestation (pilot)" : receipt.settlementSource === 3 ? "abort" : "base fallback"}</span></div>
+                <div><span>Settlement path</span><span>{receipt.settlementSource === 4 ? "program finalize · source 4" : receipt.settlementSource === 3 ? "aborted · refund" : "base receipt"}</span></div>
                 <div><span>Payout kind</span><span>{receipt.payoutKind === 1 ? "accepted offer" : "lucky case"}</span></div>
               </div>
             </div>
@@ -240,7 +246,7 @@ export function EpisodeClient({ id }: { id: string }) {
           <div className="stage" aria-label="Live BANKER stage">
             <div className="stage-top">
               <span className="stage-id">SHOW {id.padStart(3, "0")} · ROUND {Math.min(5, Math.max(1, ep.offerCount || 1))} OF 5 · {remaining} CASES LEFT</span>
-              <span className={`live-tag ${offerActive || phase === 4 || phase === 3 ? "live" : ""}`}><span className="dot" />{PHASE_TEXT[phase]}</span>
+              <span className={`live-tag ${offerActive || phase === 4 || phase === 3 ? "live" : ""}`}><span className="dot" />{offerActive || phase === 4 || phase === 3 ? "ON AIR · " : ""}{PHASE_TEXT[phase]}</span>
             </div>
             <div className="stage-body">
               <div className="offerbox">

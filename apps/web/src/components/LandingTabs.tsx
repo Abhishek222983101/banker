@@ -22,10 +22,10 @@ const TABS = [
   {
     id: "settled", label: "Settled", icon: BadgeCheck,
     title: "A win pays test USDC once on the rollup and writes a base receipt.",
-    body: "The House vault is a program-controlled test-USDC account on the ER. Finalize pays the contestant once, reveals both books, and records a base receipt plus a devnet SOL champion bonus through the pilot’s operator-attested settlement.",
+    body: "The House vault is a program-controlled test-USDC account on the ER. Finalize pays the contestant once, reveals both books, and records a base receipt plus a devnet SOL champion bonus through the program’s finalization path.",
     bullets: ["eSPL test-USDC vault pays the contestant once", "Base receipt + 0.05 devnet SOL champion bonus", "Reveal all six cases for public verification"],
     proof: "/proofs#espl", proofLabel: "Payout proof",
-    rows: [["Payout", "test USDC on ER"], ["Receipt", "base · attested"], ["Reveal", "all 6 cases"]],
+    rows: [["Payout", "test USDC on ER"], ["Receipt", "base · public"], ["Reveal", "all 6 cases"]],
   },
 ];
 

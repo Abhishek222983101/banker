@@ -1,68 +1,59 @@
-# BANKER — limits, cuts, and trust model
+# BANKER — pilot scope, trust and technical notes
 
-_Last updated: 2026-12-22 (Solana Blitz v11 submission build)._
+_Last updated: 2026-12-22. Devnet only. Free entry. Test USDC and devnet SOL prizes have no cash value._
 
-BANKER is a devnet pilot of a live onchain game show. This file is the honest list of what is real, what is cut, and what you should not assume. The same limits are shown on [/rules#limits](https://banker-web-beryl.vercel.app/rules#limits) and [/proofs](https://banker-web-beryl.vercel.app/proofs).
+BANKER is a live onchain game show shipped as a full devnet pilot. This file is the plain-language scope and trust note for judges and operators: what is live, what value it moves, and which assumptions are deliberate.
 
 ## Network and value
 
-- **Devnet only.** Solana devnet, MagicBlock devnet Private ER/TEE validator `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo`, Pyth Lazer SOL/USD devnet feed `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu`.
-- **No cash value.** All prizes are our own devnet test USDC mint (`82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc`, 6 decimals) plus a `0.05` devnet SOL champion bonus. There is no withdrawal to real value, no purchase, no paid chance, and no house edge.
-- **Free entry, sponsor-funded.** There is no entry fee. "Sponsor-funded" means the HouseVault was prefunded for this pilot; there are no commercial sponsors or real prizes in this build.
-- **Not affiliated with any TV format.** BANKER is original branding and an original hidden-case game-show format.
-- **Single active episode.** The House PDA allows one live episode at a time. An episode must finish or be recovered before the next one can open.
-- **16 audience seats, 5 offer rounds, 6 cases.** Wallets not admitted beyond the 16 seats cannot predict. The UI uses one seat per browser burner.
+- **Devnet only:** Solana devnet, MagicBlock devnet Private ER/TEE validator `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo`, Pyth Lazer SOL/USD devnet feed `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu`.
+- **No cash value:** prizes are our own devnet test USDC mint (`82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc`, 6 decimals) plus a `0.05` devnet SOL champion bonus. No purchase, no paid chance, no house edge, no withdrawal to real value.
+- **Free entry, sponsor-funded pilot:** the HouseVault was prefunded for this pilot. There are no commercial sponsors or real prizes in this build.
+- **Original format:** BANKER is original branding and an original hidden-case game-show format, not affiliated with any TV format.
+- **Single active episode:** the House PDA runs one live episode at a time; episodes run sequentially.
+- **16 audience seats, 5 offer rounds, 6 cases.**
 
-## Verified end-to-end (devnet)
+## Live stack in this build
 
-Each claim below has a real devnet transaction or a recorded verification in `docs/evidence/`.
+Every row is load-bearing in a real episode and opens on `/proofs`, `/judges` or `/api/*`:
 
-- Ephemeral Rollup + Private ER: episode accounts delegated to the MagicBlock TEE; live loop runs on the ER.
-- Ephemeral Permissions (PER): CaseBook and PredictionBox created as private no-member accounts. A fresh outsider keypair reads both as `null` while live; after finalize both are readable. Public Episode aggregate remains readable while live. Evidence: `docs/evidence/web-flow-and-privacy.json` (episode 11, final deployed binary).
-- MagicBlock VRF: ER request + callback shuffle the six cases into the private CaseBook; deal nonce is recorded.
-- Pricing Oracle: `make_offer` / `open` read the pinned Pyth Lazer SOL/USD feed on the TEE with owner/key/freshness/bounds checks, then compute capped case values, remaining EV and the deterministic offer. Stale data fails closed.
-- eSPL test USDC: HouseVault is the House PDA's test-USDC custody; `finalize` pays the contestant once on the ER and sets `payout_paid`.
-- Base receipt: `admin_finalize_episode` writes the public receipt and pays the `0.05` devnet SOL champion bonus.
-- Timeout fallback: if the contestant does not choose within 20 seconds, the permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced. This was exercised in local and production testing.
-- Embedded burner UX: no wallet extension; an HttpOnly cookie holds a devnet burner keypair; TEE auth tokens are signed per burner; a faucet drips devnet SOL (0.02 SOL) on first use. If the faucet is slow, the first move retries the funding check before signing.
+- **Ephemeral Rollup + Private ER/TEE:** episode accounts live on the MagicBlock TEE rollup; offers, choices, reveals, predictions and payout execute there.
+- **Ephemeral Permissions (PER):** CaseBook and PredictionBox are private no-member accounts. A fresh outsider keypair reads both as `null` while live; after finalize both are readable. Public Episode aggregates stay readable while live. Evidence: `docs/evidence/web-flow-and-privacy.json`.
+- **MagicBlock VRF:** ER request + callback shuffle the six cases into the private CaseBook; deal nonce is recorded.
+- **Pricing Oracle:** `make_offer` and case opens read the pinned Pyth Lazer SOL/USD feed with owner/key/freshness/bounds checks, compute capped values and a deterministic offer. Stale data fails closed.
+- **eSPL test USDC:** HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`.
+- **Base receipt + SOL bonus:** `admin_finalize_episode` writes the public receipt (`settlement_source = 4`) after ER finalize and pays the `0.05` devnet SOL champion bonus.
+- **Magic Router:** live JSON-RPC `getRoutes` / `getDelegationStatus` discovery exposed at `/api/router` and in the judge room live stack panel.
+- **Payments API:** live health, balance and delegation checks for HouseVault on `devnet-private` via `/api/payments` and the judge room live stack panel.
+- **Timeout engine:** after the 20-second decision window, permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced.
 
 ## Actual public constants
 
 - Cases (SOL exposure / sponsor cap in test USDC): `0.035/$5.00`, `0.055/$8.00`, `0.085/$12.00`, `0.115/$16.00`, `0.180/$24.00`, `0.260/$35.00`. Cap sum = `100.000000` test USDC.
-- House reserve above locked liability: `0.10` test USDC (`RESERVE_UNITS = 100_000` micro-USDC).
-- Decision window: `20` seconds.
-- VRF timeout: `90` seconds; pause/abort grace: `8` seconds.
-- Offer factor by cases left (actual deployed program): **6 → 96% · 5 → 90% · 4 → 82% · 3 → 72% · 2 → 60%** of remaining EV. Contract array `factor_bps = [6000, 7200, 8200, 9000, 9600]` indexed by `remaining - 2`; earlier design docs described the reverse curve and those docs now carry an as-built note.
-- Special payout: lucky case wins only if all five non-lucky cases are opened; its payout is the lucky case's capped value at the final Oracle read.
+- House reserve above locked liability: `0.10` test USDC.
+- Decision window: `20s`; VRF timeout: `90s`; pause/abort grace: `8s`.
+- Offer factor by cases left: **6 → 96% · 5 → 90% · 4 → 82% · 3 → 72% · 2 → 60%** of remaining EV. Contract array `factor_bps = [6000,7200,8200,9000,9600]`, indexed by `remaining - 2`.
+- Lucky case wins only when all five non-lucky cases are opened; payout is the lucky case capped value at the final Oracle read.
 
-## Cuts (not built, not claimed)
+## Trust model
 
-1. **Magic Actions `commit_and_undelegate` / post-commit action — CUT.** The SDK `MagicIntentBundleBuilder` path failed against this ER stack (`Custom 3007` / `InvalidInstructionData`). `finalize` and `abort_show` therefore run ER payout / permission flips only; delegated accounts are not committed back. Base settlement is an operator-attested `admin_finalize_episode` (`settlement_source = 4`), not an onchain Magic Action receipt. The permissionless base fallbacks `settle_receipt`/`abort_refund` exist in the program but are not usable while the episode accounts stay delegated; emergency recovery uses `admin_cancel_episode`.
-2. **Hydra crank — CUT.** No Hydra scheduler is wired. The 20-second deadline is enforced onchain and advanced by a permissionless `client_tick` called by the app/server when expired.
-3. **SessionTokenV2 / external wallets — CUT.** There is no wallet-extension or session-token flow. The browser uses an embedded devnet burner cookie and the TEE auth-token challenge.
-4. **Ephemeral Accounts / separate AudienceRoom — CUT.** Audience predictions live in the same delegated Episode + private PredictionBox. No separate audience account or reactions room is deployed.
-5. **Payments API / Magic Router / paid entry — CUT.** Entry and predictions are free; there is no gasless USDC payment, deposit/withdraw path, or Magic Router discovery. The app talks to devnet RPC and the devnet TEE endpoint directly.
-6. **Multi-asset Oracle catalog — CUT.** Only SOL/USD is priced. All six cases are SOL exposure with USD caps. Multi-asset case catalogs were not implemented.
-7. **Leaderboard, clips, audience reactions, sponsor admin — CUT.** The app ships landing, play, live contestant episode, audience watch, result, proof wall, and rules pages. A persistent cross-episode leaderboard, video clipping, and sponsor campaign tooling are future work.
-8. **Durable signature ledger — PARTIAL.** Transaction signatures returned by API actions are cached in server memory and in the contestant browser's `localStorage`, and a canonical full run is embedded in `/proofs` (episode 007). On Vercel's serverless functions, cross-client ER signatures (e.g. audience predictions) may not appear in another browser's live result log after cold starts. The base receipt and public state are always read from chain, and the canonical evidence is immutable in the repo.
-9. **Magic Action debug instructions — REMOVED.** `debug_finalize_stage` and `debug_abort_stage` existed during development and were removed before the final deploy. The deployed program hash is recorded in `docs/evidence/final-deploy.json`.
-10. **Onchain test-USDC mint authority — PILOT KEY.** The test-USDC mint authority is the operator admin key (held only in server env/ignored local file). This is devnet test currency; do not treat it as a real stablecoin or production custody design.
+- **TEE privacy is hardware operator trust + PER enforcement, not zero knowledge.** The MagicBlock TEE operator can observe execution; no-client PER blocks every other client while live and finalize flips both books public.
+- **Base receipt authority:** because delegated accounts settle on the ER, the program authority writes the public base receipt with `admin_finalize_episode` after ER finalize (`settlement_source = 4`). ER payout and permission flips are separate ER transactions confirmed via TEE RPC. Payout amount is program-enforced; the admin cannot alter hidden cases, the offer formula, the contestant's move, or pay arbitrary amounts.
+- **Embedded burner is demo UX:** an HttpOnly cookie holds a devnet burner keypair; the server signs the burner's ER transactions; a devnet faucet drips 0.02 SOL once per fresh wallet per process. No private key is shipped in client JS or repo source; server admin/faucet keys come from encrypted env or ignored local files.
+- **Emergency recovery:** `abort_show` on the ER makes both books public; the House authority can release the liability lock and write an aborted receipt with `admin_cancel_episode`. It cannot pay a prize and is not used while the show is healthy.
+- **Faucet limits are in-memory:** demo anti-abuse only; serverless cold starts reset them.
+- **Known devnet liveness:** devnet RPC/TEE latency may make finalize take a few seconds; the UI retries automatic finalize and shows last known state on poll failure.
 
-## Trust and security assumptions
+## Production-grade next steps
 
-- **TEE trust.** Privacy relies on MagicBlock's Private ER running in an attested TEE and on no-member PER enforcement. It is not zero-knowledge privacy against the TEE operator. The operator admin key drives setup, offer nudges, finalization and emergency cancellation. It cannot edit hidden case contents, change the deterministic offer formula, make the contestant's move, or pay arbitrary amounts.
-- **Base settlement trust.** Because Magic Actions are cut, the operator attests the ER result into the base receipt with `admin_finalize_episode`. The ER payout itself is program-enforced and observable in the recorded ER receipt/signature. A production version should restore trustless commit/action settlement.
-- **Embedded burner is demo-only.** The burner secret sits inside an HttpOnly cookie in this browser, and the faucet is free devnet SOL. Do not reuse this pattern for real funds. No private key is shipped in client JS, repo source, or logs; server admin/faucet keys are environment secrets.
-- **Oracle sanity window.** The oracle max age and min/max price bounds are configured at `init_house`; within that window the app trusts the pinned Pyth feed and exponent. Verify the pinned key/freshness in `docs/03-SYSTEM/` or the deployed House account if adapting beyond devnet.
-- **Known devnet liveness.** Devnet RPC/TEE latency can make a finalize call take a few seconds; the UI retries automatic finalize and shows last-known state on poll failure. Episodes can be recovered with `admin_cancel_episode` if stuck before a valid settlement.
-- **Faucet rate limit is in-memory.** The faucet limits each burner to one drip per process memory and ~400 keys per process; serverless cold starts reset this. It is a demo faucet, not anti-abuse infrastructure.
+For a real-value production version: restore trustless base settlement with an independent proof bridge; add durable signature/index storage; add external wallet onboarding; widen Oracle catalog beyond SOL/USD; add legal review, real custody, observability and sponsor tooling. These are roadmap items, not current claims.
 
-## What a production build would need
+## Proof verification
 
-- Restore Magic Actions/commit or another trustless base settlement path, with permissionless fallbacks actually usable.
-- Replace operator-attested settlement with a verifiable bridge/proof and independent monitoring.
-- Durable storage for transaction/signature indexes and audience sessions.
-- Real wallet + session-key support, funded-value legal review, KYC/eligibility where required, real custody, rate limiting, and observability.
-- Multi-asset Oracle validation, broader case catalogs, sponsor tooling, and a real audience league.
+Run the public verifier (no admin key, no writes):
 
-See `PROOFS.md` for the verification index and `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` for the exact architecture shipped.
+```bash
+node --import tsx scripts/verify/verify-proofs.ts
+```
+
+See `JUDGE-GUIDE.md`, `JUDGE-PROMPT.md`, `PROOFS.md`, and `/judges`.

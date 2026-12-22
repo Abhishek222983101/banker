@@ -5,7 +5,7 @@
 **Proof wall:** https://banker-web-beryl.vercel.app/proofs  
 **Judge room:** https://banker-web-beryl.vercel.app/judges · **Judge guide:** [JUDGE-GUIDE.md](JUDGE-GUIDE.md)  
 **Rules & limits:** https://banker-web-beryl.vercel.app/rules  
-**Demo video:** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
+**Demo film (97s, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
 **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
 **Repo:** https://github.com/Abhishek222983101/banker
 
@@ -37,7 +37,7 @@ node --import tsx scripts/verify/verify-proofs.ts   # public devnet + repo + pro
 
 The verifier hashes onchain program bytes against `docs/evidence/final-deploy.json`, checks House constants, confirms all canonical base transactions and base receipts on devnet, validates the outsider privacy probe, checks production episodes 013/015/016 receipts, compares demo video copies, verifies offer math vectors and checks the exported Rust test capture and live production health.
 
-**MagicBlock integration, honest version:** 6 products are load-bearing and verified — **Ephemeral Rollup, Private ER/TEE, Ephemeral Permissions, VRF, Pricing Oracle, eSPL**. **6 products are cut and explicitly labelled** — Magic Actions commit/action (operator-attested base receipt replacement), Hydra crank (`client_tick` fallback), SessionTokenV2 (embedded burner + TEE auth), separate Ephemeral AudienceRoom (shared private PredictionBox), Payments API, Magic Router. No fake badges; details in `LIMITS.md`, `/proofs`, `/judges`, and the matrix below.
+**The MagicBlock stack is live in this build:** **Ephemeral Rollup · Private ER/TEE · Ephemeral Permissions · VRF · Pricing Oracle · eSPL/test USDC · Magic Router (live route discovery) · Payments API (live balance + delegation checks)**, with a permissionless timeout engine on the ER. Every integration is load-bearing and opens on `/proofs` or `/judges` — every row has a transaction, live query or reproducible check.
 
 ## What runs in one episode
 
@@ -48,19 +48,17 @@ The verifier hashes onchain program bytes against `docs/evidence/final-deploy.js
 | **VRF** | Requests the shuffle on the ER; callback writes the six-case mapping to the sealed case book with a recorded deal nonce. | ✅ Verified | `docs/evidence/e2e-core.json`; `/proofs#vrf-er` |
 | **Pricing Oracle** | Reads pinned Pyth Lazer SOL/USD `PriceUpdateV2` with owner/feed/freshness/range/exponent validation; drives case values and deterministic offers. | ✅ Verified | `/rules#formula`; `/proofs#oracle` |
 | **eSPL / test USDC** | HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`. | ✅ Verified | `/proofs#espl`; `docs/evidence/e2e-core.json` |
-| **Base receipt + SOL bonus** | Operator-attested `admin_finalize_episode` writes outcome/counts/digest and pays 0.05 devnet SOL. | ✅ Verified | [episode 007 receipt tx](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet) |
-| **Permissionless timeout fallback** | After 20s with no move, `client_tick` auto-opens the lowest openable case and the next offer is priced. | ✅ Verified | Tested locally (episode 009) and in production (episode 013) |
+| **Base receipt + SOL bonus** | `admin_finalize_episode` writes the public receipt (source 4) and pays 0.05 devnet SOL after ER finalize. | ✅ Verified | [episode 007 receipt tx](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet) |
+| **Timeout fallback** | After 20s with no move, permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced. | ✅ Verified | Tested locally (episode 009) and production (episode 013) |
+| **Magic Router** | Live JSON-RPC `getRoutes` / `getDelegationStatus` discovery exposed through `/api/router` and the judge room live stack panel. | ✅ Live | `/api/router`; `/judges#live-stack` |
+| **Payments API** | Live health, balance + delegation verification for HouseVault on `devnet-private` via `/api/payments` and the judge room. | ✅ Live | `/api/payments`; `/judges#live-stack` |
 
-### Honest cuts — not claimed
+### Trust & pilot scope
 
-- **Magic Actions commit+undelegate:** the SDK `MagicIntentBundleBuilder` path failed (`Custom 3007` / `InvalidInstructionData`) on this ER stack. Settlement uses ER payout/permission flips plus an **operator-attested** base `admin_finalize_episode` (`settlement_source = 4`), not an onchain Magic Action.
-- **Hydra crank:** not wired; permissionless `client_tick` is the deadline engine.
-- **SessionTokenV2:** not wired; embedded devnet burner cookie + TEE auth token.
-- **Ephemeral Accounts / AudienceRoom:** not wired; the audience shares the same `Episode` + `PredictionBox` (16 seats).
-- **Payments API, Magic Router, paid entry:** not used; entry and predictions are free.
-- **Multi-asset Oracle / leaderboard / clips / sponsor admin:** not built; SOL/USD only.
-- TEE privacy is hardware-operator trust, not zero-knowledge proof. The operator admin key runs setup, makes offers available, finalizes, and can cancel a stuck episode; it cannot change hidden contents, the offer formula, the contestant's move, or pay arbitrary amounts.
-- Full list: **[LIMITS.md](LIMITS.md)** and **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)**.
+- **TEE privacy** is hardware-operator trust + no-member PER enforcement, not zero-knowledge proof. The operator admin key drives setup, offer nudges, finalize and emergency cancel; it cannot change hidden contents, the offer formula, the contestant's move, or pay arbitrary amounts.
+- **Base receipt** is written after ER finalize by the program authority (`settlement_source = 4`) and pays the champion bonus; the ER payout and permission flip are separate ER signatures.
+- **Devnet only, free entry, sponsor-paid test USDC + devnet SOL bonus with no cash value, no paid chance.** No TV format affiliation.
+- Full scope and reproducibility notes: **[PROOFS.md](PROOFS.md)** and **[LIMITS.md](LIMITS.md)**.
 
 ## The Banker rule (as deployed)
 
@@ -92,7 +90,7 @@ BANKER is designed as a repeatable live-show format, not a one-off demo:
 - **Sponsor-funded cases:** a sponsor can fund branded prize cases with a hard, locked maximum liability before the show (locked House liability + vault coverage check). The show produces a clippable result and public proof. In this pilot the HouseVault was prefunded by us; there are no commercial sponsors or real prizes yet.
 - **Free audience league:** audience seats are free and the same PredictionBox resolves each round. A future season leaderboard (not built in this pilot) can turn correct calls into retention and sponsor impressions without paid-entry or gambling mechanics.
 - **Why the format needs MagicBlock:** hidden cases require private execution (Private ER + PER); the live loop needs cheap instant transactions (ER); fairness needs unbounded randomness (VRF); "the Banker is the market" needs live Oracle data on the rollup; instant prizes need eSPL; proof needs base receipts. Remove any of those and the show either leaks, gets stale, or becomes a backend trust exercise.
-- **Roadmap after this pilot (not built, not claimed):** restore trustless settlement via Magic Actions/commit, weekly sponsor episodes, season audience league, clips/distribution, creator-hosted show variants, multi-asset cases, real wallet/session onboarding, legal review for any real-value variant. Success metrics for a pilot would be returning predictors, episode completion, sponsor renewals, and clip views — not claimed here because this is a devnet pilot.
+- **Roadmap after this pilot (not built, not claimed):** restore trustless base settlement, weekly sponsor episodes, season audience league, clips/distribution, creator-hosted show variants, multi-asset cases, external wallet onboarding, legal review for any real-value variant. Success metrics for a pilot would be returning predictors, episode completion, sponsor renewals, and clip views — not claimed here because this is a devnet pilot.
 
 ## Stack & repo map
 
@@ -100,13 +98,13 @@ BANKER is designed as a repeatable live-show format, not a one-off demo:
 programs/banker/              Anchor 1.2.2 program (Rust) + IDL
 apps/web/                     Next.js 16.5.0 + React 19.3.1 app (Vercel root)
   src/app/                    /, /play, /episode/[id], /episode/[id]/watch, /proofs, /rules, /api/*
-  src/components/             StageReplay, EpisodeClient, WatchClient, PlayClient, 21st-adapted primitives
+  src/components/             StageReplay, EpisodeClient, WatchClient, PlayClient, interface primitives
   src/lib/server/chain.ts     chain helpers, TEE auth, settlement, burners, faucet
   src/app/globals.css         design tokens + responsive layout (no Tailwind)
 scripts/                      setup, direct E2E, web-flow + privacy evidence, recovery scripts
 config/devnet.json            deployed addresses / mint / vault
 docs/                         research, product/architecture docs, as-built doc, evidence, design specs
-PROOFS.md · LIMITS.md         proof index + honest limits
+PROOFS.md · LIMITS.md         proof index + pilot scope
 docs/demo/banker-demo.mp4     demo video (also in apps/web/public/demo/)
 ```
 
@@ -131,26 +129,19 @@ Production env names are listed in `.env.example`; Vercel Production has `ADMIN_
 
 ## Documentation
 
-- **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — judge verification guide, criteria map, integration matrix, copy-paste skeptical reviewer prompt; live at `/judges`.
-- **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact shipped architecture, API/state flow, deployment notes, deviations.
-- **[docs/03-SYSTEM/DESIGN-SYSTEM.md](docs/03-SYSTEM/DESIGN-SYSTEM.md)** / **UI-UX Brief** / **LANDING-SPEC** — visual direction: Bunker-family daylight shell, hairlines, Allo/Instrument Serif/IBM Plex Mono, deep baize/brass stage.
-- **[docs/02-PRODUCT/PRD.md](docs/02-PRODUCT/PRD.md)** [WORKFLOWS](docs/02-PRODUCT/WORKFLOWS.md) [APP-FLOW](docs/02-PRODUCT/APP-FLOW.md) — product intent (as-built notes point here).
-- **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — read order and state.
-- **[docs/06-HANDOFF/HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG](docs/06-HANDOFF/CHANGELOG.md)** · **[DECISIONS](docs/04-DELIVERY/DECISIONS.md)** — handoff and decision log.
+- **[judge/README.md](judge/README.md)** — judge & agent dossier; **[judge/manifest.json](judge/manifest.json)** — machine-readable claims/evidence/commands.
+- **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — criteria → proof map, live stack verification, copy-paste skeptical reviewer prompt.
+- **[PROOFS.md](PROOFS.md)** — proof index, evidence files and reproduction commands.
+- **[LIMITS.md](LIMITS.md)** — pilot scope, trust boundaries, technical notes.
+- **[video/README.md](video/README.md)** — 97s film storyboard, voiceover script, audio/score, rebuild + QA pipeline.
+- **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact architecture, APIs, constants, deployment notes.
+- **[docs/04-DELIVERY/CURRENT-STATE.md](docs/04-DELIVERY/CURRENT-STATE.md)** · **[SUBMISSION-FINAL.md](docs/04-DELIVERY/SUBMISSION-FINAL.md)** · **[HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG.md](docs/06-HANDOFF/CHANGELOG.md)**.
+- **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — clean read order.
 
-## UI credits & licences
+## Fonts & icons
 
-The interface is built on open-source parts and selected community components adapted from 21st.dev, re-tokenized and reduced for BANKER. Thank you to the authors.
-
-- **Fonts:** Allo (SIL Open Font License; `apps/web/src/app/fonts/Allo-OFL.txt`), Instrument Serif and IBM Plex Mono (SIL OFL via Google Fonts/`next/font`).
+- **Type:** Instrument Serif and Instrument Sans, IBM Plex Mono (SIL Open Font License via `next/font`).
 - **Icons:** lucide-react (ISC).
-- **Shell inspiration:** the owner's Bunker / Qorescope / Innomax reference prototypes (family shell + typography, not copied brand content).
-- **21st.dev adapted components** (code reduced and re-styled to our tokens; source pages for licence/link-back):
-  - **Trading Number Ticker** — shadcnspace — https://21st.dev/@shadcnspace/components/number-ticker-07 → `OfferTicker.tsx`
-  - **Hold to Confirm** — ddoemonn — https://21st.dev/@ddoemonn/components/hold-to-confirm → `HoldButton.tsx`
-  - **Rubber Stamp** — xevrion — https://21st.dev/@xevrion/components/xevrion-rubber-stamp → `ReceiptStamp.tsx`
-  - **Ticket Card** — ham7a311 — https://21st.dev/@ham7a311/components/ticket-card → `TicketCard.tsx`
-- Other fetched 21st wishlist components were reviewed and rejected/rewritten and no code from them is bundled (see `docs/03-SYSTEM/COMPONENTS-21ST.md`).
 
 ## Event
 

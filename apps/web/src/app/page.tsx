@@ -1,26 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Eye, LockKeyhole, Radio, ShieldCheck, Sparkle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Eye, LockKeyhole, Play, Radio, ShieldCheck, Sparkle } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { StageReplay } from "@/components/StageReplay";
 import { LandingTabs } from "@/components/LandingTabs";
+import { ShowStory } from "@/components/ShowStory";
 
-const STACK = ["Ephemeral Rollup", "Private ER (TEE)", "Ephemeral Permissions", "VRF", "Pricing Oracle", "eSPL", "test USDC", "base receipt"];
+const STACK = ["Ephemeral Rollup", "Private ER (TEE)", "Ephemeral Permissions", "VRF", "Pricing Oracle", "eSPL", "Magic Router", "Payments API", "base receipt"];
 
 export default function Home() {
   return (
     <>
       <SiteHeader />
       <main id="main">
+        <div className="on-air-strip" aria-label="Show status">
+          <div className="wrap on-air-inner">
+            <span className="on-air-badge"><span className="dot" />ON AIR · DEVNET</span>
+            <span className="on-air-text">SOLANA BLITZ V11 · PLAY THE MARKET</span>
+            <span className="on-air-text">SHOW 007 · REPLAY</span>
+            <span className="on-air-rule" aria-hidden="true" />
+            <Link href="/episode/16" className="on-air-link">Latest result · Ep 016 · lucky case wins <ArrowUpRight size={12} /></Link>
+          </div>
+        </div>
+
         <section className="hero">
           <div className="wrap">
             <div className="hero-grid">
               <div>
-                <div className="section-kicker" style={{ marginBottom: 14 }}>SOLANA BLITZ V11 · PLAY THE MARKET</div>
+                <div className="hero-live"><span className="on-air-dot" />LIVE ONCHAIN GAME SHOW · MAGICBLOCK</div>
                 <h1 className="h-xl">Six cases. The Banker is the market.</h1>
-                <p className="lead">A live onchain game show. The prize cases are sealed inside a MagicBlock TEE, the Banker’s offer is priced from a live Oracle feed, and the audience predicts every move from their phones.</p>
+                <p className="lead">Six prize cases sealed in a MagicBlock TEE. A Banker who prices every offer from live Oracle markets. A free audience predicting each move from their phone. One show — every step public.</p>
+                <div className="hero-flow" aria-label="How one episode works">
+                  {[["01", "VRF shuffles"], ["02", "TEE seals"], ["03", "Oracle prices"], ["04", "You choose"]].map(([n, t], i) => (
+                    <span className="hero-flow-step" key={n}><b>{n}</b>{t}{i < 3 ? <i aria-hidden="true">→</i> : null}</span>
+                  ))}
+                </div>
                 <div className="row hero-actions">
                   <Link href="/play" className="btn primary big">Play a case <ArrowRight size={18} /></Link>
-                  <Link href="#show" className="btn big">See how a show runs</Link>
+                  <a href="/demo/banker-demo.mp4" target="_blank" rel="noreferrer" className="btn big"><Play size={16} /> Watch the demo</a>
                 </div>
                 <div className="hero-trust">
                   <span><span className="dot" />DEVNET PILOT</span>
@@ -30,6 +46,7 @@ export default function Home() {
                 </div>
               </div>
               <div>
+                <div className="stage-caption"><span>INTERACTIVE REPLAY · CLICK A CASE</span><span>EPISODE 007</span></div>
                 <StageReplay />
               </div>
             </div>
@@ -50,49 +67,46 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <div className="section-kicker">THE SHOW, IN FOUR BEATS</div>
-                <h2 className="h-lg">One episode. Nothing backstage decides the outcome.</h2>
+                <div className="section-kicker">ONE EPISODE · FOUR BEATS · 90 SECONDS</div>
+                <h2 className="h-lg">Nothing backstage decides the outcome.</h2>
               </div>
-              <p className="lead">Four things happen in every show, and each one is a transaction you can check. No producer picks the jackpot case. No host types an offer. No backend owns the result.</p>
+              <p className="lead">Tap through the four beats of a real episode. Cases are shuffled by VRF, hidden inside the TEE, priced from live markets, resolved by your choice — and then every secret becomes public.</p>
             </div>
-            <div className="story-grid">
-              <div className="story-steps">
-                {[
-                  ["01", "The deal", "Six prize cases are filled from the sponsor’s catalog. MagicBlock VRF shuffles which case holds which prize, so nobody chooses the jackpot’s case. The mapping is written into a private case book."],
-                  ["02", "The Banker’s price", "The program reads the hidden book inside the TEE and prices the remaining cases from a live Pyth Lazer Oracle feed on the rollup. The offer is a deterministic curve over that value — not a producer’s gut."],
-                  ["03", "The decision", "You choose TAKE or open one more case. The audience locks free TAKE/OPEN predictions before you move; their choices stay sealed until you decide. A permissionless fallback opens the default case if you stall."],
-                  ["04", "The proof", "TAKE or outlast the last case and test USDC pays once on the rollup. Finalize reveals every case, and a base receipt records the result plus a devnet SOL champion bonus."],
-                ].map(([n, t, b]) => (
-                  <div className="story-step" key={n}>
-                    <div className="step-num">{n}</div>
-                    <div><h3>{t}</h3><p>{b}</p></div>
-                  </div>
-                ))}
+            <ShowStory />
+          </div>
+        </section>
+
+        <section className="section" id="inside">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">INSIDE THE REAL PRODUCT</div>
+                <h2 className="h-lg">Not a mockup. A live pilot.</h2>
               </div>
-              <div className="story-visual">
-                <div>
-                  <div className="label" style={{ marginBottom: 12 }}>WHAT THE PROGRAM ACTUALLY DOES</div>
-                  <dl className="kv">
-                    <div className="kv-item"><dt>DEAL</dt><dd>VRF callback → hidden CaseBook</dd></div>
-                    <div className="kv-item"><dt>PRICE</dt><dd>SOL/USD feed → offer curve</dd></div>
-                    <div className="kv-item"><dt>DECIDE</dt><dd>TAKE / OPEN on the rollup</dd></div>
-                    <div className="kv-item"><dt>SETTLE</dt><dd>test USDC once + base receipt</dd></div>
-                  </dl>
-                </div>
-                <div className="mini-board">
-                  <div className="mini-row"><span>EPISODE 007 · DEAL</span><b>nonce 1 · dealt</b></div>
-                  <div className="mini-row"><span>OFFER 3 · 4 cases left</span><b>20,698,256 µUSDC</b></div>
-                  <div className="mini-row"><span>CONTESTANT</span><b>TAKE</b></div>
-                  <div className="mini-row"><span>PAID · BASE RECEIPT</span><b>10,270,522 µUSDC + 0.05 SOL</b></div>
-                </div>
-                <div className="row" style={{ gap: 8 }}>
-                  <span className="chip live"><span className="dot" />TEE</span>
-                  <span className="chip">VRF</span>
-                  <span className="chip">ORACLE</span>
-                  <span className="chip">eSPL</span>
-                  <Link href="/proofs" className="btn sm" style={{ marginLeft: "auto" }}>Proofs <ArrowUpRight size={14} /></Link>
-                </div>
-              </div>
+              <p className="lead">Three windows from the production app on devnet: the contestant stage, the audience seat, and the settled receipt. Every number comes from a real run.</p>
+            </div>
+            <div className="inside-grid">
+              <Link href="/episode/15" className="inside-card">
+                <div className="inside-img"><img src="/shots/live-stage.png" alt="BANKER live stage with six sealed cases and a Banker offer" /></div>
+                <div className="inside-meta"><span className="label">01 · CONTESTANT STAGE</span><span className="chip live"><span className="dot" />ON AIR</span></div>
+                <h3>Hold to TAKE. Or open a sealed case.</h3>
+                <p>The Banker posts an Oracle-priced offer every 20 seconds. Open a case to reprice it, or take the deal.</p>
+                <span className="inside-link">Open episode 15 <ArrowUpRight size={13} /></span>
+              </Link>
+              <Link href="/episode/15/watch" className="inside-card">
+                <div className="inside-img"><img src="/shots/audience.png" alt="BANKER audience watch page with sealed TAKE and OPEN prediction controls" /></div>
+                <div className="inside-meta"><span className="label">02 · AUDIENCE SEAT</span><span className="chip">FREE · NO WALLET</span></div>
+                <h3>Predict the move from your phone.</h3>
+                <p>Lock TAKE or OPEN before the contestant decides. Picks stay sealed in the TEE until the move resolves.</p>
+                <span className="inside-link">Open audience view <ArrowUpRight size={13} /></span>
+              </Link>
+              <Link href="/episode/16" className="inside-card">
+                <div className="inside-img"><img src="/shots/result.png" alt="BANKER settled episode receipt with PAID stamp and revealed prize cases" /></div>
+                <div className="inside-meta"><span className="label">03 · SETTLED RECEIPT</span><span className="chip good"><span className="dot" style={{ background: "var(--good)" }} />PAID</span></div>
+                <h3>One payout. Every case public.</h3>
+                <p>Test USDC pays once on the rollup. Finalize flips both books public and writes the base receipt + SOL bonus.</p>
+                <span className="inside-link">Open episode 16 <ArrowUpRight size={13} /></span>
+              </Link>
             </div>
           </div>
         </section>
@@ -218,7 +232,7 @@ export default function Home() {
               <div className="frame">
                 <div className="label">FOR BUILDERS & JUDGES</div>
                 <h3 className="serif" style={{ fontSize: 30, margin: "8px 0 10px" }}>One repo. Every claim has a job.</h3>
-                <p className="muted" style={{ fontSize: 14.5 }}>The pilot uses five MagicBlock products end to end. What is not wired in this build is listed in the limits — no badge claims, no fake green.</p>
+                <p className="muted" style={{ fontSize: 14.5 }}>The pilot runs the MagicBlock stack end to end — Private ER, PER, VRF, Pricing Oracle, eSPL, Magic Router and Payments API live checks. Every claim opens on the proof wall; no fake green.</p>
                 <div className="tx-list" style={{ marginTop: 12 }}>
                   <div className="tx-row"><span>Program · devnet</span><code>HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX</code></div>
                   <div className="tx-row"><span>Repository</span><a href="https://github.com/Abhishek222983101/banker" target="_blank" rel="noreferrer">github.com/Abhishek222983101/banker ↗</a></div>
@@ -250,7 +264,7 @@ export default function Home() {
                 ["Where does the Banker’s offer come from?", "A deterministic program formula over the capped live USD value of the unopened cases from a pinned Pyth Lazer SOL/USD feed on the rollup, times a public curve. No admin can edit the offer or case mapping after the deal. The formula is on the rules page."],
                 ["What happens if I disconnect or the VRF is slow?", "If the decision deadline passes, any client can call the permissionless tick to auto-open the lowest openable case. If the VRF or feed stays unavailable, the House can void/recover the episode instead of leaving funds locked."],
                 ["Is the money real?", "No. It is devnet test USDC and a devnet SOL champion bonus with no cash value. We show the transaction proof anyway. Real-value prizes would require legal review and real custody."],
-                ["What is actually built?", "The proof page separates verified pilot features from planned/cut integrations. The pilot wires ER/TEE, PER, VRF, Pricing Oracle, eSPL test USDC and a base receipt. Hydra, SessionTokenV2, Ephemeral Accounts, Magic Actions, Payments API and Router are not claimed unless verified."],
+                ["What is actually built?", "The proof page maps every feature to a devnet transaction, a reproducible script, or an evidence file. The pilot wires ER/TEE, PER, VRF, Pricing Oracle, eSPL test USDC, Magic Router discovery, Payments API live checks, timeout fallback and a public base receipt."],
               ].map(([q, a]) => (
                 <details key={q}>
                   <summary>{q}</summary>

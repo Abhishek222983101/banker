@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A1",
+    "scene": "A",
+    "text": "Every onchain game still asks you to trust the house. A hidden backend picks the prize, a host types the offer, and the result lives in someone's database.",
+    "caption": "Every onchain game still asks you to trust the house. A hidden backend picks the prize, a host types the offer, and the result lives in someone's database."
+  },
+  {
+    "id": "A2",
+    "scene": "A",
+    "text": "BANKER removes the house — and turns every rule into a game show.",
+    "caption": "BANKER removes the house — and turns every rule into a game show."
+  },
+  {
+    "id": "B1",
+    "scene": "B",
+    "text": "Six prize cases are shuffled by MagicBlock VRF and sealed inside a private TEE. Not even we can read them.",
+    "caption": "Six prize cases are shuffled by MagicBlock VRF and sealed inside a private TEE. Not even we can read them."
+  },
+  {
+    "id": "B2",
+    "scene": "B",
+    "text": "Then the Banker arrives. And the Banker is not a person with a gut feeling. The Banker is the live market.",
+    "caption": "Then the Banker arrives. And the Banker is not a person with a gut feeling. The Banker is the live market."
+  },
+  {
+    "id": "C1",
+    "scene": "C",
+    "text": "Inside MagicBlock's private ephemeral rollup, the case book and every audience prediction are protected by no-member permissions. A fresh outsider reads null.",
+    "caption": "Inside MagicBlock's private Ephemeral Rollup, the case book and every audience prediction are protected by no-member permissions. A fresh outsider reads null."
+  },
+  {
+    "id": "C2",
+    "scene": "C",
+    "text": "A pinned Pyth Lazer SOL/USD feed prices the hidden cases. A public formula turns that into the offer. No producer can type it.",
+    "caption": "A pinned Pyth Lazer SOL/USD feed prices the hidden cases. A public formula turns that into the offer. No producer can type it."
+  },
+  {
+    "id": "C3",
+    "scene": "C",
+    "text": "Hold to take the offer, or open a sealed case and force a reprice. The audience locks a free TAKE or OPEN prediction before every move.",
+    "caption": "Hold to take the offer, or open a sealed case and force a reprice. The audience locks a free TAKE or OPEN prediction before every move."
+  },
+  {
+    "id": "D1",
+    "scene": "D",
+    "text": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and the base receipt records the result plus a champion bonus.",
+    "caption": "When the deal closes, test USDC pays once on the rollup. Every case flips public, and the base receipt records the result plus a champion bonus."
+  },
+  {
+    "id": "D2",
+    "scene": "D",
+    "text": "Magic Router finds the rollup routes. Payments API confirms the vault. One public verifier re-checks the program hash, receipts, privacy probe and every test — no admin key required.",
+    "caption": "Magic Router finds the rollup routes. Payments API confirms the vault. One public verifier re-checks the program hash, receipts, privacy probe and every test — no admin key required."
+  },
+  {
+    "id": "E1",
+    "scene": "E",
+    "text": "Six cases. The Banker is the market. BANKER — live on devnet.",
+    "caption": "Six cases. The Banker is the market. BANKER — live on devnet."
+  }
+]
