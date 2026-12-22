@@ -1,9 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, Eye, LockKeyhole, Play, Radio, ShieldCheck, Sparkle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Play } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { StageReplay } from "@/components/StageReplay";
 import { LandingTabs } from "@/components/LandingTabs";
 import { ShowStory } from "@/components/ShowStory";
+import { WarmUp } from "@/components/WarmUp";
+import { Quests } from "@/components/Quests";
+import { RuleFlow, WhyArt } from "@/components/ShowArt";
+import { Spotlight } from "@/components/Backdrop";
 
 const STACK = ["Ephemeral Rollup", "Private ER (TEE)", "Ephemeral Permissions", "VRF", "Pricing Oracle", "eSPL", "Magic Actions", "Magic Router", "Payments API"];
 
@@ -23,6 +27,7 @@ export default function Home() {
         </div>
 
         <section className="hero">
+          <Spotlight />
           <div className="wrap">
             <div className="hero-grid">
               <div>
@@ -63,6 +68,20 @@ export default function Home() {
           </div>
         </div>
 
+        <section className="section" id="warmup">
+          <Spotlight />
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="section-kicker">WARM-UP ROUND · FREE PRACTICE</div>
+                <h2 className="h-lg">Find the top case. You get three picks.</h2>
+              </div>
+              <p className="lead">Same six prizes as episode 007, shuffled in your browser. Find the biggest one, build a streak, then play the real show onchain.</p>
+            </div>
+            <WarmUp />
+          </div>
+        </section>
+
         <section className="section" id="show">
           <div className="wrap">
             <div className="section-head">
@@ -86,26 +105,26 @@ export default function Home() {
               <p className="lead">Three windows from the production app on devnet: the contestant stage, the audience seat, and the settled receipt. Every number comes from a real run.</p>
             </div>
             <div className="inside-grid">
-              <Link href="/episode/15" className="inside-card">
-                <div className="inside-img"><img src="/shots/live-stage.png" alt="BANKER live stage with six sealed cases and a Banker offer" /></div>
-                <div className="inside-meta"><span className="label">01 · CONTESTANT STAGE</span><span className="chip live"><span className="dot" />ON AIR</span></div>
+              <Link href="/episode/23" className="inside-card">
+                <div className="inside-img"><img src="/shots/live-stage-23.png" alt="BANKER live stage with six sealed cases and a Banker offer" /></div>
+                <div className="inside-meta"><span className="label">01 · CONTESTANT STAGE</span><span className="chip">EPISODE 023</span></div>
                 <h3>Hold to TAKE. Or open a sealed case.</h3>
                 <p>The Banker posts an Oracle-priced offer every 20 seconds. Open a case to reprice it, or take the deal.</p>
-                <span className="inside-link">Open episode 15 <ArrowUpRight size={13} /></span>
+                <span className="inside-link">Open episode 23 <ArrowUpRight size={13} /></span>
               </Link>
-              <Link href="/episode/15/watch" className="inside-card">
-                <div className="inside-img"><img src="/shots/audience.png" alt="BANKER audience watch page with sealed TAKE and OPEN prediction controls" /></div>
+              <Link href="/episode/23/watch" className="inside-card">
+                <div className="inside-img"><img src="/shots/audience-23.png" alt="BANKER audience watch page with sealed TAKE and OPEN prediction controls" /></div>
                 <div className="inside-meta"><span className="label">02 · AUDIENCE SEAT</span><span className="chip">FREE · NO WALLET</span></div>
                 <h3>Predict the move from your phone.</h3>
                 <p>Lock TAKE or OPEN before the contestant decides. Picks stay sealed in the TEE until the move resolves.</p>
                 <span className="inside-link">Open audience view <ArrowUpRight size={13} /></span>
               </Link>
-              <Link href="/episode/16" className="inside-card">
-                <div className="inside-img"><img src="/shots/result.png" alt="BANKER settled episode receipt with PAID stamp and revealed prize cases" /></div>
+              <Link href="/episode/23" className="inside-card">
+                <div className="inside-img"><img src="/shots/result-23.png" alt="BANKER settled episode receipt with PAID stamp and revealed prize cases" /></div>
                 <div className="inside-meta"><span className="label">03 · SETTLED RECEIPT</span><span className="chip good"><span className="dot" style={{ background: "var(--good)" }} />PAID</span></div>
                 <h3>One payout. Every case public.</h3>
-                <p>Test USDC pays once on the rollup. Finalize flips both books public, then commits + undelegates with a Magic Action that writes the base receipt + SOL bonus.</p>
-                <span className="inside-link">Open episode 16 <ArrowUpRight size={13} /></span>
+                <p>The rollup pays test USDC once. A Magic Action then writes the receipt and SOL bonus on Solana.</p>
+                <span className="inside-link">See the receipt <ArrowUpRight size={13} /></span>
               </Link>
             </div>
           </div>
@@ -128,27 +147,12 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <div className="section-kicker">THE 90-SECOND TOUR</div>
-                <h2 className="h-lg">Five stops. About ninety seconds. No wallet extension.</h2>
+                <div className="section-kicker">THE 90-SECOND QUEST</div>
+                <h2 className="h-lg">Five stops. Collect every stamp.</h2>
               </div>
-              <p className="lead">Every stop opens a real page. If you only have a minute: replay the stage, then check the proof wall.</p>
+              <p className="lead">Every stop opens a real page. No wallet extension, about ninety seconds.</p>
             </div>
-            <div className="tour-grid">
-              {[
-                ["1", "See the stage", "Open a sealed case, watch the offer roll and the audience count move.", "/#show", "Watch the replay"],
-                ["2", "Try to peek", "The private case book is no-member PER. Outsiders get null while the show is live.", "/proofs#privacy", "Open privacy proof"],
-                ["3", "Join the audience", "Predict TAKE or OPEN for free before the contestant decides. Sealed until the decision.", "/play", "Play the pilot"],
-                ["4", "Read the Banker’s rule", "The offer formula, caps, curve and failure policy are on the rules page.", "/rules", "Open rules"],
-                ["5", "Check the receipt", "Case transactions, ER payout, base receipt and honest limits — all on one page.", "/proofs", "Open proof wall"],
-              ].map(([n, t, b, href, l]) => (
-                <div className="tour-card" key={n}>
-                  <span className="n">{n} / 5</span>
-                  <h3>{t}</h3>
-                  <p>{b}</p>
-                  <Link href={href}>{l} <ArrowRight size={13} /></Link>
-                </div>
-              ))}
-            </div>
+            <Quests />
           </div>
         </section>
 
@@ -163,13 +167,13 @@ export default function Home() {
             </div>
             <div className="why-grid">
               {[
-                ["01", "Sealed became possible", "MagicBlock Private ER runs program state inside a TEE with per-account permissions. Unauthorized readers get nothing while the program still computes the offer.", "Proof: outsider read null · /proofs#per"],
-                ["02", "Instant became free", "The live loop runs on the Private Ephemeral Rollup at rollup speed with zero ER fees. Open a case, predict a move, reveal a value — no base-layer fee per tap.", "Proof: ER signatures + replay · /proofs#er"],
-                ["03", "A fair Banker became verifiable", "VRF shuffles the cases; a pinned Oracle feed prices the offer; test USDC pays once from a locked vault; a base receipt records the outcome.", "Proof: transaction evidence · /proofs"],
-              ].map(([n, t, b, src]) => (
+                ["01", "Sealed became possible", "The cases sit inside a MagicBlock TEE. The program can price them; nobody else can read them.", "Proof: outsider read null · /proofs#per"],
+                ["02", "Instant became free", "The live show runs on an Ephemeral Rollup, so opening a case or locking a guess costs no fee.", "Proof: ER signatures + replay · /proofs#er"],
+                ["03", "The Banker became checkable", "VRF shuffles, a live feed prices, a locked vault pays once, and Solana keeps the receipt.", "Proof: transaction evidence · /proofs"],
+              ].map(([n, t, b, src], i) => (
                 <div className="why-card" key={n}>
-                  <div className="n">{n}</div>
-                  <h3>{t}</h3>
+                  <WhyArt i={i} />
+                  <h3><span>{n}</span>{t}</h3>
                   <p>{b}</p>
                   <div className="source">{src}</div>
                 </div>
@@ -179,6 +183,7 @@ export default function Home() {
         </section>
 
         <section className="section" id="rule">
+          <Spotlight />
           <div className="wrap">
             <div className="section-head">
               <div>
@@ -187,29 +192,12 @@ export default function Home() {
               </div>
               <p className="lead">The Banker is a formula over public inputs and hidden contents. The program checks every input; the sponsor locked the maximum liability before the show began.</p>
             </div>
-            <div className="rule-grid">
-              <div className="rule-col">
-                <h3>The contestant lays the table</h3>
-                <p>Pick a lucky case. Take the offer or open another case. You never see the hidden mapping.</p>
-                <p className="muted-small">Timeout opens the lowest openable case, so the show cannot be held hostage.</p>
-              </div>
-              <div className="formula-card">
-                <div className="label">THE BANKER’S OFFER · PILOT VERSION</div>
-                <div className="formula">
-                  <div><b>value_i</b> = min( qty_i × live Oracle price_i , cap_i )</div>
-                  <div><b>remaining_ev</b> = Σ value_i over unopened cases</div>
-                  <div><b>offer</b> = floor( remaining_ev × factor_bps[n] / 10,000 )</div>
-                  <div style={{ marginTop: 10 }}>factor curve by cases left (n): <b>6→96% · 5→90% · 4→82% · 3→72% · 2→60%</b></div>
-                </div>
-                <div className="row" style={{ marginTop: 18, gap: 8 }}>
-                  <Link href="/rules#formula" className="btn sm">Read the full rule</Link>
-                  <Link href="/proofs#oracle" className="btn sm ghost">Oracle checks</Link>
-                </div>
-              </div>
-              <div className="rule-col">
-                <h3>The program seals and prices</h3>
-                <p>VRF deals once. The case book and predictions live in no-member PER accounts. The program validates the Oracle feed, price bounds and freshness, and fails closed on stale data.</p>
-                <p className="muted-small">Caps and liability are fixed before deal. No admin can edit an offer.</p>
+            <RuleFlow />
+            <div className="rule-line">
+              <code><b>offer</b> = floor( Σ min( qty × live price, cap ) × factor / 10,000 )</code>
+              <div className="row" style={{ gap: 8 }}>
+                <Link href="/rules#formula" className="btn sm">Read the full rule</Link>
+                <Link href="/proofs#oracle" className="btn sm">Oracle checks</Link>
               </div>
             </div>
           </div>
@@ -278,6 +266,7 @@ export default function Home() {
         <section className="section" style={{ paddingTop: 20 }}>
           <div className="wrap">
             <div className="cta-band">
+          <Spotlight />
               <div>
                 <h2 className="h-md" style={{ marginBottom: 10 }}>Take a seat. Or try to peek.</h2>
                 <p className="lead">Play the devnet pilot with no wallet extension. Or open the proof and see how the Banker works.</p>

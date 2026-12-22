@@ -7,6 +7,8 @@ import { OfferTicker } from "./OfferTicker";
 const usd = (micro: number) => `$${(micro / 1_000_000).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const sol = (lamports: number) => `${(lamports / 1_000_000_000).toLocaleString("en-US", { maximumFractionDigits: 3 })} SOL`;
 const offers: number[] = replay.offers;
+// valueMicro = qtyLamports x price / 1000, so the recorded feed price comes back out of any uncapped case
+const solPrice = (replay.cases[0].valueMicro / replay.cases[0].qtyLamports) * 1000;
 function factorFor(remaining: number, fallback: number) {
   return ({ 6: 9600, 5: 9000, 4: 8200, 3: 7200, 2: 6000 } as Record<number, number>)[remaining] ?? fallback;
 }
@@ -27,6 +29,7 @@ export function StageReplay() {
   const offer = offers[offerIdx];
   const remaining = 6 - opened.length;
   const round = Math.min(opened.length, 4) + 1;
+  const evLeft = replay.cases.reduce((sum, c) => opened.includes(c.index) ? sum : sum + c.valueMicro, 0);
   const revealValue = (i: number) => replay.cases[i].valueMicro;
 
   const redeal = (loop = false) => {
@@ -102,8 +105,8 @@ export function StageReplay() {
             })}
           </div>
           <div className="ticker" aria-label="Replay market context">
-            <span>{dealing ? <>VRF · <b>shuffling six cases</b></> : <>ORACLE FEED · <b>SOL/USD</b> · <b>{replay.solPriceApprox ? `$${replay.solPriceApprox.toFixed(2)}` : "recorded"}</b> (replay)</>}</span>
-            <span>REMAINING EV · <b>{dealing ? "…" : usd(replay.offerEv)}</b></span>
+            <span>{dealing ? <>VRF · <b>shuffling six cases</b></> : <>ORACLE FEED · <b>SOL/USD</b> · <b>{`$${solPrice.toFixed(2)}`}</b> (replay)</>}</span>
+            <span>REMAINING EV · <b>{dealing ? "…" : usd(evLeft)}</b></span>
             <span>VRF DEAL · nonce <b>{replay.vrfNonce}</b></span>
           </div>
           <div className="stage-key">

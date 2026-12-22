@@ -6,6 +6,12 @@ last_updated: 2026-12-22 05:50 UTC
 
 # CHANGELOG
 
+## 2026-12-22 · Landing page and README for judges
+
+* Landing page: a background for each section, a playable warm up game, quest stamps and pictures for the rule and the three MagicBlock jobs.
+* Hero replay now shows the recorded SOL price and the value of the cases still closed.
+* README: MagicBlock proof first, step by step judge test, animated banner, architecture and recordings.
+
 ## 2026-12-22 — new 2:57 pitch film
 
 - Replaced the 98s film with a 2:57 pitch: why MagicBlock, problem and market, a real show (episode 023) and its Solana transaction, proof, next steps.

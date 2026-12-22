@@ -1,151 +1,240 @@
-# BANKER
-### Six cases. The Banker is the market.
+<div align="center">
 
-**Live:** https://banker-web-beryl.vercel.app  
-**Proof wall:** https://banker-web-beryl.vercel.app/proofs  
-**Judge room:** https://banker-web-beryl.vercel.app/judges · **Judge guide:** [JUDGE-GUIDE.md](JUDGE-GUIDE.md)  
-**Rules & limits:** https://banker-web-beryl.vercel.app/rules  
-**Demo film (2:57, voiced + captioned):** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
-**Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
-**Repo:** https://github.com/Abhishek222983101/banker
+<a href="https://banker-web-beryl.vercel.app"><img src="docs/assets/banner.svg" alt="BANKER. Six cases. The Banker is the market." width="100%"></a>
 
-![BANKER live stage on devnet](docs/assets/banker-live-stage.png)
+<br>
 
-BANKER is a live onchain game show built for **Solana Blitz v11 — Play the Market (Entertainment Finance) on MagicBlock**. Six prize cases are sealed inside a MagicBlock Private ER (TEE) with no-member Ephemeral Permissions. MagicBlock VRF shuffles the case catalog. The Banker is not a producer with a hunch: every offer is a deterministic formula over the hidden cases' live USD values from a pinned Pyth Lazer SOL/USD feed on the TEE. The contestant chooses **TAKE** or **OPEN**; a free audience locks sealed **TAKE / OPEN** predictions each round. A win pays devnet test USDC once from a program-controlled eSPL vault on the rollup. `finalize` then commits and undelegates the show accounts from the TEE with a post-undelegate **Magic Action** that writes the public base receipt and pays the `0.05` devnet SOL champion bonus.
+**A live game show on Solana where the market plays the banker.**<br>
+Pick a sealed case. Get an offer priced from the live SOL market. Take the money or open another case.
 
-**Devnet pilot. Free entry. Sponsor-funded test-USDC prizes with no cash value. Test USDC and devnet SOL have no cash value. Not affiliated with any TV format.**
+![proof checks](https://img.shields.io/badge/proof%20checks-74%20of%2074%20pass-0f7b4b?style=flat-square)
+![MagicBlock](https://img.shields.io/badge/MagicBlock-9%20products%20in%20use-c39c4c?style=flat-square)
+![network](https://img.shields.io/badge/network-Solana%20devnet-0b2b24?style=flat-square)
+![wallet](https://img.shields.io/badge/wallet%20extension-not%20needed-0f7b4b?style=flat-square)
+![event](https://img.shields.io/badge/Solana%20Blitz%20v11-Play%20the%20Market-0b2b24?style=flat-square)
 
-## Try it in 60 seconds — no wallet extension
+[**▶ Play it**](https://banker-web-beryl.vercel.app/play) &nbsp;·&nbsp;
+[**🎬 Watch the demo**](https://banker-web-beryl.vercel.app/demo/banker-demo.mp4) &nbsp;·&nbsp;
+[**🧾 Proof wall**](https://banker-web-beryl.vercel.app/proofs) &nbsp;·&nbsp;
+[**⚖️ Judge room**](https://banker-web-beryl.vercel.app/judges) &nbsp;·&nbsp;
+[**🔎 Program on Explorer**](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)
 
-1. Open **https://banker-web-beryl.vercel.app/play**.
-2. Answer one free qualification question and pick a lucky case.
-3. Click **Open the show**. The app creates an embedded devnet burner, drips 0.02 devnet SOL, opens the episode, delegates accounts to the TEE, creates private PER permissions, and asks MagicBlock VRF to deal.
-4. When **The Banker offers** appears, either **hold** the TAKE button for 0.65s or click **OPEN A CASE** and pick a sealed, non-lucky case.
-5. Open **Audience view** in another tab or phone (same episode URL + `/watch`) to lock free TAKE/OPEN predictions. Predictions stay sealed until the move resolves.
-6. Result page shows the payout, every revealed case, the receipt, and the transaction log. `/proofs` links the canonical evidence.
+</div>
 
-Quick tour without playing: `/` (interactive episode-007 replay) → `/proofs` → `/rules`.
+> **Judges, start here.** [MagicBlock proof](#magicblock-proof) shows every integration with a link. [Test it yourself](#test-it-yourself) takes about 3 minutes and needs no wallet.
 
-## Judges: verify us from bytes, not screenshots
+<img src="docs/assets/divider.svg" width="100%" alt="">
 
-Open the in-app **Judge verification room** at **https://banker-web-beryl.vercel.app/judges** (paper version: [JUDGE-GUIDE.md](JUDGE-GUIDE.md); copy-paste reviewer prompt: [JUDGE-PROMPT.md](JUDGE-PROMPT.md)). No admin key or write transaction is needed:
+## MagicBlock proof
 
-```bash
-pnpm install
-node --import tsx scripts/verify/verify-proofs.ts   # public devnet + repo + prod check
-```
+Nine MagicBlock products do a real job in the show. Each row has something you can open.
 
-The verifier hashes onchain program bytes against `docs/evidence/final-deploy.json`, checks House constants, confirms all canonical base transactions and base receipts on devnet, validates the outsider privacy probe, checks production episodes 013/015/016 receipts, verifies the episode-021 Magic Action base transaction + source-1 receipt + three undelegated accounts, compares demo video copies, verifies offer math vectors and checks the exported Rust test capture and live production health.
-
-**The MagicBlock stack is live in this build:** **Ephemeral Rollup · Private ER/TEE · Ephemeral Permissions · VRF · Pricing Oracle · eSPL/test USDC · Magic Actions (commit_and_undelegate + post-undelegate receipt action) · Magic Router (live route discovery) · Payments API (live balance + delegation checks)**, with a permissionless timeout engine on the ER. Every integration is load-bearing and opens on `/proofs` or `/judges` — every row has a transaction, live query or reproducible check.
-
-## What runs in one episode
-
-| MagicBlock primitive | Load-bearing job in BANKER | Status | Evidence |
+| MagicBlock product | What it does in BANKER | Open the proof | Code |
 |---|---|---|---|
-| **Ephemeral Rollup** | Runs the live show loop on the TEE rollup: offers, choices, reveals, predictions, payout. | ✅ Verified | `/proofs#vrf-er`, `docs/evidence/e2e-core.json` |
-| **Private ER (TEE) + Ephemeral Permissions** | `CaseBook` + `PredictionBox` are private no-member accounts; an outsider reads `null` while live; finalize flips both public. Aggregate `Episode` stays public. | ✅ Verified | `docs/evidence/web-flow-and-privacy.json` (episode 011); `/proofs#privacy` |
-| **VRF** | Requests the shuffle on the ER; callback writes the six-case mapping to the sealed case book with a recorded deal nonce. | ✅ Verified | `docs/evidence/e2e-core.json`; `/proofs#vrf-er` |
-| **Pricing Oracle** | Reads pinned Pyth Lazer SOL/USD `PriceUpdateV2` with owner/feed/freshness/range/exponent validation; drives case values and deterministic offers. | ✅ Verified | `/rules#formula`; `/proofs#oracle` |
-| **eSPL / test USDC** | HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`. | ✅ Verified | `/proofs#espl`; `docs/evidence/e2e-core.json` |
-| **Magic Actions + base receipt** | `finalize` schedules commit_and_undelegate with a post-undelegate `record_episode` Magic Action; the committor base tx undelegates Episode/CaseBook/PredictionBox and writes the public receipt (source 1) + 0.05 SOL bonus. `admin_finalize_episode` (source 4) remains fallback. | ✅ Verified | [ep 021 tx](https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet) · [prod ep 022 tx](https://explorer.solana.com/tx/5mMnrr48Q8R3SVmbSCFtvCE34V2N7m2oLZzN7DHfcLyJ3jmAUjrqkG8EBe57GZJMWtP3EAFXrL6F37yKcjyYfoHL?cluster=devnet) · `docs/evidence/magic-action-episode-21.json` · `docs/evidence/prod-episode-22-magic-action.json` |
-| **Timeout fallback** | After 20s with no move, permissionless `client_tick` auto-opens the lowest openable case and the next offer is priced. | ✅ Verified | Tested locally (episode 009) and production (episode 013) |
-| **Magic Router** | Live JSON-RPC `getRoutes` / `getDelegationStatus` discovery exposed through `/api/router` and the judge room live stack panel. | ✅ Live | `/api/router`; `/judges#live-stack` |
-| **Payments API** | Live health, balance + delegation verification for HouseVault on `devnet-private` via `/api/payments` and the judge room. | ✅ Live | `/api/payments`; `/judges#live-stack` |
+| **Private Ephemeral Rollup (TEE)** | Runs the show in a place where the cases stay hidden | [Proof wall](https://banker-web-beryl.vercel.app/proofs#per) · [case book moved to the TEE](https://explorer.solana.com/tx/2UFxFVtW47iFKqpZz1bAKydzhL38cAKkg9ohhb7ahar2azpaygZRqkvm1UFWDmmZ5KY8KwqL3EabevZGzTjoQhHC?cluster=devnet) | [`delegate_case_book`](programs/banker/src/lib.rs#L230) |
+| **Ephemeral Permissions** | An outsider who asks for the cases gets `null` | [Privacy test](https://banker-web-beryl.vercel.app/proofs#privacy) · [raw result](docs/evidence/web-flow-and-privacy.json) | [`init_permissions`](programs/banker/src/lib.rs#L266) |
+| **VRF** | Shuffles the six prizes so nobody picks where they go | [Shuffle proof](https://banker-web-beryl.vercel.app/proofs#vrf-er) · [raw result](docs/evidence/e2e-core.json) | [`start_show`](programs/banker/src/lib.rs#L312) · [`deal_callback`](programs/banker/src/lib.rs#L351) |
+| **Pricing Oracle** | Gives the Banker a live SOL price for every offer | [Price proof](https://banker-web-beryl.vercel.app/proofs#oracle) · [the rule](https://banker-web-beryl.vercel.app/rules#formula) | [`make_offer`](programs/banker/src/lib.rs#L379) |
+| **Ephemeral Rollup** | Runs offers, guesses and moves with no gas fee for the player | [16 rollup signatures](docs/evidence/e2e-core.json) | [`predict`](programs/banker/src/lib.rs#L408) · [`contestant_choice`](programs/banker/src/lib.rs#L446) |
+| **eSPL** | Pays the prize in test USDC, one time only | [Payout proof](https://banker-web-beryl.vercel.app/proofs#espl) · [episode 23](https://banker-web-beryl.vercel.app/episode/23) | [`finalize`](programs/banker/src/lib.rs#L479) |
+| **Magic Actions** | Returns three accounts to Solana, saves the receipt and pays the bonus in one transaction | [**Episode 23 transaction**](https://explorer.solana.com/tx/53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe?cluster=devnet) · [episode 22](https://explorer.solana.com/tx/5mMnrr48Q8R3SVmbSCFtvCE34V2N7m2oLZzN7DHfcLyJ3jmAUjrqkG8EBe57GZJMWtP3EAFXrL6F37yKcjyYfoHL?cluster=devnet) · [episode 21](https://explorer.solana.com/tx/B6K1ngJywry2BVxRBLx7osFy2ywxAYMsoXDeR6qeKKDFi68DW39NSmbh4Zy1hUihQucpp29fdvfJYherArnMohu?cluster=devnet) | [`record_episode`](programs/banker/src/lib.rs#L632) |
+| **Magic Router** | Finds the live rollup routes | [Live response](https://banker-web-beryl.vercel.app/api/router) | [`api/router`](apps/web/src/app/api/router) |
+| **Payments API** | Checks the prize vault balance and where it is delegated | [Live response](https://banker-web-beryl.vercel.app/api/payments) | [`api/payments`](apps/web/src/app/api/payments) |
 
-### Trust & pilot scope
+### The best single proof
 
-- **TEE privacy** is hardware-operator trust + no-member PER enforcement, not zero-knowledge proof. The operator admin key drives setup, offer nudges, finalize and emergency cancel; it cannot change hidden contents, the offer formula, the contestant's move, or pay arbitrary amounts.
-- **Base receipt** is written automatically by the post-undelegate Magic Action (`settlement_source = 1`, episode 021) in the same base transaction that undelegates the three show accounts and pays the champion bonus. `admin_finalize_episode` (`source 4`) remains the fallback used by older episodes and recoveries; ER payout and permission flips are separate ER signatures.
-- **Devnet only, free entry, sponsor-paid test USDC + devnet SOL bonus with no cash value, no paid chance.** No TV format affiliation.
-- Full scope and reproducibility notes: **[PROOFS.md](PROOFS.md)** and **[LIMITS.md](LIMITS.md)**.
+<a href="https://explorer.solana.com/tx/53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe?cluster=devnet"><img src="docs/assets/demo-explorer.gif" alt="Solana Explorer showing the episode 23 transaction and its program logs" width="100%"></a>
 
-## The Banker rule (as deployed)
+Open the [episode 23 transaction](https://explorer.solana.com/tx/53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe?cluster=devnet) and scroll to the logs. You will see `ProcessUndelegation` three times, then `RecordEpisode`. That is the hidden show coming home from MagicBlock and writing its public receipt in one Solana transaction.
 
+<img src="docs/assets/divider.svg" width="100%" alt="">
+
+## Watch the demo
+
+<a href="https://banker-web-beryl.vercel.app/demo/banker-demo.mp4"><img src="docs/assets/demo-film.gif" alt="Moments from the BANKER demo film. Click to watch it." width="100%"></a>
+
+<p align="center"><a href="https://banker-web-beryl.vercel.app/demo/banker-demo.mp4"><b>▶ Watch the full demo, under 3 minutes</b></a><br><sub>It follows episode 23, a real show played on the live site.</sub></p>
+
+## The story
+
+| | |
+|---|---|
+| **The problem** | Game shows work because of a secret. On a public blockchain anyone can read the data, so the secret is gone before the show starts. If a company hides it on its own server, viewers have to trust that nobody changed the cases or made up the offer. |
+| **The idea** | Make the market the banker. The offer comes from a live SOL price and a public rule, and the cases stay hidden from every player and viewer until the show ends. |
+| **The solution** | MagicBlock shuffles and hides the cases, prices each offer, runs the show without gas for the player, pays the prize once and brings the result back to Solana for anyone to check. |
+| **Who it is for** | Players who want a fast game, viewers who want to join in from their phone, and brands that want to fund a prize with a known maximum cost. |
+
+<img src="docs/assets/divider.svg" width="100%" alt="">
+
+## How it works
+
+<img src="docs/assets/architecture.svg" alt="Animated architecture: a player joins, VRF shuffles, the case book is sealed, the oracle prices an offer, the audience guesses, the player decides, eSPL pays and a Magic Action writes the receipt on Solana" width="100%">
+
+| Step | What happens | Where |
+|:---:|---|---|
+| 1 | The player takes a free seat and the payout limit is reserved | Solana |
+| 2 | VRF shuffles six prizes into a sealed case book | MagicBlock |
+| 3 | The live SOL price and the public rule create an offer | MagicBlock |
+| 4 | Viewers lock a hidden guess: TAKE or OPEN | MagicBlock |
+| 5 | The player takes the offer or opens a case. Opening leads to a new offer | MagicBlock |
+| 6 | The prize is paid once and every case becomes public | MagicBlock |
+| 7 | A Magic Action returns the accounts, saves the receipt and pays 0.05 devnet SOL | Solana |
+
+If the player does nothing for 20 seconds, anyone can move the show forward with `client_tick`, so it cannot get stuck.
+
+## See it move
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://banker-web-beryl.vercel.app/play"><img src="docs/assets/demo-stage.gif" alt="Player view: a case is opened, a new offer of $34.85 arrives and is taken"></a><br><b>The player</b><br><sub>Case 2 opens, a new offer arrives and the player takes $34.85.</sub></td>
+<td width="50%" valign="top"><a href="https://banker-web-beryl.vercel.app/#warmup"><img src="docs/assets/demo-warmup.gif" alt="Warm up game with six gold cases that flip open"></a><br><b>The warm up</b><br><sub>A free practice game on the home page. Three picks to find the top case.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://banker-web-beryl.vercel.app/episode/23"><img src="docs/assets/demo-result.gif" alt="Result page for episode 23 with the payout and all six cases public"></a><br><b>The result</b><br><sub>Payout, all six cases and the receipt on one page.</sub></td>
+<td width="50%" valign="top"><a href="https://banker-web-beryl.vercel.app/judges"><img src="docs/assets/demo-judges.gif" alt="Judge room with live MagicBlock checks"></a><br><b>The judge room</b><br><sub>Live Magic Router and Payments API checks.</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/assets/demo-audience.gif" alt="Audience phone view with TAKE and OPEN buttons" width="300"><br><b>The audience</b><br><sub>Anyone can guess the next move from a phone. The guess stays hidden until the move is made.</sub></p>
+
+<img src="docs/assets/divider.svg" width="100%" alt="">
+
+## Test it yourself
+
+### Part 1. Play a full show
+
+You need a browser. You do not need a wallet, tokens or an account.
+
+| Step | Do this | You should see |
+|:---:|---|---|
+| 1 | Open [**/play**](https://banker-web-beryl.vercel.app/play) and answer the free question | Six cases to choose from |
+| 2 | Pick your lucky case and press **Open the show** | Five setup steps get ticked off. This can take a few seconds |
+| 3 | Wait for the Banker | A dollar offer and a 20 second timer |
+| 4 | Press **Audience view** and open it on your phone or another tab. Tap TAKE or OPEN | Your pick is sealed. The player cannot see it |
+| 5 | Go back to the player tab and press **Open a case** | The case shows its value and a new offer arrives |
+| 6 | **Hold** the TAKE button for about a second | The offer is accepted and the show settles |
+| 7 | Read the result page | A PAID stamp, all six cases public and `Magic Action · source 1` on the receipt |
+
+One show runs at a time. If someone else is playing, wait for their show to finish, or open [episode 23](https://banker-web-beryl.vercel.app/episode/23) to see a finished one.
+
+### Part 2. Check the proof
+
+| Step | Do this | You should see |
+|:---:|---|---|
+| 1 | Open the [episode 23 transaction](https://explorer.solana.com/tx/53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe?cluster=devnet) | Success, then `ProcessUndelegation` ×3 and `RecordEpisode` in the logs |
+| 2 | Open the [privacy test](https://banker-web-beryl.vercel.app/proofs#privacy) | `null` for the cases during the show and readable data after it |
+| 3 | Open the [judge room](https://banker-web-beryl.vercel.app/judges) | Magic Router and Payments API answering live |
+
+### Part 3. Run our checker
+
+It reads public data only. It needs no keys and sends no transactions.
+
+```bash
+git clone https://github.com/Abhishek222983101/banker.git
+cd banker
+pnpm install
+pnpm verify:proofs
 ```
-value_i        = floor(qty_i * price_raw_i / 100000000000)  capped at cap_i   (micro-USDC)
-remaining_ev   = sum of value_i over unopened cases (lucky case included)
-offer          = floor(remaining_ev * factor_bps / 10000), capped at locked liability
-factor_bps by cases left: 6 → 9600 | 5 → 9000 | 4 → 8200 | 3 → 7200 | 2 → 6000
+
+The last line should be:
+
+```text
+74/74 required checks passed — ALL GOOD
 ```
 
-Catalog: `0.035/5`, `0.055/8`, `0.085/12`, `0.115/16`, `0.180/24`, `0.260/35` (SOL exposure / test-USDC cap); caps sum to `100` test USDC. Decision window `20s`. Factor array is `[6000,7200,8200,9000,9600]` indexed by `remaining - 2`, so offers open near EV (96%) and tighten toward 60% in the two-case endgame. Rules, caps, timeouts, trust model and emergency recovery: **[/rules](https://banker-web-beryl.vercel.app/rules)**.
+It compares the deployed program with our recorded hash, checks the show receipts and transactions on devnet, reads the privacy result, tests the offer maths and calls the live site.
 
-## Proofs & evidence
+<img src="docs/assets/divider.svg" width="100%" alt="">
 
-![BANKER result page on devnet — every case revealed](docs/assets/banker-result.png)
+## Real shows on devnet
 
-- **Canonical episode 007:** 7 base devnet transactions + 16 ER signatures; 5 offers, 6 audience predictions (4 correct), TAKE at `$10.27` test USDC, 0.05 SOL bonus, base receipt. `docs/evidence/e2e-core.json`, table on `/proofs`.
-- **Privacy probe on final deployed binary (episode 011):** fresh outsider keypair with its own TEE token reads `CaseBook: null`, `PredictionBox: null`, public `Episode: readable`; after finalize both books readable. Payout `$40.71` test USDC + 0.05 SOL bonus. `docs/evidence/web-flow-and-privacy.json`.
-- **Lucky-case win path (production episode 016):** chose lucky case 6, opened cases 1–5 across all five offers; final non-lucky open moved to outcome 2 / payout kind 2, ER payout `$3.16` test USDC + `0.05` SOL bonus, base receipt recorded. `docs/evidence/prod-lucky-win.json`, `/episode/16`.
-- **Production runs (Vercel):** episode 013 full no-wallet flow with audience prediction, timeout tick auto-open, TAKE `$28.65`, receipt + bonus, 12 tx rows; episode 015 recorded demo run with audience OPEN prediction (`1 sealed / 1 correct`), TAKE `$28.50`, bonus paid, base receipt. Evidence in `docs/evidence/prod-episodes.json`; demo video `docs/demo/banker-demo.mp4` (also served at `/demo/banker-demo.mp4`).
-- **Magic Actions + commit_and_undelegate (episode 021 + production episode 022):** `finalize` pays test USDC on the ER, flips both PER books public, then schedules commit_and_undelegate for Episode/CaseBook/PredictionBox. Base tx `B6K1ngJy…` (local ep 021, `$31.53`) and production base tx `5mMnrr48…` (Vercel ep 022, `$31.38`) each processed three undelegations and invoked `RecordEpisode`, writing receipt source `1` + `0.05` SOL bonus; all three accounts are owned by the program on base again. Production ep 022 finalized in **2.839s** with no admin fallback. `docs/evidence/magic-action-episode-21.json`, `docs/evidence/prod-episode-22-magic-action.json`.
-- **Deployment:** program upgrade slot `535770992`, SHA-256 `b77cef8b782f9408…` matches onchain dump. `docs/evidence/final-deploy.json`.
-- **Verify deeper:** **[PROOFS.md](PROOFS.md)**.
+| Episode | What it proves | Result | Open it |
+|:---:|---|---|---|
+| **23** | Full show on the live site with a correct audience guess | $34.85 paid | [Show](https://banker-web-beryl.vercel.app/episode/23) · [transaction](https://explorer.solana.com/tx/53pRPmcRppmLzM8Tr3SpTc3hFi8SJAeEqyXmEmwkjHi2xuc4P6EcpooUycvwkGjoL77dkPSKxzZ2dpYZFVLx4nNe?cluster=devnet) |
+| **22** | Magic Action settlement from the live site in 2.8 seconds | $31.38 paid | [Show](https://banker-web-beryl.vercel.app/episode/22) · [data](docs/evidence/prod-episode-22-magic-action.json) |
+| **16** | The player opens every other case and wins the lucky case | $3.16 paid | [Show](https://banker-web-beryl.vercel.app/episode/16) · [data](docs/evidence/prod-lucky-win.json) |
+| **13** | The player waits too long and the show moves on by itself | $28.65 paid | [Show](https://banker-web-beryl.vercel.app/episode/13) · [data](docs/evidence/prod-episodes.json) |
+| **11** | An outsider cannot read the cases during the show | $40.71 paid | [Show](https://banker-web-beryl.vercel.app/episode/11) · [data](docs/evidence/web-flow-and-privacy.json) |
+| **7** | Five offers, six audience guesses and 23 recorded transactions | $10.27 paid | [Show](https://banker-web-beryl.vercel.app/episode/7) · [data](docs/evidence/e2e-core.json) |
 
-## Product & business angle
+All prizes are test USDC. They have no cash value.
 
-BANKER is designed as a repeatable live-show format, not a one-off demo:
+## The Banker's rule
 
-- **Repeatable episodes:** one live episode at a time, ~15–60 seconds of real app play per offer window, instant ER moves, deterministic rules, and a public receipt after every show. It can run as a weekly devnet show or streamed segment.
-- **Sponsor-funded cases:** a sponsor can fund branded prize cases with a hard, locked maximum liability before the show (locked House liability + vault coverage check). The show produces a clippable result and public proof. In this pilot the HouseVault was prefunded by us; there are no commercial sponsors or real prizes yet.
-- **Free audience league:** audience seats are free and the same PredictionBox resolves each round. A future season leaderboard (not built in this pilot) can turn correct calls into retention and sponsor impressions without paid-entry or gambling mechanics.
-- **Why the format needs MagicBlock:** hidden cases require private execution (Private ER + PER); the live loop needs cheap instant transactions (ER); fairness needs unbounded randomness (VRF); "the Banker is the market" needs live Oracle data on the rollup; instant prizes need eSPL; proof needs base receipts. Remove any of those and the show either leaks, gets stale, or becomes a backend trust exercise.
-- **Roadmap after this pilot (not built, not claimed):** restore trustless base settlement, weekly sponsor episodes, season audience league, clips/distribution, creator-hosted show variants, multi-asset cases, external wallet onboarding, legal review for any real-value variant. Success metrics for a pilot would be returning predictors, episode completion, sponsor renewals, and clip views — not claimed here because this is a devnet pilot.
-
-## Stack & repo map
-
-```
-programs/banker/              Anchor 1.2.2 program (Rust) + IDL
-apps/web/                     Next.js 16.5.0 + React 19.3.1 app (Vercel root)
-  src/app/                    /, /play, /episode/[id], /episode/[id]/watch, /proofs, /judges, /rules, /api/*
-  src/components/             StageReplay, ShowStory, EpisodeClient, WatchClient, PlayClient, LiveStack, interface primitives
-  src/lib/server/chain.ts     chain helpers, TEE auth, settlement, burners, faucet
-  src/app/globals.css         design tokens + responsive layout (no Tailwind)
-scripts/                      setup, direct E2E, web-flow + privacy evidence, recovery scripts
-config/devnet.json            deployed addresses / mint / vault
-judge/                        judge + agent dossier (README, manifest, EVIDENCE, ARCHITECTURE, PROMPT)
-video/                        Remotion source of the earlier 98s film
-docs/                         as-built docs, evidence, demo film, assets, handoff/changelog
-PROOFS.md · LIMITS.md         proof index + pilot scope
-docs/demo/banker-demo.mp4     demo film (also in apps/web/public/demo/)
+```text
+value of a case = SOL amount × live SOL price, up to that case's limit
+offer           = total value of the unopened cases × public percentage
 ```
 
-**Local development:**
+| Cases left | 6 | 5 | 4 | 3 | 2 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Percentage** | 96% | 90% | 82% | 72% | 60% |
+
+The program checks the price feed before every offer. If the price is old or from the wrong account, there is no offer. Nobody can type in a different number. [Read the full rule](https://banker-web-beryl.vercel.app/rules#formula).
+
+## Why it can be a product
+
+| | |
+|---|---|
+| **For a brand** | Fund the prizes, know the maximum cost before the show and get a public receipt afterwards. |
+| **For viewers** | Join free from a phone and try to read the player. |
+| **For a host** | Run another episode as soon as the last one ends. Every show has a result worth sharing. |
+
+## For developers
+
+<details>
+<summary><b>Run it locally</b></summary>
 
 ```bash
 pnpm install
-pnpm --dir apps/web dev          # http://localhost:3000
-pnpm --dir apps/web exec tsc --noEmit
-pnpm --dir apps/web build
-node --import tsx scripts/verify/verify-proofs.ts   # public proof verifier
+pnpm dev:web          # http://localhost:3000
+pnpm typecheck:web
+pnpm build:web
+cd programs/banker && cargo test
 ```
 
-Chain scripts need a funded devnet key and the test-USDC mint key (NOT committed): local defaults are `~/.config/solana/id.json` and `.keys/faucet.json`, or set `ADMIN_KEYPAIR_PATH` / `FAUCET_KEYPAIR_PATH`. `config/devnet.json` contains deployed public addresses and the existing House/mint. With those local keys present:
+Playing a new show from your own copy needs a funded devnet key and the test USDC mint key. The names are in [`.env.example`](.env.example). Keys are never committed.
 
-```bash
-node --import tsx scripts/e2e/core.ts          # fresh devnet episode, direct chain
-node --import tsx scripts/e2e/web-evidence.ts  # requires apps/web dev server running; writes privacy/evidence JSON
-```
+</details>
 
-Production env names are listed in `.env.example`; Vercel Production has `ADMIN_KEYPAIR_JSON`, `FAUCET_KEYPAIR_JSON`, `APP_URL` set as encrypted secrets, never committed.
+<details>
+<summary><b>Repo map</b></summary>
 
-## Documentation
+| Folder | What is inside |
+|---|---|
+| [`programs/banker`](programs/banker) | The Solana program in Rust and Anchor |
+| [`apps/web`](apps/web) | The Next.js site and API |
+| [`scripts`](scripts) | Setup, full show tests and the proof checker |
+| [`docs/evidence`](docs/evidence) | Raw results behind every proof |
+| [`judge`](judge) | Short files for judges and reviewing agents |
+| [`config/devnet.json`](config/devnet.json) | Deployed addresses |
 
-- **[judge/README.md](judge/README.md)** — judge & agent dossier; **[judge/manifest.json](judge/manifest.json)** — machine-readable claims/evidence/commands.
-- **[JUDGE-GUIDE.md](JUDGE-GUIDE.md)** · **[JUDGE-PROMPT.md](JUDGE-PROMPT.md)** — criteria → proof map, live stack verification, copy-paste skeptical reviewer prompt.
-- **[PROOFS.md](PROOFS.md)** — proof index, evidence files and reproduction commands.
-- **[LIMITS.md](LIMITS.md)** — pilot scope, trust boundaries, technical notes.
-- **[video/README.md](video/README.md)** — earlier 98s film: storyboard, voiceover script, audio/score, rebuild + QA pipeline.
-- **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact architecture, APIs, constants, deployment notes.
-- **[docs/04-DELIVERY/CURRENT-STATE.md](docs/04-DELIVERY/CURRENT-STATE.md)** · **[SUBMISSION-FINAL.md](docs/04-DELIVERY/SUBMISSION-FINAL.md)** · **[HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG.md](docs/06-HANDOFF/CHANGELOG.md)**.
-- **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — clean read order.
+</details>
 
-## Fonts & icons
+<details>
+<summary><b>Devnet addresses</b></summary>
 
-- **Type:** Instrument Serif and Instrument Sans, IBM Plex Mono (SIL Open Font License via `next/font`).
-- **Icons:** lucide-react (ISC).
+| Item | Address |
+|---|---|
+| Program | [`HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet) |
+| House | [`5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S`](https://explorer.solana.com/address/5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S?cluster=devnet) |
+| Bonus vault | [`ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j`](https://explorer.solana.com/address/ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j?cluster=devnet) |
+| Prize vault | [`GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf`](https://explorer.solana.com/address/GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf?cluster=devnet) |
+| Test USDC | [`82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc`](https://explorer.solana.com/address/82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc?cluster=devnet) |
+| TEE validator | `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo` |
+| SOL price feed | `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu` |
 
-## Event
+Program SHA256: `b77cef8b782f94082c5944aa3f9fff3398f3744e5c5066df51cff583aeed89d8`. The deploy record is in [`final-deploy.json`](docs/evidence/final-deploy.json).
 
-Solana Blitz v11 · Play the Market · MagicBlock. Built on devnet for the hackathon submission deadline 2026-12-22 10:00 UTC. Free entry; no paid chance; test prizes have no cash value.
+</details>
+
+<details>
+<summary><b>Trust and scope</b></summary>
+
+BANKER runs on Solana devnet with free entry and test prizes. Privacy comes from the MagicBlock TEE and its permission rules, so it relies on the TEE operator. Rollup signatures are checked through the MagicBlock TEE endpoint, while Solana transactions open in Explorer. BANKER is an original format and is not linked to any TV show. Full notes are in [LIMITS.md](LIMITS.md).
+
+</details>
+
+**More for judges:** [Judge guide](JUDGE-GUIDE.md) · [Proof index](PROOFS.md) · [Prompt for a reviewing agent](JUDGE-PROMPT.md) · [Architecture as built](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)
+
+<div align="center"><br><b>Built for Solana Blitz v11, Play the Market, on MagicBlock.</b><br><a href="https://banker-web-beryl.vercel.app/play">Take a seat.</a></div>
