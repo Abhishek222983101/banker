@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-22T01:24:08.516Z",
+  "network": "devnet",
+  "note": "Production Vercel lucky-case win path: five OPEN moves via UI, final non-lucky case triggers lucky case win, finalize + base receipt + bonus.",
+  "id": "16",
+  "receipt": {
+    "episodeId": "16",
+    "contestant": "2RWq99jWv9wD8XJ7sSccSsvdfcAPSZE4fKyEPnkKxpLJ",
+    "outcome": 2,
+    "payoutAmount": 3164701,
+    "payoutKind": 2,
+    "luckyCase": 5,
+    "revealedMask": 63,
+    "offerCount": 5,
+    "finalOfferAmount": 4833218,
+    "audiencePredictions": 0,
+    "audienceCorrectTotal": 0,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 4,
+    "abortReason": 0,
+    "settledTs": 1797902621
+  },
+  "episode": {
+    "phase": 10,
+    "luckyCase": 5,
+    "payoutKind": 2,
+    "payoutAmount": 3164701,
+    "offerCount": 5,
+    "revealedMask": 63
+  },
+  "baseReceiptSigs": [
+    {
+      "signature": "49bKG6cQPKJ1kbSQ33CwzdNXnHLCP1EKUYMiKQWbpt6vtEmQzmAoHxRnepcwSX5TCg7yXePN2RXFagDBZwBUkrkx",
+      "slot": 535697016,
+      "explorer": "https://explorer.solana.com/tx/49bKG6cQPKJ1kbSQ33CwzdNXnHLCP1EKUYMiKQWbpt6vtEmQzmAoHxRnepcwSX5TCg7yXePN2RXFagDBZwBUkrkx?cluster=devnet"
+    },
+    {
+      "signature": "2AinMqYEzi8vLq7f4DvkgQ9xUB6qo5mTgJQBFnKbfkham7Db7eX8rC5SfcUVdgC6xnMckZkZ1PaW5B7MRU4jCkPB",
+      "slot": 535696860,
+      "explorer": "https://explorer.solana.com/tx/2AinMqYEzi8vLq7f4DvkgQ9xUB6qo5mTgJQBFnKbfkham7Db7eX8rC5SfcUVdgC6xnMckZkZ1PaW5B7MRU4jCkPB?cluster=devnet"
+    }
+  ]
+}

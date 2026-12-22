@@ -45,7 +45,8 @@ last_updated: 2026-12-22 00:55 UTC
 - Final-binary privacy probe episode 011: outsider caseBook null / predictionBox null while live; readable after finalize; payout + bonus paid. `docs/evidence/web-flow-and-privacy.json`.
 - Production E2E episode 013: burner faucet, open, offer, mobile audience predict, timeout auto-open, TAKE `$28.65`, bonus, receipt, 12 tx rows, settled watch. `/api/health` and `/api/episodes/7` 200.
 - Production demo episode 015: mobile audience OPEN prediction landed (1 sealed / 1 correct), contestant OPEN -> next offer -> TAKE `$28.50`, base receipt + bonus; recorded 58.2s captioned demo pinned in README/footer. Evidence `docs/evidence/prod-episodes.json`.
-- HouseVault topped up with test USDC and BonusVault with devnet SOL for demo runs (test value only). House inactive after production episodes 013/014/015; next episode 16. HouseVault/BonusVault topped up for demo runs (test/devnet value only).
+- Production lucky-case path episode 016: lucky case 6 held, cases 1–5 opened across five offers, final non-lucky open triggers outcome 2 / payout kind 2, payout `$3.16` + bonus, base receipt; evidence `docs/evidence/prod-lucky-win.json`.
+- HouseVault topped up with test USDC and BonusVault with devnet SOL for demo runs (test value only). House inactive after production episodes 013–016; next episode 17. HouseVault/BonusVault topped up for demo runs (test/devnet value only).
 - No secrets in git/working tree/client: `.keys/`, `.env*`, `.vercel/`, `.env.local` ignored; verified before commit.
 
 ## Known risks / notes

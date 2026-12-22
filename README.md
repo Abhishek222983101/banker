@@ -65,6 +65,7 @@ Catalog: `0.035/5`, `0.055/8`, `0.085/12`, `0.115/16`, `0.180/24`, `0.260/35` (S
 
 - **Canonical episode 007:** 7 base devnet transactions + 16 ER signatures; 5 offers, 6 audience predictions (4 correct), TAKE at `$10.27` test USDC, 0.05 SOL bonus, base receipt. `docs/evidence/e2e-core.json`, table on `/proofs`.
 - **Privacy probe on final deployed binary (episode 011):** fresh outsider keypair with its own TEE token reads `CaseBook: null`, `PredictionBox: null`, public `Episode: readable`; after finalize both books readable. Payout `$40.71` test USDC + 0.05 SOL bonus. `docs/evidence/web-flow-and-privacy.json`.
+- **Lucky-case win path (production episode 016):** chose lucky case 6, opened cases 1–5 across all five offers; final non-lucky open moved to outcome 2 / payout kind 2, ER payout `$3.16` test USDC + `0.05` SOL bonus, base receipt recorded. `docs/evidence/prod-lucky-win.json`, `/episode/16`.
 - **Production runs (Vercel):** episode 013 full no-wallet flow with audience prediction, timeout tick auto-open, TAKE `$28.65`, receipt + bonus, 12 tx rows; episode 015 recorded demo run with audience OPEN prediction (`1 sealed / 1 correct`), TAKE `$28.50`, bonus paid, base receipt. Evidence in `docs/evidence/prod-episodes.json`; demo video `docs/demo/banker-demo.mp4` (also served at `/demo/banker-demo.mp4`).
 - **Deployment:** program upgrade slot `535682182`, SHA-256 `a9f9f6e7dfed7d30…` matches onchain dump. `docs/evidence/final-deploy.json`.
 - **Verify deeper:** **[PROOFS.md](PROOFS.md)**.
