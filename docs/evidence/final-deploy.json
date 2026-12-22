@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-22T00:28:00Z",
+  "network": "devnet",
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "programData": "4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ",
+  "authority": "HuHZuySqKNeHcBCUajcgBvdYdjWjtubJFA3iJr1j1c3P",
+  "upgradeSignature": "1bqGjerJCXjXZaEsPinsGxMVznSuF4QbAoaw1rqocQz6JC2KmUCGf7nJU3HbWb9qx1646EwTDk7m7MqK3EevPjy",
+  "deploySlot": 535682182,
+  "localBinarySha256": "a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4",
+  "onchainDumpSha256": "a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4",
+  "programDataLength": 556080,
+  "debugInstructionsRemoved": [
+    "debug_finalize_stage",
+    "debug_abort_stage"
+  ],
+  "idlInstructions": 22
+}

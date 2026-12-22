@@ -4,6 +4,9 @@ status: filled
 last_updated: 2026-12-21 18:40 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # DEEP-CONTEXT — MagicBlock Solana Blitz v11
 
 Full sourced copy: `/home/arch-nitro/Documents/templates/magicblock-blitz-v11/01-EVENT.md` and sibling files. Below is the condensed project context.

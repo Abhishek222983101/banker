@@ -3,8 +3,11 @@ doc: data-model
 status: filled
 last_updated: 2026-12-21 21:12 UTC
 truth: logical schema; exact Borsh layout/space/APIs marked [VERIFY] before code
-pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
+pending: none — as-built 2026-12-22 (see IMPLEMENTATION-AS-BUILT.md, LIMITS.md, PROOFS.md)
 ---
+
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
 
 # DATA-MODEL & BACKEND SCHEMA — BANKER
 
@@ -68,7 +71,7 @@ enum AbortReason: u8 { VrfTimeout = 1, OracleUnavailable = 2, PreStartStall = 3,
 | `bump` | `u8` | PDA | derived | canonical |
 | `usdc_mint` | `Pubkey` | required | equals `House.usdc_mint`; devnet-only check offchain/docs | test-USDC mint |
 | `usdc_decimals` | `u8` | `6` | equal onchain mint decimals `[VERIFY]` | unit conversion |
-| `factor_bps` | `[u16; 5]` | `[6000, 7200, 8200, 9000, 9600]` `[ASSUMED Q-005]` | each ≤10,000, non-decreasing by remaining count, versioned | Banker curve for remaining 6..2 |
+| `factor_bps` | `[u16; 5]` | `[6000, 7200, 8200, 9000, 9600]` (actual deployed array) | each ≤10,000, non-decreasing in array order, versioned | Program indexes by `remaining - 2`: 6→9600, 5→9000, 4→8200, 3→7200, 2→6000 bps |
 | `banker_bonus_lamports` | `u64` | e.g. 0.05 SOL in lamports `[ASSUMED Q-005]` | ≤ BonusVault balance at pay time | champion bonus |
 | `max_cases` | `u8` | `6` | must equal `NUM_CASES=6` | fixed game |
 | `max_rounds` | `u8` | `5` | must equal `MAX_ROUNDS=5` | max offer rounds |
@@ -263,7 +266,7 @@ enum AbortReason: u8 { VrfTimeout = 1, OracleUnavailable = 2, PreStartStall = 3,
 | `bump` | `u8` | PDA | `["config"]` | canonical |
 | `usdc_mint` | `Pubkey` | required | equals `House.usdc_mint`; devnet-only policy offchain | test-USDC mint |
 | `usdc_decimals` | `u8` | `6` | equals onchain mint decimals `[VERIFY]` | unit conversion |
-| `factor_bps` | `[u16; 5]` | `[6000, 7200, 8200, 9000, 9600]` `[ASSUMED Q-005]` | each ≤10,000; non-decreasing with remaining count; versioned | Banker curve for 6..2 remaining |
+| `factor_bps` | `[u16; 5]` | `[6000, 7200, 8200, 9000, 9600]` (actual deployed array) | each ≤10,000; non-decreasing in array order; versioned | Indexed by `remaining - 2`: 6→9600, 5→9000, 4→8200, 3→7200, 2→6000 bps |
 | `banker_bonus_lamports` | `u64` | 0.05 SOL `[ASSUMED Q-005]` | ≤ BonusVault balance at pay | champion bonus |
 | `max_cases` | `u8` | `6` | equals `NUM_CASES=6` | fixed game |
 | `max_rounds` | `u8` | `5` | equals `MAX_ROUNDS=5` | max offer rounds |

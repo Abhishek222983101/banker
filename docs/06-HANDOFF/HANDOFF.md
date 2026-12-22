@@ -1,36 +1,74 @@
 ---
 doc: handoff
-status: filled
-last_updated: 2026-12-21 21:10 UTC
+status: final-build
+last_updated: 2026-12-22 00:55 UTC
 ---
 
-# HANDOFF
+# HANDOFF — BANKER
 
-**State:** full research + product docs + 21st plan + diagrams + setup/toolkit + OpenCode mirror complete; **idea lock pending Q-001**; **no app code/scaffold/deploy/proof/video/submission yet.**
+**State:** build, devnet deploy, production Vercel deploy, proof evidence, and docs complete. Owner must finish Build portal submission (wallet + Telegram/OTP login, team/X handles, final submit) and optionally review the demo video. Hard deadline 2026-12-22 **10:00 UTC**; target submit 08:00–08:30 UTC.
+
+## Live links
+
+- **App:** https://banker-web-beryl.vercel.app
+- **Play:** https://banker-web-beryl.vercel.app/play
+- **Proofs:** https://banker-web-beryl.vercel.app/proofs
+- **Rules/limits:** https://banker-web-beryl.vercel.app/rules
+- **Demo video:** `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4` (file also at `docs/demo/banker-demo.mp4`)
+- **Repo:** https://github.com/Abhishek222983101/banker (public, `master`)
+- **Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`
+- **Vercel project:** `abhishek-s-projects-c6c0ff0c/banker-web` (root `apps/web`)
+- **Submission draft:** `docs/04-DELIVERY/SUBMISSION-FINAL.md`
 
 ## Read first
-1. `docs/00-START-HERE.md` (status/read order/current facts).
-2. `docs/01-BUSINESS/IDEA-STRESS-TEST.md` — honest verdict: BANKER has highest ceiling, highest execution variance; build conditional on P0 hard gates; pivot Rip & Own if hard gates fail.
-3. `docs/02-PRODUCT/PRD.md` + `03-SYSTEM/SYSTEM-ARCHITECTURE.md` + `04-DELIVERY/BUILD-PLAN.md` §P0 only when starting build.
-4. `docs/03-SYSTEM/SETUP-AND-TOOLKIT.md` — machine state, toolkit, 21st quota, OpenCode mirror; `docs/03-SYSTEM/CANON.md` — names/seeds/addresses (pending ones clearly marked).
-5. Research bundle `/home/arch-nitro/Documents/templates/magicblock-blitz-v11/README.md` (docs 10–14; raw toolkit/diagrams).
 
-## Next 5 actions (blocked on owner Q-001)
-1. **Owner answers Q-001** (recommended: BUILD BANKER) + Q-002 (GitHub/X/Telegram/deploy wallet/Build login), Q-003 (hosting), Q-004 (name/accent/team). If "just build", use defaults documented in OPEN-QUESTIONS §Defaults.
-2. **P0.0–P0.1:** check env (`bash tools/verify-magicblock-env.sh`), set repo-local git author, create public repo/scaffold, fund devnet deploy wallet, hello-world deploy, Vercel import URL, verify Build login.
-3. **P0.2:** run the 9-point devnet/TEE spike gate (hard gates 1–5: delegation/ER write, PER no-member hidden + program read, VRF ER request/callback, Oracle on TEE, eSPL/token HouseVault transfer; stretch 6–9 Hydra, Magic Action, SessionTokenV2, Ephemeral Account; plus Payments/Router). Record signatures in `docs/evidence/spikes/` + `proofs.json`. **Pivot to Rip & Own if hard gates fail after ~2.5h.**
-4. **P0.3:** run offer/case simulation 10k, tune/freeze config constants, update CANON/README/rules; confirm Q-005/Q-006/Q-007/Q-009.
-5. **P1→P4 per BUILD-PLAN (T0-relative 10.5h to target 08:00–08:30 UTC):** program vertical slice + devnet E2E → no-wallet stage UI (390/1440) → proof/hardening → 60–90s video + README + submit early.
+1. `README.md` — judge-facing front door, live links, what works, cuts, credits.
+2. `LIMITS.md` — honest cuts, trust model, devnet/test-value warnings.
+3. `PROOFS.md` — proof index and evidence files.
+4. `docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md` — exact shipped architecture, APIs, deployment fixes.
+5. `docs/04-DELIVERY/CURRENT-STATE.md`, `DECISIONS.md` (D-012 onward), `OPEN-QUESTIONS.md` resolution log.
 
-## What exists
-- Docs/notebook (listed in START-HERE); 10 rendered diagrams; reference copies.
-- 21st library: 14 BANKER ids fetched (96 total cached; 0 retrievals left today; 5 adapt/2 spare/7 rejected logged).
-- OpenCode: 114 Claude skills mirrored (122 dirs, 0 missing), 3 plugin commands + 13 pre-existing commands; project skills in `.agents/.claude/.codex/.opencode`.
-- Bundle `raw/toolkit/` + `14-SETUP-AND-CLAUDE-TOOLKIT.md`; workspace `docs/reference/`.
+## What to do next (owner)
 
-## Not done / risks
-- **No app code, app scaffold, program deploy, live URL, proof, video, submission.** Offer curve/caps/bonus are `[ASSUMED]`, not simulated. SDK API names/eSPL HouseVault/TEE flow/multi-asset feeds/Payments API eligibility unverified (P0). No deploy wallet/funds; no GitHub repo/host/Build login confirmed.
-- Deadline **2026-12-22 10:00 UTC**; ~12h50 at handoff; target submit 08:00–08:30 UTC. Owner decision burns the buffer.
-- BANKER high ambition/high integration risk; TEE privacy = operator trust, not ZK; devnet test USDC only; no paid chance; original branding.
-- Do not leak keys; don't commit with existing college email; don't edit `PROMPT-LOG.md`; don't fake proof/privacy/timestamps. 21st licences not shown by CLI — check source pages before publishing and add attribution links.
-- If owner picks Rip & Own: rewrite PRD/TRD/UI/BUILD-PLAN for fallback; reuse Bunker shell skills, vault/ER/VRF/Oracle patterns; do not reuse BANKER-specific account model blindly.
+1. **Review demo video** `docs/demo/banker-demo.mp4` (also served from prod). If replacing/editing, keep it honest: real app flows only, no secret/key frames, captions, under ~2 min.
+2. **Log into Build portal** (wallet + Telegram/OTP) early. Agent did not attempt because no portal credentials were provided.
+3. **Copy final submission fields** from `docs/04-DELIVERY/SUBMISSION-FINAL.md`; fill real X handle, Telegram, team members (only owner knows these — placeholders are marked; do not invent).
+4. **Submit** before 08:00–08:30 UTC; capture confirmation screenshot/text into `docs/evidence/`. Hard deadline 10:00 UTC.
+5. **After the event:** rotate/abandon the devnet deploy/admin keypair and faucet keypair (the earlier chat-pasted devnet key must not be used for anything real; no key is in git). Rotate test-USDC mint authority too. Keep production alive through judging.
+
+## Verification checklist (already run)
+
+- `anchor build` green; deployed binary hash matches local `target/deploy/banker.so` and onchain dump (`docs/evidence/final-deploy.json`).
+- `pnpm --dir apps/web exec tsc --noEmit` green; `pnpm --dir apps/web build` green.
+- Local Playwright 1440/390 all pages; zero horizontal overflow at 390 (landing, play, episode result, watch, proofs, rules).
+- Local E2E episode 009 covering OPEN, audience predict, timeout tick, duplicate predict 6034, TAKE, finalize.
+- Final-binary privacy probe episode 011: outsider caseBook null / predictionBox null while live; readable after finalize; payout + bonus paid. `docs/evidence/web-flow-and-privacy.json`.
+- Production E2E episode 013: burner faucet, open, offer, mobile audience predict, timeout auto-open, TAKE `$28.65`, bonus, receipt, 12 tx rows, settled watch. `/api/health` and `/api/episodes/7` 200.
+- HouseVault topped up with test USDC and BonusVault with devnet SOL for demo runs (test value only). House inactive after episode 013; next episode 14.
+- No secrets in git/working tree/client: `.keys/`, `.env*`, `.vercel/`, `.env.local` ignored; verified before commit.
+
+## Known risks / notes
+
+- **Operator-attested settlement:** base receipt is `admin_finalize_episode` (source 4) because Magic Actions cut. ER payout/permission flip is real on TEE. See LIMITS.
+- **Vercel runtime pins:** Node 22 + `overrides.rpc-websockets=9.3.0` in `apps/web/package.json`; do not remove without testing production API. Standalone `apps/web/package-lock.json` is generated with npm; pnpm workspace lock also exists at root.
+- **Secrets env on Vercel:** `ADMIN_KEYPAIR_JSON`, `FAUCET_KEYPAIR_JSON`, `APP_URL` set in Production only; Preview deployments will not have server keys unless added. Local dev uses ignored files; docs commands for clean clones require keys for chain actions.
+- **Signature log:** canonical proof wall episode 007 static; live serverless cross-client ER sigs may be missing after cold start; browser localStorage + result page receipt covers the contestant's own run.
+- **Faucet is devnet/demo** and in-memory rate-limited; if the faucet RPC is slow, first move `ensureBurnerFunded` retries.
+- **Program old evidence:** episode 007 ran before the final upgrade that removed debug instructions only; episodes 011/013 verify final binary. All settlement behavior unchanged.
+- **No Build login test / X-community post / team handles provided.** Owner action required.
+- **Do not commit** `.keys/`, `.env*`, `.vercel/`, `.env.local`, or paste private key. Do not rewrite history with secrets (none were committed).
+- **Existing docs:** pre-build specs carry AS-BUILT NOTE; authoritative as-built docs win. `PROMPT-LOG.md` untouched as per prior owner rule.
+
+## Key files
+
+```
+README.md · LIMITS.md · PROOFS.md
+programs/banker/src/lib.rs
+apps/web/src/app/** · apps/web/src/components/** · apps/web/src/lib/server/chain.ts
+apps/web/src/data/{banker-idl,devnet,proofs,replay}.json
+scripts/{ops/setup.ts,e2e/core.ts,e2e/web-evidence.ts,ops/abort-episode.ts}
+config/devnet.json
+docs/evidence/{e2e-core,web-flow-and-privacy,setup,final-deploy}.json
+docs/04-DELIVERY/{IMPLEMENTATION-AS-BUILT,CURRENT-STATE,SUBMISSION-FINAL,DECISIONS}.md
+docs/demo/banker-demo.mp4
+```

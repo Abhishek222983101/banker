@@ -1,31 +1,130 @@
-# MagicBlock Solana Blitz v11 — BANKER build workspace
+# BANKER
+### Six cases. The Banker is the market.
 
-Hackathon: **Solana Blitz v11 · Play the Market (Entertainment Finance)**  
-Hard deadline: **2026-12-22 10:00 UTC** (15:30 IST). Target submit **08:00–08:30 UTC**.  
-Current state: **research + full product docs + 21st plan + diagrams + setup/toolkit + OpenCode mirror complete; BANKER proposed, awaiting owner Q-001 — no app code yet.**
+**Live:** https://banker-web-beryl.vercel.app  
+**Proof wall:** https://banker-web-beryl.vercel.app/proofs  
+**Rules & limits:** https://banker-web-beryl.vercel.app/rules  
+**Demo video:** [docs/demo/banker-demo.mp4](docs/demo/banker-demo.mp4) · also served at `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4`  
+**Program (devnet):** `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` — [Solana Explorer](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet)  
+**Repo:** https://github.com/Abhishek222983101/banker
 
-## Start here
+![BANKER live stage on devnet](docs/assets/banker-live-stage.png)
 
-1. `docs/00-START-HERE.md` — status, read order, hard rules, what was finished.
-2. `docs/01-BUSINESS/IDEA-STRESS-TEST.md` — is BANKER genuinely better? Verdict + weaknesses/kill criteria.
-3. **Six documents:** `docs/02-PRODUCT/PRD.md` · `docs/03-SYSTEM/TRD.md` · `docs/02-PRODUCT/APP-FLOW.md` (+ `WORKFLOWS.md`) · `docs/03-SYSTEM/UI-UX-BRIEF.md` (+ `DESIGN-SYSTEM.md`, `LANDING-SPEC.md`) · `docs/03-SYSTEM/DATA-MODEL.md` · `docs/04-DELIVERY/BUILD-PLAN.md`.
-4. **Architecture/design/proof:** `docs/03-SYSTEM/SYSTEM-ARCHITECTURE.md` + rendered `docs/03-SYSTEM/diagrams/README.md`; `THREAT-MODEL.md`; `COMPONENTS-21ST.md`; `CANON.md`; `SETUP-AND-TOOLKIT.md`; `04-DELIVERY/SUBMISSION-KIT.md`.
-5. **Research bundle:** `/home/arch-nitro/Documents/templates/magicblock-blitz-v11/` — docs 01–14 + `raw/` (toolkit, diagrams, docs/API snapshots, competitor field, playbooks).
-6. **Blocking:** `docs/04-DELIVERY/OPEN-QUESTIONS.md` — Q-001 concept; Q-002 repo/X/Telegram/deploy wallet/Build login; Q-003 hosting; Q-004 name/accent/team.
-7. Env check: `bash tools/verify-magicblock-env.sh` (read-only); template `.env.example`.
+BANKER is a live onchain game show built for **Solana Blitz v11 — Play the Market (Entertainment Finance) on MagicBlock**. Six prize cases are sealed inside a MagicBlock Private ER (TEE) with no-member Ephemeral Permissions. MagicBlock VRF shuffles the case catalog. The Banker is not a producer with a hunch: every offer is a deterministic formula over the hidden cases' live USD values from a pinned Pyth Lazer SOL/USD feed on the TEE. The contestant chooses **TAKE** or **OPEN**; a free audience locks sealed **TAKE / OPEN** predictions each round. A win pays devnet test USDC once from a program-controlled eSPL vault on the rollup, then an operator-attested base receipt records the outcome and pays a `0.05` devnet SOL champion bonus.
 
-## What is ready
+**Devnet pilot. Free entry. Sponsor-funded test-USDC prizes with no cash value. Test USDC and devnet SOL have no cash value. Not affiliated with any TV format.**
 
-- **Docs:** PRD, TRD, App Flow, UI/UX Brief, Backend Schema/Data Model, Implementation Plan + stress-test, workflows, architecture, threat model, landing spec, design system, 21st plan, submission kit, setup/toolkit.
-- **Diagrams:** 10 Mermaid diagrams rendered to `docs/03-SYSTEM/diagrams/` (master, topology, 3 E2E sequences, failure sequence, state machines, journey map, account ER).
-- **21st.dev:** 14 BANKER ids fetched 2026-12-21 (library 96; 0 retrievals left today; 5 adapt / 2 spare / 7 rejected-rewritten logged; no key values in docs). Not yet integrated (no app).
-- **Claude toolkit in templates:** og `Claude TOOLKIT.md` + 21st prompt + six docs + design refs copied to `raw/toolkit/` and `docs/reference/`; setup guide `docs/03-SYSTEM/SETUP-AND-TOOLKIT.md` / bundle `14-SETUP-AND-CLAUDE-TOOLKIT.md`.
-- **OpenCode mirror:** 114 real Claude skills + 3 plugin commands copied to `~/.config/opencode/` (122 skill dirs, 0 missing; 16 commands); project skills MagicBlock `0.5.4` + Solana `solana-dev 2.9.0` in `.agents/.claude/.codex/.opencode`.
-- **Stack:** Anchor `1.0.2`, `ephemeral-rollups-sdk = "=0.18.2"` (`anchor/vrf/access-control/crank`), `session-keys = "=3.1.1"`, `hydra-api = "0.2"`, TS SDK `0.18.3` legacy + web3.js ^1.99 + Anchor JS 0.32.1, devnet TEE; see `docs/03-SYSTEM/INTEGRATIONS.md`.
-- **Not built:** no app scaffold/code, deploy wallet, program deploy, live URL, tests, proofs, video, submission. Offer curve/caps `[ASSUMED]` not simulated.
+## Try it in 60 seconds — no wallet extension
 
-## Next action
+1. Open **https://banker-web-beryl.vercel.app/play**.
+2. Answer one free qualification question and pick a lucky case.
+3. Click **Open the show**. The app creates an embedded devnet burner, drips 0.02 devnet SOL, opens the episode, delegates accounts to the TEE, creates private PER permissions, and asks MagicBlock VRF to deal.
+4. When **The Banker offers** appears, either **hold** the TAKE button for 0.65s or click **OPEN A CASE** and pick a sealed, non-lucky case.
+5. Open **Audience view** in another tab or phone (same episode URL + `/watch`) to lock free TAKE/OPEN predictions. Predictions stay sealed until the move resolves.
+6. Result page shows the payout, every revealed case, the receipt, and the transaction log. `/proofs` links the canonical evidence.
 
-**Owner:** answer **Q-001** — approve **BANKER** (recommended conditional on P0 hard gates) or choose fallback **Rip & Own** — plus Q-002/Q-003/Q-004 if possible. Then P0.0 setup → P0.2 9-point spike gate → P0.3 simulation/config freeze → P1 program/E2E → P2 no-wallet UI → P3 proof → P4 video/submit by 08:00–08:30 UTC.
+Quick tour without playing: `/` (interactive episode-007 replay) → `/proofs` → `/rules`.
 
-If T0 ≈ 21:30 UTC: P0→23:00, P1→02:30, P2→05:30, P3→07:00, P4→08:00–08:30 submit, buffer→10:00 UTC hard deadline. See `docs/04-DELIVERY/BUILD-PLAN.md`.
+## What runs in one episode
+
+| MagicBlock primitive | Load-bearing job in BANKER | Status | Evidence |
+|---|---|---|---|
+| **Ephemeral Rollup** | Runs the live show loop on the TEE rollup: offers, choices, reveals, predictions, payout. | ✅ Verified | `/proofs#vrf-er`, `docs/evidence/e2e-core.json` |
+| **Private ER (TEE) + Ephemeral Permissions** | `CaseBook` + `PredictionBox` are private no-member accounts; an outsider reads `null` while live; finalize flips both public. Aggregate `Episode` stays public. | ✅ Verified | `docs/evidence/web-flow-and-privacy.json` (episode 011); `/proofs#privacy` |
+| **VRF** | Requests the shuffle on the ER; callback writes the six-case mapping to the sealed case book with a recorded deal nonce. | ✅ Verified | `docs/evidence/e2e-core.json`; `/proofs#vrf-er` |
+| **Pricing Oracle** | Reads pinned Pyth Lazer SOL/USD `PriceUpdateV2` with owner/feed/freshness/range/exponent validation; drives case values and deterministic offers. | ✅ Verified | `/rules#formula`; `/proofs#oracle` |
+| **eSPL / test USDC** | HouseVault custody on the ER; `finalize` pays the contestant once and sets `payout_paid`. | ✅ Verified | `/proofs#espl`; `docs/evidence/e2e-core.json` |
+| **Base receipt + SOL bonus** | Operator-attested `admin_finalize_episode` writes outcome/counts/digest and pays 0.05 devnet SOL. | ✅ Verified | [episode 007 receipt tx](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet) |
+| **Permissionless timeout fallback** | After 20s with no move, `client_tick` auto-opens the lowest openable case and the next offer is priced. | ✅ Verified | Tested locally (episode 009) and in production (episode 013) |
+
+### Honest cuts — not claimed
+
+- **Magic Actions commit+undelegate:** the SDK `MagicIntentBundleBuilder` path failed (`Custom 3007` / `InvalidInstructionData`) on this ER stack. Settlement uses ER payout/permission flips plus an **operator-attested** base `admin_finalize_episode` (`settlement_source = 4`), not an onchain Magic Action.
+- **Hydra crank:** not wired; permissionless `client_tick` is the deadline engine.
+- **SessionTokenV2:** not wired; embedded devnet burner cookie + TEE auth token.
+- **Ephemeral Accounts / AudienceRoom:** not wired; the audience shares the same `Episode` + `PredictionBox` (16 seats).
+- **Payments API, Magic Router, paid entry:** not used; entry and predictions are free.
+- **Multi-asset Oracle / leaderboard / clips / sponsor admin:** not built; SOL/USD only.
+- TEE privacy is hardware-operator trust, not zero-knowledge proof. The operator admin key runs setup, makes offers available, finalizes, and can cancel a stuck episode; it cannot change hidden contents, the offer formula, the contestant's move, or pay arbitrary amounts.
+- Full list: **[LIMITS.md](LIMITS.md)** and **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)**.
+
+## The Banker rule (as deployed)
+
+```
+value_i        = floor(qty_i * price_raw_i / 100000000000)  capped at cap_i   (micro-USDC)
+remaining_ev   = sum of value_i over unopened cases (lucky case included)
+offer          = floor(remaining_ev * factor_bps / 10000), capped at locked liability
+factor_bps by cases left: 6 → 9600 | 5 → 9000 | 4 → 8200 | 3 → 7200 | 2 → 6000
+```
+
+Catalog: `0.035/5`, `0.055/8`, `0.085/12`, `0.115/16`, `0.180/24`, `0.260/35` (SOL exposure / test-USDC cap); caps sum to `100` test USDC. Decision window `20s`. Factor array is `[6000,7200,8200,9000,9600]` indexed by `remaining - 2`, so offers open near EV (96%) and tighten toward 60% in the two-case endgame. Rules, caps, timeouts, trust model and emergency recovery: **[/rules](https://banker-web-beryl.vercel.app/rules)**.
+
+## Proofs & evidence
+
+![BANKER result page on devnet — every case revealed](docs/assets/banker-result.png)
+
+- **Canonical episode 007:** 7 base devnet transactions + 16 ER signatures; 5 offers, 6 audience predictions (4 correct), TAKE at `$10.27` test USDC, 0.05 SOL bonus, base receipt. `docs/evidence/e2e-core.json`, table on `/proofs`.
+- **Privacy probe on final deployed binary (episode 011):** fresh outsider keypair with its own TEE token reads `CaseBook: null`, `PredictionBox: null`, public `Episode: readable`; after finalize both books readable. Payout `$40.71` test USDC + 0.05 SOL bonus. `docs/evidence/web-flow-and-privacy.json`.
+- **Production runs (Vercel):** episode 013 full no-wallet flow with audience prediction, timeout tick auto-open, TAKE `$28.65`, receipt + bonus, 12 tx rows; episode 015 recorded demo run with audience OPEN prediction (`1 sealed / 1 correct`), TAKE `$28.50`, bonus paid, base receipt. Evidence in `docs/evidence/prod-episodes.json`; demo video `docs/demo/banker-demo.mp4` (also served at `/demo/banker-demo.mp4`).
+- **Deployment:** program upgrade slot `535682182`, SHA-256 `a9f9f6e7dfed7d30…` matches onchain dump. `docs/evidence/final-deploy.json`.
+- **Verify deeper:** **[PROOFS.md](PROOFS.md)**.
+
+## Stack & repo map
+
+```
+programs/banker/              Anchor 1.2.2 program (Rust) + IDL
+apps/web/                     Next.js 16.5.0 + React 19.3.1 app (Vercel root)
+  src/app/                    /, /play, /episode/[id], /episode/[id]/watch, /proofs, /rules, /api/*
+  src/components/             StageReplay, EpisodeClient, WatchClient, PlayClient, 21st-adapted primitives
+  src/lib/server/chain.ts     chain helpers, TEE auth, settlement, burners, faucet
+  src/app/globals.css         design tokens + responsive layout (no Tailwind)
+scripts/                      setup, direct E2E, web-flow + privacy evidence, recovery scripts
+config/devnet.json            deployed addresses / mint / vault
+docs/                         research, product/architecture docs, as-built doc, evidence, design specs
+PROOFS.md · LIMITS.md         proof index + honest limits
+docs/demo/banker-demo.mp4     demo video (also in apps/web/public/demo/)
+```
+
+**Local development:**
+
+```bash
+pnpm install
+pnpm --dir apps/web dev          # http://localhost:3000
+pnpm --dir apps/web exec tsc --noEmit
+pnpm --dir apps/web build
+```
+
+Chain scripts need a funded devnet key and the test-USDC mint key (NOT committed): local defaults are `~/.config/solana/id.json` and `.keys/faucet.json`, or set `ADMIN_KEYPAIR_PATH` / `FAUCET_KEYPAIR_PATH`. `config/devnet.json` contains deployed public addresses and the existing House/mint. With those local keys present:
+
+```bash
+node --import tsx scripts/e2e/core.ts          # fresh devnet episode, direct chain
+node --import tsx scripts/e2e/web-evidence.ts  # requires apps/web dev server running; writes privacy/evidence JSON
+```
+
+Production env names are listed in `.env.example`; Vercel Production has `ADMIN_KEYPAIR_JSON`, `FAUCET_KEYPAIR_JSON`, `APP_URL` set as encrypted secrets, never committed.
+
+## Documentation
+
+- **[docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md](docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md)** — exact shipped architecture, API/state flow, deployment notes, deviations.
+- **[docs/03-SYSTEM/DESIGN-SYSTEM.md](docs/03-SYSTEM/DESIGN-SYSTEM.md)** / **UI-UX Brief** / **LANDING-SPEC** — visual direction: Bunker-family daylight shell, hairlines, Allo/Instrument Serif/IBM Plex Mono, deep baize/brass stage.
+- **[docs/02-PRODUCT/PRD.md](docs/02-PRODUCT/PRD.md)** [WORKFLOWS](docs/02-PRODUCT/WORKFLOWS.md) [APP-FLOW](docs/02-PRODUCT/APP-FLOW.md) — product intent (as-built notes point here).
+- **[docs/00-START-HERE.md](docs/00-START-HERE.md)** — read order and state.
+- **[docs/06-HANDOFF/HANDOFF.md](docs/06-HANDOFF/HANDOFF.md)** · **[CHANGELOG](docs/06-HANDOFF/CHANGELOG.md)** · **[DECISIONS](docs/04-DELIVERY/DECISIONS.md)** — handoff and decision log.
+
+## UI credits & licences
+
+The interface is built on open-source parts and selected community components adapted from 21st.dev, re-tokenized and reduced for BANKER. Thank you to the authors.
+
+- **Fonts:** Allo (SIL Open Font License; `apps/web/src/app/fonts/Allo-OFL.txt`), Instrument Serif and IBM Plex Mono (SIL OFL via Google Fonts/`next/font`).
+- **Icons:** lucide-react (ISC).
+- **Shell inspiration:** the owner's Bunker / Qorescope / Innomax reference prototypes (family shell + typography, not copied brand content).
+- **21st.dev adapted components** (code reduced and re-styled to our tokens; source pages for licence/link-back):
+  - **Trading Number Ticker** — shadcnspace — https://21st.dev/@shadcnspace/components/number-ticker-07 → `OfferTicker.tsx`
+  - **Hold to Confirm** — ddoemonn — https://21st.dev/@ddoemonn/components/hold-to-confirm → `HoldButton.tsx`
+  - **Rubber Stamp** — xevrion — https://21st.dev/@xevrion/components/xevrion-rubber-stamp → `ReceiptStamp.tsx`
+  - **Ticket Card** — ham7a311 — https://21st.dev/@ham7a311/components/ticket-card → `TicketCard.tsx`
+- Other fetched 21st wishlist components were reviewed and rejected/rewritten and no code from them is bundled (see `docs/03-SYSTEM/COMPONENTS-21ST.md`).
+
+## Event
+
+Solana Blitz v11 · Play the Market · MagicBlock. Built on devnet for the hackathon submission deadline 2026-12-22 10:00 UTC. Free entry; no paid chance; test prizes have no cash value.

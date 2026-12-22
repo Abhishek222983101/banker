@@ -4,8 +4,11 @@ status: filled
 last_updated: 2026-12-21 20:50 UTC
 canonical_concept: BANKER
 decision: Q-001 pending owner; all rules below are frozen-if-approved
-pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
+pending: none — as-built 2026-12-22 (see IMPLEMENTATION-AS-BUILT.md, LIMITS.md, PROOFS.md)
 ---
+
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
 
 # PRD — BANKER
 
@@ -154,7 +157,7 @@ Priority definitions: **P0** = must ship for a valid episode; **P1** = required 
 1. **Open/lobby** (base): contestant/operator creates episode, picks lucky case, case catalog committed in instruction, House funds/locks liability; Episode/CaseBook/PredictionBox created and delegated to TEE; permissions initialized private/no-members for CaseBook and PredictionBox.
 2. **Deal** (ER/TEE): `start_show` sends scoped VRF request from ER queue; callback binds pending nonce and assigns the six catalog entries to case indexes using randomness. `Phase = OfferPending`; `offer_count = 0`.
 3. **Offer** (ER/TEE): `make_offer` reads hidden cases + live Oracle prices; computes each case's capped USD value and `remaining_ev = Σ value(remaining)`; picks `factor_bps` by remaining count `n ∈ {6,5,4,3,2}`; `offer = floor(remaining_ev × factor_bps / 10_000)`; caps `offer ≤ safe_house_cap = min(liability_locked, HouseVault balance − reserve_units)`; sets decision deadline; phase `Offer`. Formula constants are public and versioned in ShowConfig.
-   - Proposed curve `[ASSUMED, Q-005 after simulation]: n=6→6000 bps, n=5→7200, n=4→8200, n=3→9000, n=2→9600`. Early offers below EV; late offers close to fair. Offer is recomputed at each new offer from **then-current** prices, not carried over.
+   - As-built deployed curve (2026-12-22): the onchain array is `[6000, 7200, 8200, 9000, 9600]` indexed by `remaining - 2`, so **n=6→9600 bps, n=5→9000, n=4→8200, n=3→7200, n=2→6000**. Offers open near EV (96%) and tighten to 60% in the two-case endgame. Offer is recomputed at each new offer from **then-current** prices, not carried over.
    - Oracle validation: only ER copy; pinned feed key/owner; exponent from canonical feed list (**not** account exponent; SOL/USD exponent -8 observed); `posted_slot > 0`; positive/sane price within configured bounds; `publish_time` freshness ≤ configured max age; checked integer math; fail closed → no offer, show can be aborted after grace.
 4. **Decision window**: while `Phase = Offer`, before deadline, contestant chooses **TAKE** (accept offer) or **OPEN(case_idx)** where `case_idx` is an unrevealed, non-lucky remaining case. Contestant may use wallet or scoped SessionTokenV2. A TAKE/OPEN after deadline reverts; `tick` handles timeout.
 5. **Reveal / next offer**: On OPEN, program copies the case's asset qty + live USD value + cap to public Episode, sets revealed mask, increments offers, and transitions to `OfferPending` for the next `make_offer` (or computes next offer in the same instruction if accounts allow). On TAKE: `Phase = Accepted`, `payout_amount = offer`; show is terminal. On OPEN when only one case remains (lucky case alone): `Phase = WonLastCase`, `payout_amount = value(lucky case)` capped; terminal.

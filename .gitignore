@@ -22,3 +22,7 @@ target/
 test-ledger/
 .anchor/
 .env.local
+
+# generated / local
+apps/web/AGENTS.md
+*.tsbuildinfo

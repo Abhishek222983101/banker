@@ -4,6 +4,9 @@ status: filled
 last_updated: 2026-12-21 21:10 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # OPEN-QUESTIONS
 
 | ID | Question | Why it matters | Owner | Needed by | Status |
@@ -32,3 +35,13 @@ last_updated: 2026-12-21 21:10 UTC
 
 ## Known unverified items to close (also TRD §13)
 Exact installed SDK 0.18.2/0.18.3 API names; multi-asset feed IDs/exponents (fallback SOL-only); test-USDC mint/decimals/faucet/Payments eligibility; TEE auth challenge flow/latency; eSPL HouseVault delegation/payout flow; PredictionBox/Episode commit sizes; Hydra slot↔wall-clock calibration; Vercel/GitHub/deploy wallet/Build login; Node22 tool compatibility; 21st licences before publish.
+
+## Resolution log — final build (2026-12-22)
+- **Q-001 resolved:** owner delegated full concept choice and execution; BANKER built.
+- **Q-002/Q-003 resolved for build:** repo `Abhishek222983101/banker`, Vercel project `banker-web`, live URL `https://banker-web-beryl.vercel.app`; deploy wallet default key. Build portal login/submission, X handle, Telegram, and team-member handles remain **owner-side at submit**; do not invent.
+- **Q-004 resolved:** name `BANKER`; emerald/baize/brass tokens and Bunker-family shell shipped.
+- **Q-005/Q-009 resolved as built:** 6 cases, caps sum 100 test USDC, 0.05 SOL bonus, 16 seats, 5 rounds, single active episode, actual curve 96→60% as cases open (D-014); House base-only, Episode/CaseBook/PredictionBox delegated.
+- **Q-006 resolved:** cuts documented in `LIMITS.md` (Magic Actions, Hydra, SessionTokenV2, Ephemeral AudienceRoom, Payments API, Router, multi-asset Oracle, leaderboard, durable sig storage).
+- **Q-007 resolved:** our own 6-decimal test-USDC mint; server faucet + embedded burner; Payments API not used.
+- **Q-008:** no prior app code/cross-submission; research docs + owner reference prototypes/21st components credited.
+- Build login check still not performed by agent (no credentials supplied); owner must log in and submit. Demo video + submission draft provided in `docs/04-DELIVERY/SUBMISSION-FINAL.md`.

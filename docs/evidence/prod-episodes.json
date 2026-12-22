@@ -1,0 +1,170 @@
+{
+  "at": "2026-12-22T01:14:07.838Z",
+  "network": "devnet",
+  "note": "Production Vercel smoke/demo runs; public state read from the production API and base receipt signatures from devnet RPC. Episode 015 was the recorded demo run; audience prediction landed (1 sealed, 1 correct).",
+  "episode13": {
+    "apiOk": true,
+    "phase": 10,
+    "contestant": "2H68BF1QxMHNtMPHZqxvzbKfsZmtgReRu3EySCMbQZaG",
+    "luckyCase": 3,
+    "payoutAmount": 28651815,
+    "payoutPaid": true,
+    "offerCount": 2,
+    "audiencePredicted": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audienceCorrect": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "receipt": {
+      "episodeId": "13",
+      "contestant": "2H68BF1QxMHNtMPHZqxvzbKfsZmtgReRu3EySCMbQZaG",
+      "outcome": 1,
+      "payoutAmount": 28651815,
+      "payoutKind": 1,
+      "luckyCase": 3,
+      "revealedMask": 63,
+      "offerCount": 2,
+      "finalOfferAmount": 28651815,
+      "audiencePredictions": 1,
+      "audienceCorrectTotal": 1,
+      "bonusLamports": 50000000,
+      "bonusPaid": true,
+      "settlementSource": 4,
+      "abortReason": 0,
+      "settledTs": 1797900453
+    },
+    "baseReceiptSigs": [
+      {
+        "signature": "5LLX6qMdgvQ4aPniSMLnfEYGGRnUMTFQCTPbAYHMS9Xk2TrDCaQ4jEaJH1DQs7ZMGMCNUcRYGXvAVCNMiQ5v5m1m",
+        "slot": 535687972,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/5LLX6qMdgvQ4aPniSMLnfEYGGRnUMTFQCTPbAYHMS9Xk2TrDCaQ4jEaJH1DQs7ZMGMCNUcRYGXvAVCNMiQ5v5m1m?cluster=devnet"
+      },
+      {
+        "signature": "5YP7DAVcVB3jVsxFvKdWySVbfTJGN3JKTynkuum1gDjjdfvLhvsdtM4TsT2B5Mctx5snuYAXHiAensm367eKubDm",
+        "slot": 535687732,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/5YP7DAVcVB3jVsxFvKdWySVbfTJGN3JKTynkuum1gDjjdfvLhvsdtM4TsT2B5Mctx5snuYAXHiAensm367eKubDm?cluster=devnet"
+      }
+    ]
+  },
+  "episode14": {
+    "apiOk": true,
+    "phase": 10,
+    "contestant": "EBfUUYfrjvSAWd391w1B67akioBiRz6GrciNDtY3JqKf",
+    "luckyCase": 3,
+    "payoutAmount": 31995067,
+    "payoutPaid": true,
+    "offerCount": 2,
+    "audiencePredicted": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audienceCorrect": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "receipt": {
+      "episodeId": "14",
+      "contestant": "EBfUUYfrjvSAWd391w1B67akioBiRz6GrciNDtY3JqKf",
+      "outcome": 1,
+      "payoutAmount": 31995067,
+      "payoutKind": 1,
+      "luckyCase": 3,
+      "revealedMask": 63,
+      "offerCount": 2,
+      "finalOfferAmount": 31995067,
+      "audiencePredictions": 0,
+      "audienceCorrectTotal": 0,
+      "bonusLamports": 50000000,
+      "bonusPaid": true,
+      "settlementSource": 4,
+      "abortReason": 0,
+      "settledTs": 1797901194
+    },
+    "baseReceiptSigs": [
+      {
+        "signature": "3bXBmB2JdBYDSp9C1tMHpsUNHe6cUdBMNcz4TFdEaSbcP2jvcr3kF6itvSaUcKpz8R9NRfY7P1en63CtqmzjquqH",
+        "slot": 535691059,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/3bXBmB2JdBYDSp9C1tMHpsUNHe6cUdBMNcz4TFdEaSbcP2jvcr3kF6itvSaUcKpz8R9NRfY7P1en63CtqmzjquqH?cluster=devnet"
+      },
+      {
+        "signature": "46W3AXwZRdUA5P3vXUn2sxXBzYxB56EePhqe5jJ35uqgdX9S6GMiLHJsVbURevK6aMaKiDbPDN7cJQ2LcmEnLktC",
+        "slot": 535690920,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/46W3AXwZRdUA5P3vXUn2sxXBzYxB56EePhqe5jJ35uqgdX9S6GMiLHJsVbURevK6aMaKiDbPDN7cJQ2LcmEnLktC?cluster=devnet"
+      }
+    ]
+  },
+  "episode15": {
+    "apiOk": true,
+    "phase": 10,
+    "contestant": "CzrNoLE9omGXc4j8Vuj3EBx7LVeYAC6ms6UDb2r3guqJ",
+    "luckyCase": 3,
+    "payoutAmount": 28498399,
+    "payoutPaid": true,
+    "offerCount": 2,
+    "audiencePredicted": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audienceCorrect": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "receipt": {
+      "episodeId": "15",
+      "contestant": "CzrNoLE9omGXc4j8Vuj3EBx7LVeYAC6ms6UDb2r3guqJ",
+      "outcome": 1,
+      "payoutAmount": 28498399,
+      "payoutKind": 1,
+      "luckyCase": 3,
+      "revealedMask": 63,
+      "offerCount": 2,
+      "finalOfferAmount": 28498399,
+      "audiencePredictions": 1,
+      "audienceCorrectTotal": 1,
+      "bonusLamports": 50000000,
+      "bonusPaid": true,
+      "settlementSource": 4,
+      "abortReason": 0,
+      "settledTs": 1797901889
+    },
+    "baseReceiptSigs": [
+      {
+        "signature": "5cSoLbNtQRf7cFqvMUKv9pb8jpfXAX2YwEEVwAFjAdoquXagovULoXcGxn5UHJoNtUppETXsHHhbATkaWUGmRqmh",
+        "slot": 535693957,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/5cSoLbNtQRf7cFqvMUKv9pb8jpfXAX2YwEEVwAFjAdoquXagovULoXcGxn5UHJoNtUppETXsHHhbATkaWUGmRqmh?cluster=devnet"
+      },
+      {
+        "signature": "58yCb7dQsx9CW1SLScUrcJspPxxfuGGRWy7GjU8T6hHRRA2zg9dx5LjgmJdN4DTEL4PMFB81cf2sy594iqMSnpHp",
+        "slot": 535693823,
+        "err": null,
+        "explorer": "https://explorer.solana.com/tx/58yCb7dQsx9CW1SLScUrcJspPxxfuGGRWy7GjU8T6hHRRA2zg9dx5LjgmJdN4DTEL4PMFB81cf2sy594iqMSnpHp?cluster=devnet"
+      }
+    ]
+  }
+}

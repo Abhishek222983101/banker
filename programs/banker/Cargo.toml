@@ -20,9 +20,9 @@ custom-panic = []
 anchor-debug = []
 
 [dependencies]
-anchor-lang = { version = "=1.0.2", features = ["init-if-needed"] }
-anchor-spl = { version = "=1.0.2", default-features = false, features = ["token", "associated_token"] }
-ephemeral-rollups-sdk = { version = "=0.18.2", features = ["anchor", "access-control", "vrf", "crank"] }
+anchor-lang = { version = "=1.2.2", features = ["init-if-needed"] }
+anchor-spl = { version = "=1.2.2", features = ["token", "associated_token"] }
+ephemeral-rollups-sdk = { version = "=0.20.2", features = ["anchor", "access-control", "vrf", "crank"] }
 hydra-api = "0.2"
 pyth-solana-receiver-sdk = "=2.0.0"
 

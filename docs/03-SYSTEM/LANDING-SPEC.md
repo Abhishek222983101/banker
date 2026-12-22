@@ -3,8 +3,11 @@ doc: landing-spec
 status: filled
 last_updated: 2026-12-21 21:52 UTC
 structure: Bunker/Qorescope/innomax-fuellens section order; new hero/stage + BANKER copy
-pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
+pending: none — as-built 2026-12-22 (see IMPLEMENTATION-AS-BUILT.md, LIMITS.md, PROOFS.md)
 ---
+
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
 
 # LANDING SPEC — BANKER `/`
 
@@ -142,7 +145,7 @@ pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
     `value_i = min(qty_i × live Oracle price_i, cap_i)`
     `remaining_ev = Σ value_i over unopened cases`
     `offer = floor(remaining_ev × factor_bps[n] / 10,000)`
-  - Under: "n = unopened cases. The curve starts at 60% of remaining value and finishes at 96%. Every constant is public and versioned." (`[ASSUMED Q-005]`; update to actual deployed config values; if different, show actual.)
+  - Under: "n = unopened cases. The deployed curve opens at 96% of remaining value with six cases left and tightens to 60% in the two-case endgame. Every constant is public and versioned." (Updated to actual deployed config on 2026-12-22.)
   - Proof chips: `Read the full formula` → `/rules#formula`; `Why it can't overpay` → `/proofs#solvency`.
 - 3 columns:
   - **The contestant lays the table** — choose your lucky case, take the offer or open another case. You never see the hidden mapping. "Timeouts open the lowest case so the show cannot be held hostage."

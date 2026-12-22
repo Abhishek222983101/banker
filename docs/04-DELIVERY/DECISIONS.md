@@ -4,6 +4,9 @@ status: filled
 last_updated: 2026-12-21 18:40 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # DECISIONS
 
 ## D-001 — Research-first; no app code before concept pick [DECISION]
@@ -69,3 +72,36 @@ last_updated: 2026-12-21 18:40 UTC
 - 1) One `CaseBook` PDA (6 slots, private no-members) + one `PredictionBox` (16 seats × 5 rounds, private no-members) instead of six case accounts; opened values public in `Episode.revealed_cases`, lucky/unopened revealed at finalize. 2) `House` single active episode is delegated to TEE with Episode/CaseBook/PredictionBox and committed+undelegated at terminal so liability accounting/checks happen on ER; sequential episodes supported. 3) `finalize`/`abort_show` release `House.locked_liability` on ER before commit; base `settle_receipt`/`abort_refund` only write receipts and pay SOL bonus once (no double release). 4) Operator server uses House key only for setup/open/fund; no hidden-state reads/offer control; all moves/recovery permissionless. 5) Case caps + locked liability; offer = floor(capped remaining live value × factor_bps / 10,000) capped by `min(liability_locked, vault balance − reserve)`, fail closed on invalid/stale Oracle. 6) Prediction seats capped 16 (`seat_owners` public for reload; choices hidden; results copied per resolved round).
 - Why: reduces account/permission/commit risk, gives exact solvency checks and no-wallet setup without a backend outcome owner.
 - Verify in P0/P1: House delegation/commit across sequential episodes; HouseVault eSPL delegation exact flow; PredictionBox/Episode sizes <10,240 B; exact SDK APIs. Reversal: separate Case PDAs / per-round prediction boxes / base-layer vault fallback per `SYSTEM-ARCHITECTURE §14` and TRD T-04/T-07; log reversal in DECISIONS + LIMITS.
+
+---
+
+## D-012 — Shipped stack switched to Anchor 1.2.2 + SDK 0.20.2 + Pyth receiver 2.0.0 [DECISION, supersedes D-003]
+- Date: 2026-12-22
+- Why: AVM 1.2.2 installed and compiles; ephemeral-rollups-sdk 0.20.2 + pyth-solana-receiver-sdk 2.0.0 match current MagicBlock devnet/TEE validator behavior; `session-keys` removed after compile conflict against older setup (later cut entirely as SessionTokenV2).
+- Result: Program built and deployed devnet at `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`; final upgrade slot `535682182`; debug instructions removed before final deploy.
+
+## D-013 — Single base-only House + TEE Episode/CaseBook/PredictionBox; operator-attested base settlement [DECISION, supersedes parts of D-011]
+- Date: 2026-12-22
+- `House` stays base-only (not delegated); active episode is single. Episode, CaseBook, PredictionBox delegated to TEE; accounts remain delegated after finalize (no commit). HouseVault is House PDA canonical ATA, delegated via eSPL.
+- Magic Actions `commit_and_undelegate` failed with SDK `MagicIntentBundleBuilder` (`Custom 3007` / `InvalidInstructionData`). Cut it honestly: ER `finalize` pays once + flips permissions public; base `admin_finalize_episode` writes receipt (source 4) and pays 0.05 SOL bonus. Emergency `admin_cancel_episode` releases House lock if stuck. `settle_receipt`/`record_episode`/`abort_refund` remain in program but are not usable with delegated accounts; documented as cut.
+
+## D-014 — Deployed offer curve is 9600 → 6000 bps as cases open [DECISION, supersedes proposed curve]
+- Date: 2026-12-22
+- Actual `make_offer`: `idx = remaining - 2`; array `[6000,7200,8200,9000,9600]` → 6 cases left = 9600 bps (96%), 5 = 9000, 4 = 8200, 3 = 7200, 2 = 6000 (60%). Early offers near EV, endgame tighter. Confirmed in episodes 7, 8, 9, 11, 13 (e.g. episode 11 offer 40,705,839 / EV 42,401,916 = 96%).
+- UI rules/landing/replay updated to actual; PRD/DATA-MODEL/LANDING-SPEC corrected. Earlier `[6000..9600]` proposal text retained only in historical notes.
+
+## D-015 — No-wallet burner cookie + faucet + TEE auth; client_tick timeout [DECISION]
+- Date: 2026-12-22
+- SessionTokenV2, Hydra, Ephemeral AudienceRoom cut. Each browser gets an HttpOnly `banker_burner` devnet keypair; server signs burner ER txs; faucet sends 0.02 devnet SOL once per key/process. Prediction seats share the delegated PredictionBox (16). Timeout uses permissionless `client_tick` after 20s deadline, with UI/server auto-nudge and retries; tested locally and on production.
+- Faucet/session robustness: session GET is instant (no RPC); faucet is triggered client-side and server-side `ensureBurnerFunded` before first ER move; faucet sends serialized through a queue; API errors mapped to friendly copy (e.g. 6034 already predicted).
+
+## D-016 — Production hosting on Vercel under `apps/web`; Node 22 + rpc-websockets override [DECISION]
+- Date: 2026-12-22
+- Vercel project `abhishek-s-projects-c6c0ff0c/banker-web` linked from `apps/web`; standalone `package-lock.json` (clean temp npm install) + `.npmrc legacy-peer-deps=true`; GitHub repo connected.
+- Fixes for production: pin `engines.node = 22.x`; override `rpc-websockets = 9.3.0` (9.3.9 pulls uuid@14 ESM breaking CJS require in external module loading); server keys set as encrypted Production env JSON (`ADMIN_KEYPAIR_JSON`, `FAUCET_KEYPAIR_JSON`, `APP_URL`).
+- Production verified: health/episodes API 200, full browser flow episode 013, proof/result/watch pages public.
+
+## D-017 — Proofs and limits are explicit about attestation and TEE trust [DECISION]
+- Date: 2026-12-22
+- `/proofs` separates base Solana Explorer transactions from ER rollup signatures (ER sigs are NOT linked to Explorer). Canonical episode 007 evidence is static in app data; final-binary episode 011 privacy probe evidence in `docs/evidence/web-flow-and-privacy.json`; production episode 013 smoke run recorded in `PROOFS.md`.
+- `LIMITS.md`, `/rules#limits`, README and submission copy state cuts, operator-attested settlement, devnet/no-cash-value, TEE operator trust, 21st attribution, and post-event key rotation note.

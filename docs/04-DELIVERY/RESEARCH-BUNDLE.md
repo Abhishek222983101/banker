@@ -1,3 +1,5 @@
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
 # Research bundle & notebook (single source of truth map)
 
 **Local research bundle:** `/home/arch-nitro/Documents/templates/magicblock-blitz-v11/`  

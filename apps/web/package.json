@@ -1,0 +1,36 @@
+{
+  "name": "@banker/web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "overrides": { "rpc-websockets": "9.3.0" },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@magicblock-labs/ephemeral-rollups-sdk": "0.20.2",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.99.0",
+    "bn.js": "5.2.3",
+    "bs58": "6.0.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.460.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "^2.0.7",
+    "swr": "^2.3.0",
+    "tweetnacl": "1.0.3"
+  },
+  "devDependencies": {
+    "@types/bn.js": "5.2.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "typescript": "5.9.3"
+  }
+}

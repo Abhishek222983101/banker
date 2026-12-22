@@ -1,0 +1,113 @@
+{
+  "label": "REPLAY · EPISODE 007 · DEVNET",
+  "episodeId": 7,
+  "luckyCase": 2,
+  "phase": 10,
+  "offers": [
+    40659969,
+    28722313,
+    20698256,
+    14622786,
+    10270522
+  ],
+  "finalOffer": 10270522,
+  "payoutAmount": 10270522,
+  "offerCount": 5,
+  "payoutKind": 1,
+  "cases": [
+    {
+      "index": 0,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 180000000,
+      "capMicro": 24000000,
+      "valueMicro": 10444014
+    },
+    {
+      "index": 1,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 115000000,
+      "capMicro": 16000000,
+      "valueMicro": 6673113
+    },
+    {
+      "index": 2,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 260000000,
+      "capMicro": 35000000,
+      "valueMicro": 15086643
+    },
+    {
+      "index": 3,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 85000000,
+      "capMicro": 12000000,
+      "valueMicro": 4932301
+    },
+    {
+      "index": 4,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 55000000,
+      "capMicro": 8000000,
+      "valueMicro": 3191475
+    },
+    {
+      "index": 5,
+      "assetIdx": 0,
+      "revealed": true,
+      "qtyLamports": 35000000,
+      "capMicro": 5000000,
+      "valueMicro": 2030894
+    }
+  ],
+  "audiencePredicted": [
+    2,
+    2,
+    0,
+    0,
+    2
+  ],
+  "audienceCorrect": [
+    2,
+    1,
+    0,
+    0,
+    1
+  ],
+  "audienceCorrectTotal": 4,
+  "vrfNonce": 1,
+  "offerEv": 17117537,
+  "factorBps": 6000,
+  "sigs": {
+    "fundTestKeys": "VDVgwtwyaHxQT3brigEbGhPzovWg3rzHW645tAVvdUtt92bBMbRi46n4j3VBYXcZKijz8t1DPrkmXX7XxK7V6CL",
+    "contestantCustody": "4RFudT9M1ShtVAj4QnbbH5N6iQqY9fn7ihSvn6fWCrrHRYyvVZqjkPrUg48UPWXLdemnrv6Bq9HKxapRznNWeQUu",
+    "open": "4Rm1aRcVfJoNiRpUjpv39XhMEBKe5mSC3jhoVkJMsfwnATuxeHFhhbkb23vZ1WtRkZ2g1RsYrPqdrGmqqSNadKsS",
+    "delegateEpisode": "2QbpCdrvgzV6qQvEcxnj3L5YmJivtQSSQfyYT6AeFhvPcXU1eev5tg1YuU2VvxvV6ojAyoHouyQpekqJ2y89xQXE",
+    "delegateCaseBook": "2UFxFVtW47iFKqpZz1bAKydzhL38cAKkg9ohhb7ahar2azpaygZRqkvm1UFWDmmZ5KY8KwqL3EabevZGzTjoQhHC",
+    "delegatePredictionBox": "5my4rv8P7P6HPBhHUKsisukyszaXJktpSqHaKxJBJZSvsPQfNX6AKU935tcVExSzUpefHAc4sGv2vZhJqjKv7b2D",
+    "activate": "5FbKBLizfUuYWAcoLAe2K3QpQQHHEzYdrpmhttTBo1xcRMveSWpM9cDiZUBxT2NBaeEtFdcrmw4EkR6caR4Dwyoh",
+    "initPermissions": "4b8ep4xVwXTScw5quwbP2czwXUz1Y5UY3XSWxJJAqb444WoXQuZpRuuoxLRmfcjRUfrMoTmUHRPcDnDxdpENnowV",
+    "startShow": "3H12RHsa5p7RKy6A1A6YWkw839nakm7s7dWk9Db6JKDgwLwq8CZZLRwKwH3hNBA9oBqXYxCVNy72MxyRkXYRuYS6",
+    "makeOffer_1": "3hE7JhyK5FeG8TRmVJpdn76ttwHtLZYNr3hi29SJG644CxRZBjge9YoqUpKm5eJBydZ9PxWZJNjYSykZwFMAnMtP",
+    "predictR5-0": "35wv7y2pmQMtqLBmHxWfsMUmqgzsDmRgDLyKe2XiMgvTW1pf2WwZCCWHedJyWDMQ4oMTAedzoQ6TtZunz5577Gag",
+    "predictR5-1": "4nCvqihPiZuktQaaGAjZnUJnLKxmwqzyr63LWSyHXQ6v75z9qyfcqj4kbCTeJzYP5iSxwDDZNCde4grjHnwpdoP7",
+    "openCase_1": "5iYL5zSSTW51e9gtdNZP871pjp6aAWft1pmnzfTh5qdbtKFNkxJXcdXQhkqarPHWAYomtPgUwECuAATCPi5iiJNd",
+    "makeOffer_2": "4a1UMHXa471viXEezns6sosfEbr5g1pgsLEkLriRSMqwBBRLDB63NQG77Ruow8FV9ZNkBdatWWhhuQJMzJvWSBqd",
+    "openCase_2": "5JmwRYqQR2p8Z5Q2cPt8eAaTd5dz1G8znkSPdx8nASVa1KuYDdcP4sTatcNM4rXwjPdJpjdZwSkvhQJ7UdzSP3f4",
+    "makeOffer_3": "28vrsmrTQ4EQM94kULaZRFA1ZwPW3W345dbMtfzcC8o6Dfau5Ns84Y6MrSKCL7iQ2fs6RBJ4HkU7bXRgL36HVX2F",
+    "openCase_3": "2pNTAgK4TN8w1KMAoQYCYSnaDjnwRTLjvd1dVeEc37h5YX97egqtH7D8ENnDJur8GeABdnb9Qw8ZSaDPYDQhPKxw",
+    "makeOffer_4": "2WUybCHP2kak1R1FfTHfUJ7JR42hVkYbcdBgrh3w3oguZ1pBmpwz3mTXTo6qkUdUaSpzSpf2CiggbR91GQLjDqH7",
+    "openCase_4": "3WokmoxRxNSFjo3f1DMPenkREhK7ZyXRfuog3cKXTGa3LiUGvy4G6EEx8NEyE7TYoUVepQNk24bMmkKabkSxFEKR",
+    "makeOffer_5": "2TPMFjhJxHaRrZz3QZ7Cj8TCRoYgep62rpfeLenfdwfzvYuNL7RRnQJHE1EAWN58gfAYsdbyEU48KLUfJvGRAz5P",
+    "take": "eZwxwqSo98mX3FmoT76ddQKjADttsRBHcYbM2jFsE1NU8kTdYe8YkXB3iGEmD2WDLwsUj4PPZrTvjXThkuuLNey",
+    "finalize": "8P5B7qbratctWqLGc1r4sn8QXqcDVGu3NCvQs2w9yxb2cK7gZSXdEhonBc8RineTUjVr3znVj4PnU95c7gV1SQf",
+    "adminFinalize": "2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz"
+  },
+  "contestant": "HcHRPJiSgXJi2Eq98KHQmd1vsqcQXKr9hPrjubqNXSXY",
+  "lucky": "lucky-2",
+  "solPriceApprox": 0.05802554915254237
+}

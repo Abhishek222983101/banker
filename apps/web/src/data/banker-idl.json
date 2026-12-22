@@ -1,0 +1,3615 @@
+{
+  "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "metadata": {
+    "name": "banker",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "BANKER — live onchain game show on MagicBlock"
+  },
+  "instructions": [
+    {
+      "name": "abort_refund",
+      "docs": [
+        "Base fallback for aborted episodes: permissionless; release House liability once and write an aborted receipt."
+      ],
+      "discriminator": [
+        167,
+        199,
+        59,
+        8,
+        209,
+        222,
+        94,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "episode",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "abort_show",
+      "docs": [
+        "ER/TEE: void a stuck/failed episode after its grace; base recovery releases House liability."
+      ],
+      "discriminator": [
+        103,
+        129,
+        158,
+        4,
+        196,
+        201,
+        206,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_permission",
+          "writable": true
+        },
+        {
+          "name": "pred_permission",
+          "writable": true
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "reason",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "activate_episode",
+      "docs": [
+        "ER: verify the delegated vault has enough test USDC to cover locked liability."
+      ],
+      "discriminator": [
+        6,
+        136,
+        118,
+        26,
+        15,
+        22,
+        178,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_token"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "admin_cancel_episode",
+      "docs": [
+        "Base emergency recovery: admin releases a stuck active House lock (never used after a deal)."
+      ],
+      "discriminator": [
+        94,
+        176,
+        241,
+        89,
+        182,
+        116,
+        98,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        },
+        {
+          "name": "reason",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "admin_finalize_episode",
+      "docs": [
+        "Base operator-attested settlement after ER finalize (MVP fallback; records receipt + pays bonus once)."
+      ],
+      "discriminator": [
+        174,
+        89,
+        221,
+        220,
+        87,
+        216,
+        20,
+        101
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "bonus_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "args.episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "contestant",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "FinalizeAttestationArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "client_tick",
+      "docs": [
+        "ER/TEE: any browser may auto-open the lowest openable case once the deadline has passed."
+      ],
+      "discriminator": [
+        38,
+        194,
+        129,
+        229,
+        136,
+        231,
+        46,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_update"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "contestant_choice",
+      "docs": [
+        "ER/TEE: contestant TAKE (1) or OPEN (2) a case."
+      ],
+      "discriminator": [
+        111,
+        27,
+        33,
+        53,
+        78,
+        141,
+        92,
+        211
+      ],
+      "accounts": [
+        {
+          "name": "contestant",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_update"
+        }
+      ],
+      "args": [
+        {
+          "name": "choice",
+          "type": "u8"
+        },
+        {
+          "name": "case_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "deal_callback",
+      "docs": [
+        "ER/TEE: scoped VRF callback; assigns the hidden case mapping without storing raw randomness."
+      ],
+      "discriminator": [
+        146,
+        208,
+        252,
+        193,
+        2,
+        69,
+        129,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true,
+          "address": "C35iy6gfbehKNccYo6xqQqcpArynNGEFDX5GxiFRvfhX"
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_case_book",
+      "docs": [
+        "Base: delegate CaseBook to TEE."
+      ],
+      "discriminator": [
+        38,
+        201,
+        58,
+        132,
+        39,
+        210,
+        47,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buffer_case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "case_book"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                250,
+                55,
+                57,
+                4,
+                76,
+                171,
+                239,
+                43,
+                242,
+                5,
+                89,
+                3,
+                126,
+                6,
+                218,
+                162,
+                153,
+                164,
+                167,
+                200,
+                150,
+                221,
+                162,
+                148,
+                26,
+                183,
+                227,
+                214,
+                114,
+                74,
+                3,
+                168
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "case_book"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "case_book"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "validator",
+          "optional": true
+        },
+        {
+          "name": "owner_program",
+          "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_episode",
+      "docs": [
+        "Base: delegate Episode to TEE."
+      ],
+      "discriminator": [
+        161,
+        199,
+        28,
+        27,
+        78,
+        102,
+        40,
+        240
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buffer_episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                250,
+                55,
+                57,
+                4,
+                76,
+                171,
+                239,
+                43,
+                242,
+                5,
+                89,
+                3,
+                126,
+                6,
+                218,
+                162,
+                153,
+                164,
+                167,
+                200,
+                150,
+                221,
+                162,
+                148,
+                26,
+                183,
+                227,
+                214,
+                114,
+                74,
+                3,
+                168
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "validator",
+          "optional": true
+        },
+        {
+          "name": "owner_program",
+          "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_prediction_box",
+      "docs": [
+        "Base: delegate PredictionBox to TEE."
+      ],
+      "discriminator": [
+        123,
+        73,
+        60,
+        228,
+        49,
+        13,
+        164,
+        137
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buffer_prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "prediction_box"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                250,
+                55,
+                57,
+                4,
+                76,
+                171,
+                239,
+                43,
+                242,
+                5,
+                89,
+                3,
+                126,
+                6,
+                218,
+                162,
+                153,
+                164,
+                167,
+                200,
+                150,
+                221,
+                162,
+                148,
+                26,
+                183,
+                227,
+                214,
+                114,
+                74,
+                3,
+                168
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "prediction_box"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "prediction_box"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "validator",
+          "optional": true
+        },
+        {
+          "name": "owner_program",
+          "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalize",
+      "docs": [
+        "ER/TEE: pay test USDC once, flip private accounts public, commit+undelegate with a base receipt action."
+      ],
+      "discriminator": [
+        171,
+        61,
+        218,
+        56,
+        127,
+        115,
+        12,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_token",
+          "writable": true
+        },
+        {
+          "name": "contestant_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "house"
+        },
+        {
+          "name": "case_permission",
+          "writable": true
+        },
+        {
+          "name": "pred_permission",
+          "writable": true
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "action_authority"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fund_house_vault",
+      "docs": [
+        "ER/TEE: donor transfers delegated test USDC from their canonical ATA into the House vault."
+      ],
+      "discriminator": [
+        232,
+        190,
+        239,
+        188,
+        79,
+        146,
+        90,
+        105
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "from_token",
+          "writable": true
+        },
+        {
+          "name": "house_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_house",
+      "docs": [
+        "One-time base setup. Funds the action escrow so post-commit actions can pay base fees."
+      ],
+      "discriminator": [
+        179,
+        199,
+        91,
+        87,
+        163,
+        192,
+        163,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "bonus_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "action_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "action_escrow",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "oracle_feed",
+          "type": "pubkey"
+        },
+        {
+          "name": "mint",
+          "type": "pubkey"
+        },
+        {
+          "name": "bonus_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "factor_bps",
+          "type": {
+            "array": [
+              "u16",
+              5
+            ]
+          }
+        },
+        {
+          "name": "oracle_max_age",
+          "type": "i64"
+        },
+        {
+          "name": "min_price_raw",
+          "type": "u64"
+        },
+        {
+          "name": "max_price_raw",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_permissions",
+      "docs": [
+        "ER: create private no-member permissions for CaseBook and PredictionBox (PER)."
+      ],
+      "discriminator": [
+        247,
+        240,
+        133,
+        29,
+        26,
+        176,
+        185,
+        61
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_permission",
+          "writable": true
+        },
+        {
+          "name": "pred_permission",
+          "writable": true
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "make_offer",
+      "docs": [
+        "ER/TEE: compute the Banker offer from hidden cases and the live Oracle feed."
+      ],
+      "discriminator": [
+        214,
+        98,
+        97,
+        35,
+        59,
+        12,
+        44,
+        178
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_update"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_episode",
+      "docs": [
+        "Base: create one episode and lock its full capped liability in the House."
+      ],
+      "discriminator": [
+        55,
+        41,
+        46,
+        137,
+        74,
+        195,
+        146,
+        64
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "house"
+          ]
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        },
+        {
+          "name": "contestant",
+          "type": "pubkey"
+        },
+        {
+          "name": "lucky_case",
+          "type": "u8"
+        },
+        {
+          "name": "cases",
+          "type": {
+            "vec": {
+              "defined": {
+                "name": "CaseSpec"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "predict",
+      "docs": [
+        "ER/TEE: audience prediction, sealed in the private PredictionBox until the decision resolves it."
+      ],
+      "discriminator": [
+        254,
+        114,
+        112,
+        244,
+        37,
+        49,
+        32,
+        128
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "prediction_box",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "choice",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "record_episode",
+      "docs": [
+        "Base post-commit action: write receipt, pay champion bonus, release liability exactly once."
+      ],
+      "discriminator": [
+        217,
+        145,
+        195,
+        198,
+        61,
+        229,
+        94,
+        109
+      ],
+      "accounts": [
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "bonus_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "episode",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "contestant",
+          "writable": true
+        },
+        {
+          "name": "source_program",
+          "address": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX"
+        },
+        {
+          "name": "escrow_auth"
+        },
+        {
+          "name": "escrow",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "settle_receipt",
+      "docs": [
+        "Base fallback: permissionless receipt + champion bonus if the Magic Action was stripped/failed."
+      ],
+      "discriminator": [
+        216,
+        17,
+        200,
+        111,
+        7,
+        3,
+        233,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  101,
+                  105,
+                  112,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "bonus_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  110,
+                  117,
+                  115
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "episode",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "episode_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "contestant",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "episode_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "start_show",
+      "docs": [
+        "ER/TEE: request VRF deal. Callback assigns the six hidden cases."
+      ],
+      "discriminator": [
+        124,
+        136,
+        182,
+        181,
+        137,
+        220,
+        31,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "episode",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  112,
+                  105,
+                  115,
+                  111,
+                  100,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "case_book",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  115,
+                  101,
+                  98,
+                  111,
+                  111,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "episode.episode_id",
+                "account": "Episode"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true,
+          "address": "5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "client_seed",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "BonusVault",
+      "discriminator": [
+        19,
+        41,
+        149,
+        146,
+        222,
+        147,
+        106,
+        93
+      ]
+    },
+    {
+      "name": "CaseBook",
+      "discriminator": [
+        181,
+        222,
+        111,
+        54,
+        173,
+        198,
+        158,
+        231
+      ]
+    },
+    {
+      "name": "Episode",
+      "discriminator": [
+        41,
+        175,
+        64,
+        71,
+        108,
+        169,
+        208,
+        47
+      ]
+    },
+    {
+      "name": "EpisodeReceipt",
+      "discriminator": [
+        158,
+        168,
+        153,
+        33,
+        50,
+        77,
+        63,
+        231
+      ]
+    },
+    {
+      "name": "House",
+      "discriminator": [
+        21,
+        145,
+        94,
+        109,
+        254,
+        199,
+        210,
+        151
+      ]
+    },
+    {
+      "name": "PredictionBox",
+      "discriminator": [
+        134,
+        159,
+        182,
+        66,
+        237,
+        74,
+        214,
+        236
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidPhase",
+      "msg": "Invalid phase for this instruction"
+    },
+    {
+      "code": 6001,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6002,
+      "name": "UnauthorizedContestant",
+      "msg": "Only the contestant may do that"
+    },
+    {
+      "code": 6003,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidLuckyCase",
+      "msg": "Invalid lucky case"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidCatalog",
+      "msg": "Invalid case catalog"
+    },
+    {
+      "code": 6006,
+      "name": "ActiveEpisodeExists",
+      "msg": "An episode is already active"
+    },
+    {
+      "code": 6007,
+      "name": "PausedNewEpisodes",
+      "msg": "New episodes are paused"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidEpisodeId",
+      "msg": "Invalid episode id"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidProgram",
+      "msg": "Invalid program or address"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidPermission",
+      "msg": "Invalid permission account"
+    },
+    {
+      "code": 6011,
+      "name": "PermissionsNotReady",
+      "msg": "Permissions are not ready"
+    },
+    {
+      "code": 6012,
+      "name": "PermissionsAlreadyReady",
+      "msg": "Permissions already initialized"
+    },
+    {
+      "code": 6013,
+      "name": "VaultUnderfunded",
+      "msg": "Vault underfunded"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidVault",
+      "msg": "Invalid vault or token account"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidContestantToken",
+      "msg": "Invalid contestant token account"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidContestant",
+      "msg": "Invalid contestant"
+    },
+    {
+      "code": 6017,
+      "name": "VrfPending",
+      "msg": "VRF request already pending"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidQueue",
+      "msg": "Invalid VRF queue"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidNonce",
+      "msg": "Invalid VRF nonce"
+    },
+    {
+      "code": 6020,
+      "name": "AlreadyDealt",
+      "msg": "Cases already dealt"
+    },
+    {
+      "code": 6021,
+      "name": "NotDealt",
+      "msg": "Cases are not dealt"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidOracleFeed",
+      "msg": "Invalid oracle feed"
+    },
+    {
+      "code": 6023,
+      "name": "InvalidOracleOwner",
+      "msg": "Invalid oracle owner"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidOracleData",
+      "msg": "Invalid oracle data"
+    },
+    {
+      "code": 6025,
+      "name": "StaleOracle",
+      "msg": "Stale oracle price"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidOraclePrice",
+      "msg": "Invalid oracle price"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidOracleConfig",
+      "msg": "Invalid oracle config"
+    },
+    {
+      "code": 6028,
+      "name": "InvalidCurve",
+      "msg": "Invalid factor curve"
+    },
+    {
+      "code": 6029,
+      "name": "RoundLimit",
+      "msg": "Round limit reached"
+    },
+    {
+      "code": 6030,
+      "name": "InvalidChoice",
+      "msg": "Invalid choice"
+    },
+    {
+      "code": 6031,
+      "name": "DeadlinePassed",
+      "msg": "Deadline has passed"
+    },
+    {
+      "code": 6032,
+      "name": "TooEarly",
+      "msg": "Too early to tick"
+    },
+    {
+      "code": 6033,
+      "name": "AudienceFull",
+      "msg": "Audience prediction seats are full"
+    },
+    {
+      "code": 6034,
+      "name": "AlreadyPredicted",
+      "msg": "Already predicted for this round"
+    },
+    {
+      "code": 6035,
+      "name": "InvalidCase",
+      "msg": "Invalid case"
+    },
+    {
+      "code": 6036,
+      "name": "CaseAlreadyOpen",
+      "msg": "Case is already open"
+    },
+    {
+      "code": 6037,
+      "name": "NoOpenableCase",
+      "msg": "No openable case"
+    },
+    {
+      "code": 6038,
+      "name": "InvalidPayout",
+      "msg": "Invalid payout"
+    },
+    {
+      "code": 6039,
+      "name": "AlreadyPaid",
+      "msg": "Already paid"
+    },
+    {
+      "code": 6040,
+      "name": "AbortNotAllowed",
+      "msg": "Abort not allowed yet"
+    },
+    {
+      "code": 6041,
+      "name": "HouseMismatch",
+      "msg": "House state mismatch"
+    },
+    {
+      "code": 6042,
+      "name": "InvalidActionEscrow",
+      "msg": "Action escrow mismatch"
+    },
+    {
+      "code": 6043,
+      "name": "NotDelegatable",
+      "msg": "Account is not delegatable"
+    },
+    {
+      "code": 6044,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount"
+    },
+    {
+      "code": 6045,
+      "name": "InvalidActionAuthority",
+      "msg": "Invalid action authority"
+    }
+  ],
+  "types": [
+    {
+      "name": "BonusVault",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_paid_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "total_claims",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CaseBook",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "dealt",
+            "type": "bool"
+          },
+          {
+            "name": "contents",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "CaseSlot"
+                  }
+                },
+                6
+              ]
+            }
+          },
+          {
+            "name": "deal_digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "deal_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CaseSlot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "asset_idx",
+            "type": "u8"
+          },
+          {
+            "name": "qty_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "cap_micro",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CaseSpec",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "asset_idx",
+            "type": "u8"
+          },
+          {
+            "name": "qty_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "cap_micro",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Episode",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "contestant",
+            "type": "pubkey"
+          },
+          {
+            "name": "lucky_case",
+            "type": "u8"
+          },
+          {
+            "name": "phase",
+            "type": "u8"
+          },
+          {
+            "name": "permissions_ready",
+            "type": "bool"
+          },
+          {
+            "name": "remaining_mask",
+            "type": "u8"
+          },
+          {
+            "name": "revealed_mask",
+            "type": "u8"
+          },
+          {
+            "name": "offer_count",
+            "type": "u8"
+          },
+          {
+            "name": "offer_amount",
+            "type": "u64"
+          },
+          {
+            "name": "offer_ev",
+            "type": "u64"
+          },
+          {
+            "name": "offer_factor_bps",
+            "type": "u16"
+          },
+          {
+            "name": "decision_deadline_ts",
+            "type": "i64"
+          },
+          {
+            "name": "offer_created_ts",
+            "type": "i64"
+          },
+          {
+            "name": "vrf_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "vrf_pending",
+            "type": "bool"
+          },
+          {
+            "name": "vrf_pending_since_ts",
+            "type": "i64"
+          },
+          {
+            "name": "deal_digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "deal_ts",
+            "type": "i64"
+          },
+          {
+            "name": "liability_locked",
+            "type": "u64"
+          },
+          {
+            "name": "payout_amount",
+            "type": "u64"
+          },
+          {
+            "name": "payout_kind",
+            "type": "u8"
+          },
+          {
+            "name": "payout_paid",
+            "type": "bool"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "paused_at_ts",
+            "type": "i64"
+          },
+          {
+            "name": "audience_predicted",
+            "type": {
+              "array": [
+                "u16",
+                5
+              ]
+            }
+          },
+          {
+            "name": "audience_correct",
+            "type": {
+              "array": [
+                "u16",
+                5
+              ]
+            }
+          },
+          {
+            "name": "audience_correct_total",
+            "type": "u16"
+          },
+          {
+            "name": "prediction_results",
+            "type": {
+              "array": [
+                "u8",
+                80
+              ]
+            }
+          },
+          {
+            "name": "round_resolved_mask",
+            "type": "u8"
+          },
+          {
+            "name": "seat_owners",
+            "type": {
+              "array": [
+                "pubkey",
+                16
+              ]
+            }
+          },
+          {
+            "name": "revealed_cases",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "RevealedCase"
+                  }
+                },
+                6
+              ]
+            }
+          },
+          {
+            "name": "finalized_ts",
+            "type": "i64"
+          },
+          {
+            "name": "abort_reason",
+            "type": "u8"
+          },
+          {
+            "name": "abort_ts",
+            "type": "i64"
+          },
+          {
+            "name": "activated_ts",
+            "type": "i64"
+          },
+          {
+            "name": "created_ts",
+            "type": "i64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "house_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset_feed",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle_max_age",
+            "type": "i64"
+          },
+          {
+            "name": "min_price_raw",
+            "type": "u64"
+          },
+          {
+            "name": "max_price_raw",
+            "type": "u64"
+          },
+          {
+            "name": "factor_bps",
+            "type": {
+              "array": [
+                "u16",
+                5
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EpisodeReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "contestant",
+            "type": "pubkey"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "payout_amount",
+            "type": "u64"
+          },
+          {
+            "name": "payout_kind",
+            "type": "u8"
+          },
+          {
+            "name": "lucky_case",
+            "type": "u8"
+          },
+          {
+            "name": "revealed_mask",
+            "type": "u8"
+          },
+          {
+            "name": "offer_count",
+            "type": "u8"
+          },
+          {
+            "name": "final_offer_amount",
+            "type": "u64"
+          },
+          {
+            "name": "vrf_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "audience_predictions",
+            "type": "u16"
+          },
+          {
+            "name": "audience_correct_total",
+            "type": "u16"
+          },
+          {
+            "name": "bonus_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "bonus_paid",
+            "type": "bool"
+          },
+          {
+            "name": "settlement_source",
+            "type": "u8"
+          },
+          {
+            "name": "abort_reason",
+            "type": "u8"
+          },
+          {
+            "name": "result_digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "settled_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FinalizeAttestationArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "payout_amount",
+            "type": "u64"
+          },
+          {
+            "name": "payout_kind",
+            "type": "u8"
+          },
+          {
+            "name": "lucky_case",
+            "type": "u8"
+          },
+          {
+            "name": "revealed_mask",
+            "type": "u8"
+          },
+          {
+            "name": "offer_count",
+            "type": "u8"
+          },
+          {
+            "name": "final_offer_amount",
+            "type": "u64"
+          },
+          {
+            "name": "vrf_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "audience_predictions",
+            "type": "u16"
+          },
+          {
+            "name": "audience_correct_total",
+            "type": "u16"
+          },
+          {
+            "name": "result_digest",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "House",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle_feed",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle_max_age",
+            "type": "i64"
+          },
+          {
+            "name": "min_price_raw",
+            "type": "u64"
+          },
+          {
+            "name": "max_price_raw",
+            "type": "u64"
+          },
+          {
+            "name": "bonus_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "factor_bps",
+            "type": {
+              "array": [
+                "u16",
+                5
+              ]
+            }
+          },
+          {
+            "name": "next_episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "active_episode",
+            "type": "u64"
+          },
+          {
+            "name": "has_active",
+            "type": "bool"
+          },
+          {
+            "name": "locked_liability",
+            "type": "u64"
+          },
+          {
+            "name": "total_opened",
+            "type": "u64"
+          },
+          {
+            "name": "total_paid_out",
+            "type": "u64"
+          },
+          {
+            "name": "total_aborted",
+            "type": "u64"
+          },
+          {
+            "name": "paused_new",
+            "type": "bool"
+          },
+          {
+            "name": "last_settled_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PredictionBox",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "episode_id",
+            "type": "u64"
+          },
+          {
+            "name": "choices",
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    5
+                  ]
+                },
+                16
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RevealedCase",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "asset_idx",
+            "type": "u8"
+          },
+          {
+            "name": "revealed",
+            "type": "bool"
+          },
+          {
+            "name": "qty_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "cap_micro",
+            "type": "u64"
+          },
+          {
+            "name": "value_micro",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

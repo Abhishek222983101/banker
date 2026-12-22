@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-22T00:28:34.506Z",
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "validator": "MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo",
+  "steps": {
+    "open": {
+      "ok": true,
+      "id": "11",
+      "head": {
+        "phase": 4,
+        "receiptOutcome": 0,
+        "perm": true
+      }
+    },
+    "makeOffer": {
+      "ok": true,
+      "sigs": {
+        "makeOffer": "4fzgX5u2uzd3TBwy1nCwvoJzuVGXicwAgf5qyKn6wnuregcbEToPQSjzwS9LFSVhJ59Gy7sgfVrNoVzg7z6uVhZi"
+      }
+    }
+  },
+  "episodeId": "11",
+  "contestant": "EtmA27qMHpnEnwaU47T8Zc2qKfBpnAH5Ceu2YiHpomif",
+  "openSigs": {
+    "open": "SSB9uysCYqB3aviWQrEWEoLEFkYes5qeX2S3EZZ6RPnL7QcPKAXEm83pvKQsDSeBvDEjYYT2xPZevq6TJGsGpiD",
+    "delegateEpisode": "2Pkwe4B9y6B3wbEKk38JrT8Udwq583ud2s9Fb7Z5y8Rdn3j67WCu8fvWfupJApZeBadPGFh6GnCnVHn6mq1ZbR2c",
+    "delegateCaseBook": "2W4HokMqQVCkf7NQtkcvXT6q7oEQbJdh2cTFCNftTqtQzj3fUpdx8fK5Em12jhHVfwEE2wASgba76XuE6FsAgXDn",
+    "delegatePredictionBox": "5ZHqYbzTvpSBeTaB2gW2GfptCePxM7oo8opxV8XrXCpoNNGtPrkZxKCFXeFZPmRpXNqTQNacHXjBuEnHGzE5AT4f",
+    "activate": "3A1RFGwhWwaKzW42xnRvTtGYWkcmUu2FKBZkB3RXZVStyroZkPLiQSqBq722xiYCL84UegmqeDMSN33YCUppaaay",
+    "initPermissions": "5uQVnD7NT87Y8n2xhWuRGBPifYqdaZ7UcdKUt8nT9NbUcYaExZY26ATFXGYrv1DHehH7gYSasQ4n9Yih2rTQAajE",
+    "startShow": "4jN65gmbvrDXs6rmzPJEwfLPx9nLdAjNwWqozbJUTPcJnFxUdFdNsEzYVcUgjz1Mpm2g9nhuawuekuQjG9m867P3"
+  },
+  "phase": 5,
+  "offer": {
+    "amount": 40705839,
+    "ev": 42401916,
+    "factorBps": 9600,
+    "casesLeft": 63,
+    "deadline": 1797899344
+  },
+  "privacy": {
+    "outsider": "CSS4N6LiDaUQ5FYfGK8fsdV6eLdo1NzDJfkuAmNenVmm",
+    "whileLive": {
+      "caseBookRead": null,
+      "predictionBoxRead": null,
+      "episodeRead": {
+        "readable": true,
+        "bytes": 1544
+      }
+    },
+    "afterFinalize": {
+      "caseBookRead": {
+        "readable": true,
+        "bytes": 520
+      },
+      "predictionBoxRead": {
+        "readable": true,
+        "bytes": 264
+      }
+    }
+  },
+  "audience": {
+    "pubkey": "EaLQaVn6dhzFXJxMnUfnRdYLT95N5kD9jkYR8G94AVqV",
+    "predictSig": "3UASwpHoPkY2P5KEPQy7EeqwTBrGqKRk97y1TK6BgUjEjDogjGKnCQVF5fkWxTj14Qvn7znd2uVmYQTceuRnwMio"
+  },
+  "contestantTakeSig": "2qqsPZCY8ehXMnmca4fFmRtDLmYgFj42GynAtHFNQgkTKC21GuEXao8rL9Pj4ykAJKtnVa9xoKciXABye77QQcdj",
+  "finalizeSigs": {
+    "finalize": "4dYgK2P5w5s1M12NA2QUK1F9jGCRoiJ7BCNT3bKHK4jXv76FzSQYRHVbeseVacE2pKUCC1L5xe7rYf7VyHmjsDGA",
+    "adminFinalize": "3Bx6QwyjHbmn455kZR9DgiiPXUk7qc1Z1vG3xzFMZccFhe2P1s4KrHxTqZNpKGeQkSgQ9p5r5rxKk1DschXRFHuL"
+  },
+  "receipt": {
+    "episodeId": "11",
+    "contestant": "EtmA27qMHpnEnwaU47T8Zc2qKfBpnAH5Ceu2YiHpomif",
+    "outcome": 1,
+    "payoutAmount": 40705839,
+    "payoutKind": 1,
+    "luckyCase": 4,
+    "revealedMask": 63,
+    "offerCount": 1,
+    "finalOfferAmount": 40705839,
+    "audiencePredictions": 1,
+    "audienceCorrectTotal": 0,
+    "bonusLamports": 50000000,
+    "bonusPaid": true,
+    "settlementSource": 4,
+    "abortReason": 0,
+    "settledTs": 1797899333
+  },
+  "finalizeView": {
+    "phase": 10,
+    "payoutPaid": true,
+    "payoutAmount": 40705839,
+    "audiencePredicted": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "audienceCorrect": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "explorer": {
+    "baseReceipt": "https://explorer.solana.com/tx/3Bx6QwyjHbmn455kZR9DgiiPXUk7qc1Z1vG3xzFMZccFhe2P1s4KrHxTqZNpKGeQkSgQ9p5r5rxKk1DschXRFHuL?cluster=devnet"
+  },
+  "note": "Privacy evidence uses a fresh outsider keypair with its own TEE auth token; both private books are unreadable while live and readable after the permission flip.",
+  "episodePda": "G1yqwf78CdvLJpTzm9fdDEAbCay7y9Y54hepEVwTSdHg",
+  "casebookPda": "BCpsgCdUrtxf8KLbP8zwGv78zAmAJkBHYZvx9ExcNa9j",
+  "predictionPda": "J9fiunwJqZWKkV5gmzpzmP9eHbv9WgeF47kpgHzo3zJJ",
+  "receiptPda": "BbmnHJisaeaHYAknD3FT6K4RfkDtRcYnZ2berr8UvCC4",
+  "doneAt": "2026-12-22T00:28:56.120Z"
+}

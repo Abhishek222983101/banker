@@ -1,0 +1,21 @@
+{
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "authority": "HuHZuySqKNeHcBCUajcgBvdYdjWjtubJFA3iJr1j1c3P",
+  "mint": "82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc",
+  "house": "5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S",
+  "bonusVault": "ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j",
+  "houseVault": "GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf",
+  "houseVaultEata": "2ad7TBs4H9Mcg6kEuuSMfwaLXirJD3q8HohL4GFD7UyW",
+  "actionAuthority": "2uUqpsvaHZjgmPc2JcP415JbHLHHKXwzWRUZ67LrdyUi",
+  "actionEscrow": "9auishAtiioBzvE3afC6nWpz9NZmtkLqBrwvtSm8PXtD",
+  "usdcDecimals": 6,
+  "capsMicro": 100000000,
+  "setupAt": "2026-12-21T22:30:08.199Z",
+  "setupSignatures": {
+    "adminDeposit": "3NW972YYrCeYwcwFwydjKKEUstXtWJcytxuyztK2jV1UU8pURMbtYP3YjuMi14gibgLR6nHTSyEjYgV2a6RCKzto",
+    "houseCustody": "3X1Co5nAFQs4qC5pcxBa4URKNXhQWHaLiFSwdEHmc4E5xZ9ZzjnQTkU9Y9giR57msTfEcnYzzm5KPoWBinHhKpL8",
+    "initHouse": "62QjAhxcrrx6W9SXDfjHD5x1Mtvy3cv1LpHvqp8LnqsmmXv8uFpkzEKJ4moVRbgjrd1n774gPwdbChqVquQ9ajmb",
+    "fundBonus": "4e86mA6gNSP3jbn5oLfcH4qk98JaFCCxErWze7T3wb3znaV1CzJEysDZU9H8EGmw4PopQzVQ3D95dvuqrnCyjf5V",
+    "fundVault": "2VNCoANx3A35RiXuBSR2B6JNY7iMspWzP8u5iGDM3MuLpD1eFVo6SuHPxT35AHsqXPRawpX5fMx5cotPb3JXLj62"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "episodeId": "7",
+  "at": "2026-12-21T23:51:49.682Z",
+  "contestant": "HcHRPJiSgXJi2Eq98KHQmd1vsqcQXKr9hPrjubqNXSXY",
+  "base": [
+    {
+      "key": "fundTestKeys",
+      "sig": "VDVgwtwyaHxQT3brigEbGhPzovWg3rzHW645tAVvdUtt92bBMbRi46n4j3VBYXcZKijz8t1DPrkmXX7XxK7V6CL",
+      "url": "https://explorer.solana.com/tx/VDVgwtwyaHxQT3brigEbGhPzovWg3rzHW645tAVvdUtt92bBMbRi46n4j3VBYXcZKijz8t1DPrkmXX7XxK7V6CL?cluster=devnet"
+    },
+    {
+      "key": "contestantCustody",
+      "sig": "4RFudT9M1ShtVAj4QnbbH5N6iQqY9fn7ihSvn6fWCrrHRYyvVZqjkPrUg48UPWXLdemnrv6Bq9HKxapRznNWeQUu",
+      "url": "https://explorer.solana.com/tx/4RFudT9M1ShtVAj4QnbbH5N6iQqY9fn7ihSvn6fWCrrHRYyvVZqjkPrUg48UPWXLdemnrv6Bq9HKxapRznNWeQUu?cluster=devnet"
+    },
+    {
+      "key": "open",
+      "sig": "4Rm1aRcVfJoNiRpUjpv39XhMEBKe5mSC3jhoVkJMsfwnATuxeHFhhbkb23vZ1WtRkZ2g1RsYrPqdrGmqqSNadKsS",
+      "url": "https://explorer.solana.com/tx/4Rm1aRcVfJoNiRpUjpv39XhMEBKe5mSC3jhoVkJMsfwnATuxeHFhhbkb23vZ1WtRkZ2g1RsYrPqdrGmqqSNadKsS?cluster=devnet"
+    },
+    {
+      "key": "delegateEpisode",
+      "sig": "2QbpCdrvgzV6qQvEcxnj3L5YmJivtQSSQfyYT6AeFhvPcXU1eev5tg1YuU2VvxvV6ojAyoHouyQpekqJ2y89xQXE",
+      "url": "https://explorer.solana.com/tx/2QbpCdrvgzV6qQvEcxnj3L5YmJivtQSSQfyYT6AeFhvPcXU1eev5tg1YuU2VvxvV6ojAyoHouyQpekqJ2y89xQXE?cluster=devnet"
+    },
+    {
+      "key": "delegateCaseBook",
+      "sig": "2UFxFVtW47iFKqpZz1bAKydzhL38cAKkg9ohhb7ahar2azpaygZRqkvm1UFWDmmZ5KY8KwqL3EabevZGzTjoQhHC",
+      "url": "https://explorer.solana.com/tx/2UFxFVtW47iFKqpZz1bAKydzhL38cAKkg9ohhb7ahar2azpaygZRqkvm1UFWDmmZ5KY8KwqL3EabevZGzTjoQhHC?cluster=devnet"
+    },
+    {
+      "key": "delegatePredictionBox",
+      "sig": "5my4rv8P7P6HPBhHUKsisukyszaXJktpSqHaKxJBJZSvsPQfNX6AKU935tcVExSzUpefHAc4sGv2vZhJqjKv7b2D",
+      "url": "https://explorer.solana.com/tx/5my4rv8P7P6HPBhHUKsisukyszaXJktpSqHaKxJBJZSvsPQfNX6AKU935tcVExSzUpefHAc4sGv2vZhJqjKv7b2D?cluster=devnet"
+    },
+    {
+      "key": "adminFinalize",
+      "sig": "2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz",
+      "url": "https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet"
+    }
+  ],
+  "er": [
+    {
+      "key": "activate",
+      "sig": "5FbKBLizfUuYWAcoLAe2K3QpQQHHEzYdrpmhttTBo1xcRMveSWpM9cDiZUBxT2NBaeEtFdcrmw4EkR6caR4Dwyoh"
+    },
+    {
+      "key": "initPermissions",
+      "sig": "4b8ep4xVwXTScw5quwbP2czwXUz1Y5UY3XSWxJJAqb444WoXQuZpRuuoxLRmfcjRUfrMoTmUHRPcDnDxdpENnowV"
+    },
+    {
+      "key": "startShow",
+      "sig": "3H12RHsa5p7RKy6A1A6YWkw839nakm7s7dWk9Db6JKDgwLwq8CZZLRwKwH3hNBA9oBqXYxCVNy72MxyRkXYRuYS6"
+    },
+    {
+      "key": "makeOffer_1",
+      "sig": "3hE7JhyK5FeG8TRmVJpdn76ttwHtLZYNr3hi29SJG644CxRZBjge9YoqUpKm5eJBydZ9PxWZJNjYSykZwFMAnMtP"
+    },
+    {
+      "key": "predictR5-0",
+      "sig": "35wv7y2pmQMtqLBmHxWfsMUmqgzsDmRgDLyKe2XiMgvTW1pf2WwZCCWHedJyWDMQ4oMTAedzoQ6TtZunz5577Gag"
+    },
+    {
+      "key": "predictR5-1",
+      "sig": "4nCvqihPiZuktQaaGAjZnUJnLKxmwqzyr63LWSyHXQ6v75z9qyfcqj4kbCTeJzYP5iSxwDDZNCde4grjHnwpdoP7"
+    },
+    {
+      "key": "openCase_1",
+      "sig": "5iYL5zSSTW51e9gtdNZP871pjp6aAWft1pmnzfTh5qdbtKFNkxJXcdXQhkqarPHWAYomtPgUwECuAATCPi5iiJNd"
+    },
+    {
+      "key": "makeOffer_2",
+      "sig": "4a1UMHXa471viXEezns6sosfEbr5g1pgsLEkLriRSMqwBBRLDB63NQG77Ruow8FV9ZNkBdatWWhhuQJMzJvWSBqd"
+    },
+    {
+      "key": "openCase_2",
+      "sig": "5JmwRYqQR2p8Z5Q2cPt8eAaTd5dz1G8znkSPdx8nASVa1KuYDdcP4sTatcNM4rXwjPdJpjdZwSkvhQJ7UdzSP3f4"
+    },
+    {
+      "key": "makeOffer_3",
+      "sig": "28vrsmrTQ4EQM94kULaZRFA1ZwPW3W345dbMtfzcC8o6Dfau5Ns84Y6MrSKCL7iQ2fs6RBJ4HkU7bXRgL36HVX2F"
+    },
+    {
+      "key": "openCase_3",
+      "sig": "2pNTAgK4TN8w1KMAoQYCYSnaDjnwRTLjvd1dVeEc37h5YX97egqtH7D8ENnDJur8GeABdnb9Qw8ZSaDPYDQhPKxw"
+    },
+    {
+      "key": "makeOffer_4",
+      "sig": "2WUybCHP2kak1R1FfTHfUJ7JR42hVkYbcdBgrh3w3oguZ1pBmpwz3mTXTo6qkUdUaSpzSpf2CiggbR91GQLjDqH7"
+    },
+    {
+      "key": "openCase_4",
+      "sig": "3WokmoxRxNSFjo3f1DMPenkREhK7ZyXRfuog3cKXTGa3LiUGvy4G6EEx8NEyE7TYoUVepQNk24bMmkKabkSxFEKR"
+    },
+    {
+      "key": "makeOffer_5",
+      "sig": "2TPMFjhJxHaRrZz3QZ7Cj8TCRoYgep62rpfeLenfdwfzvYuNL7RRnQJHE1EAWN58gfAYsdbyEU48KLUfJvGRAz5P"
+    },
+    {
+      "key": "take",
+      "sig": "eZwxwqSo98mX3FmoT76ddQKjADttsRBHcYbM2jFsE1NU8kTdYe8YkXB3iGEmD2WDLwsUj4PPZrTvjXThkuuLNey"
+    },
+    {
+      "key": "finalize",
+      "sig": "8P5B7qbratctWqLGc1r4sn8QXqcDVGu3NCvQs2w9yxb2cK7gZSXdEhonBc8RineTUjVr3znVj4PnU95c7gV1SQf"
+    }
+  ],
+  "receipt": {
+    "outcome": 1,
+    "payoutAmount": "10270522",
+    "payoutKind": 1,
+    "bonusLamports": "50000000",
+    "bonusPaid": true,
+    "settlementSource": 4,
+    "audienceCorrect": 4,
+    "audiencePredictions": 6
+  },
+  "houseAfter": {
+    "hasActive": false,
+    "activeEpisode": "0",
+    "lockedLiability": "0",
+    "totalPaidOut": "15475148"
+  },
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "mint": "82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc",
+  "houseVault": "GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf",
+  "houseVaultEata": "2ad7TBs4H9Mcg6kEuuSMfwaLXirJD3q8HohL4GFD7UyW",
+  "house": "5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S",
+  "finalRun": {
+    "episodeId": "11",
+    "at": "2026-12-22T00:28:34.506Z",
+    "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+    "outsider": "CSS4N6LiDaUQ5FYfGK8fsdV6eLdo1NzDJfkuAmNenVmm",
+    "whileLive": {
+      "caseBookRead": null,
+      "predictionBoxRead": null,
+      "episodeRead": {
+        "readable": true,
+        "bytes": 1544
+      }
+    },
+    "afterFinalize": {
+      "caseBookRead": {
+        "readable": true,
+        "bytes": 520
+      },
+      "predictionBoxRead": {
+        "readable": true,
+        "bytes": 264
+      }
+    },
+    "receipt": {
+      "episodeId": "11",
+      "contestant": "EtmA27qMHpnEnwaU47T8Zc2qKfBpnAH5Ceu2YiHpomif",
+      "outcome": 1,
+      "payoutAmount": 40705839,
+      "payoutKind": 1,
+      "luckyCase": 4,
+      "revealedMask": 63,
+      "offerCount": 1,
+      "finalOfferAmount": 40705839,
+      "audiencePredictions": 1,
+      "audienceCorrectTotal": 0,
+      "bonusLamports": 50000000,
+      "bonusPaid": true,
+      "settlementSource": 4,
+      "abortReason": 0,
+      "settledTs": 1797899333
+    },
+    "adminFinalize": "3Bx6QwyjHbmn455kZR9DgiiPXUk7qc1Z1vG3xzFMZccFhe2P1s4KrHxTqZNpKGeQkSgQ9p5r5rxKk1DschXRFHuL",
+    "adminFinalizeUrl": "https://explorer.solana.com/tx/3Bx6QwyjHbmn455kZR9DgiiPXUk7qc1Z1vG3xzFMZccFhe2P1s4KrHxTqZNpKGeQkSgQ9p5r5rxKk1DschXRFHuL?cluster=devnet",
+    "evidencePath": "docs/evidence/web-flow-and-privacy.json"
+  }
+}

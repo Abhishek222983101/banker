@@ -1,0 +1,57 @@
+# BANKER — proof index
+
+_Last updated: 2026-12-22. Program ID `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` (devnet)._
+
+The human-readable proof wall is **https://banker-web-beryl.vercel.app/proofs**. This file records where each proof came from and how to re-check it.
+
+## What is proven, and where
+
+| Claim | Evidence | Verify |
+|---|---|---|
+| Program is live on Solana devnet | Program `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX`; ProgramData `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ`; final deploy slot `535682182` | [Solana Explorer program](https://explorer.solana.com/address/HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX?cluster=devnet) |
+| Final binary hash matches local build | `sha256 a9f9f6e7dfed7d308c6c444d5f51b710989d487350977894f6a618523e8ee7e4…` for `target/deploy/banker.so` and `solana program dump`; upgrade signature `1bqGjerJCXjXZaEsPinsGxMVznSuF4QbAoaw1rqocQz6JC2KmUCGf7nJU3HbWb9qx1646EwTDk7m7MqK3EevPjy` | `docs/evidence/final-deploy.json` |
+| Full episode 007 run: open → delegate → activate → PER → VRF → 5 offers → predictions → TAKE → ER payout → base receipt + SOL bonus | 7 base txs + 16 ER signatures + normalized receipt in `docs/evidence/e2e-core.json`; embedded copy in `apps/web/src/data/proofs.json`; table on `/proofs` | [Base receipt tx](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet); `/proofs` |
+| Privacy while live + public flip after finalize (final deployed binary) | Episode 011 probe: fresh outsider keypair with own TEE auth token reads `CaseBook → null`, `PredictionBox → null`, public `Episode` aggregate → readable; after finalize both books readable (520 B / 264 B); payout paid once, bonus paid | `docs/evidence/web-flow-and-privacy.json`; base receipt tx [3Bx6Qwyj…](https://explorer.solana.com/tx/3Bx6QwyjHbmn455kZR9DgiiPXUk7qc1Z1vG3xzFMZccFhe2P1s4KrHxTqZNpKGeQkSgQ9p5r5rxKk1DschXRFHuL?cluster=devnet); `/proofs#privacy` |
+| No-wallet UX + audience predictions + timeout fallback + production deployment (Vercel) | Production Playwright runs: episode 013 (separate mobile audience locked prediction, timeout `client_tick` auto-opened case, contestant TAKE, payout `$28.65` test USDC, 0.05 SOL bonus, base receipt, 12 tx rows, settled audience page); episode 015 recorded demo run (audience predicted OPEN -> `1 sealed / 1 correct`, TAKE `$28.50`, bonus paid, base receipt `5cSoLbNt…`, 58s captioned video). Receipts + base signatures: `docs/evidence/prod-episodes.json`; video `docs/demo/banker-demo.mp4` / `https://banker-web-beryl.vercel.app/demo/banker-demo.mp4` | Production URLs `/api/health`, `/api/episodes/7` → 200; `/episode/13`, `/episode/15`, `/proofs`, `/rules` public; desktop 1440 + mobile 390 check |
+| Reproducible chain E2E | `scripts/e2e/core.ts` drives a full episode directly with devnet keys (no web server required) | `node --import tsx scripts/e2e/core.ts` |
+| Reproducible web-flow + privacy probe | `scripts/e2e/web-evidence.ts` drives the local web API with two burner cookie jars, outsider TEE reads, audience prediction, TAKE and finalize; writes `docs/evidence/web-flow-and-privacy.json` | Start `pnpm --dir apps/web dev`, then `node --import tsx scripts/e2e/web-evidence.ts` |
+| Unit/consistency tests | 7 Rust tests in `programs/banker/src/lib.rs` (`#[cfg(test)]`): cap sum, value floor/cap, deployed factor mapping (6→96%..2→60%), episode 007 offer rounding vector (`17,117,537 × 6000 / 10,000 = 10,270,522`), liability cap, masks, constants | `cd programs/banker && cargo test` (7 passed); `anchor build`; `pnpm --dir apps/web build` |
+
+## Canonical episode 007 base transactions (Solana Explorer)
+
+These are real base-layer devnet transactions. ER transaction signatures from the same run are in `docs/evidence/e2e-core.json` and `/proofs`; ER signatures are confirmed on `devnet-tee.magicblock.app` and are **not** Solana base transactions.
+
+| Step | Signature |
+|---|---|
+| Fund test keys | [`VDVgwtwy…V6CL`](https://explorer.solana.com/tx/VDVgwtwyaHxQT3brigEbGhPzovWg3rzHW645tAVvdUtt92bBMbRi46n4j3VBYXcZKijz8t1DPrkmXX7XxK7V6CL?cluster=devnet) |
+| Contestant eSPL custody | [`4RFudT9M…WQUu`](https://explorer.solana.com/tx/4RFudT9M1ShtVAj4QnbbH5N6iQqY9fn7ihSvn6fWCrrHRYyvVZqjkPrUg48UPWXLdemnrv6Bq9HKxapRznNWeQUu?cluster=devnet) |
+| Open episode (lock liability) | [`4Rm1aRcV…dKsS`](https://explorer.solana.com/tx/4Rm1aRcVfJoNiRpUjpv39XhMEBKe5mSC3jhoVkJMsfwnATuxeHFhhbkb23vZ1WtRkZ2g1RsYrPqdrGmqqSNadKsS?cluster=devnet) |
+| Delegate Episode → TEE | [`2QbpCdrv…xQXE`](https://explorer.solana.com/tx/2QbpCdrvgzV6qQvEcxnj3L5YmJivtQSSQfyYT6AeFhvPcXU1eev5tg1YuU2VvxvV6ojAyoHouyQpekqJ2y89xQXE?cluster=devnet) |
+| Delegate CaseBook → TEE | [`2UFxFVtW…QhHC`](https://explorer.solana.com/tx/2UFxFVtW47iFKqpZz1bAKydzhL38cAKkg9ohhb7ahar2azpaygZRqkvm1UFWDmmZ5KY8KwqL3EabevZGzTjoQhHC?cluster=devnet) |
+| Delegate PredictionBox → TEE | [`5my4rv8P…b2D`](https://explorer.solana.com/tx/5my4rv8P7P6HPBhHUKsisukyszaXJktpSqHaKxJBJZSvsPQfNX6AKU935tcVExSzUpefHAc4sGv2vZhJqjKv7b2D?cluster=devnet) |
+| Base receipt + 0.05 SOL champion bonus | [`2ngkGXKz…oXz`](https://explorer.solana.com/tx/2ngkGXKzHZHPrPJCzqwrH8H6MarwXa4EJyDjRKqmo64THjF8Cjv1dNiKhuaA74WqyACafzvzQX739rsyFddrLoXz?cluster=devnet) |
+
+Episode 007 receipt summary: outcome 1 (offer accepted), payout `10,270,522` micro-USDC (`$10.27` test USDC), champion bonus `50,000,000` lamports (`0.05` SOL), audience predictions `6`, correct `4`, settlement source `4` (operator attestation), House total paid out `15,475,148` micro-USDC at that time.
+
+## Public addresses
+
+| Item | Address |
+|---|---|
+| Program | `HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX` |
+| ProgramData | `4env6htojSQBcU96UcktfjGKBZod9cSTWGb6SFfuV7TJ` |
+| Authority | `HuHZuySqKNeHcBCUajcgBvdYdjWjtubJFA3iJr1j1c3P` |
+| Test USDC mint | `82PPPGgi77naFFZ254yYDabMhqFsUqpNoEXqzqaRSWFc` |
+| House PDA | `5e5VWwMAjbHqzcgpN5BueFJ9QGqT7mdZMkCpuqHmSR9S` |
+| BonusVault | `ASYxZafD4A2busg8ton1hxVo3aZeoV6s2nZNQDMGBM5j` |
+| HouseVault canonical ATA | `GBwxiQMs58UbnTNTA7Knu7dKeHxBnzCU9dhVJcEdXajf` |
+| HouseVault eATA | `2ad7TBs4H9Mcg6kEuuSMfwaLXirJD3q8HohL4GFD7UyW` |
+| TEE validator | `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo` |
+| SOL/USD feed | `ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu` |
+| VRF ER queue | `5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc` |
+
+## Limits on these proofs
+
+- Episode 007 was recorded before a final program upgrade that **only removed two debug instructions**; the settlement math and account schema did not change. Episode 011 and production episode 013 exercise the final deployed binary. Details: `LIMITS.md`, `docs/evidence/final-deploy.json`.
+- The base receipt is an **operator-attested** `admin_finalize_episode` transaction because Magic Action commit/undelegate was cut. The ER payout and permission flips happen in the preceding ER `finalize` signature. Do not read the base receipt as an onchain Magic Action.
+- ER signatures are rollup-level signatures. They confirm via MagicBlock TEE RPC (`getSignatureStatuses`), not via Solana base Explorer.
+- Test USDC and devnet SOL have no cash value. No claim here implies real-money prizes.

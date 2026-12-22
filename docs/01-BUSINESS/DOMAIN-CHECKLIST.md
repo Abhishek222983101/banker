@@ -4,6 +4,9 @@ status: filled
 last_updated: 2026-12-21 21:14 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # DOMAIN-CHECKLIST — MagicBlock Blitz v11 / BANKER
 
 Use before P0, each phase gate, and submit. Tick only what is true with an opening artifact. `[CONFIRMED]` event/owner facts; `[OBSERVED]` verified; `[ASSUMED]` pending.

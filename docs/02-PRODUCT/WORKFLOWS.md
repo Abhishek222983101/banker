@@ -2,8 +2,11 @@
 doc: workflows
 status: filled
 last_updated: 2026-12-21 20:55 UTC
-pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
+pending: none — as-built 2026-12-22 (see IMPLEMENTATION-AS-BUILT.md, LIMITS.md, PROOFS.md)
 ---
+
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
 
 # WORKFLOWS — BANKER
 

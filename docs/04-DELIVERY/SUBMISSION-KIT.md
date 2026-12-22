@@ -2,8 +2,12 @@
 doc: submission-kit
 status: filled
 last_updated: 2026-12-21 21:20 UTC
-pending: Q-001 owner confirmation (content frozen-if-approved; no app code yet)
+pending: none for build — owner final submit/login only
 ---
+
+> **FINAL NOTE (2026-12-22):** This file is the pre-build submission-plan kit. The copy-paste fields, actual URLs, final description, categories, team placeholders and checklist for submission are in **[SUBMISSION-FINAL.md](SUBMISSION-FINAL.md)**. The live product is `https://banker-web-beryl.vercel.app`; repo `https://github.com/Abhishek222983101/banker`; demo `docs/demo/banker-demo.mp4`. The earlier copy drafts below mention Magic Actions/Hydra/Session/Payments/Router/Ephemeral Accounts — those were **cut** (see root `LIMITS.md`); use SUBMISSION-FINAL.md, not those claims.
+
+
 
 # SUBMISSION KIT — BANKER
 

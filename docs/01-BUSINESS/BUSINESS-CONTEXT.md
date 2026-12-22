@@ -4,6 +4,9 @@ status: filled
 last_updated: 2026-12-21 21:14 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # BUSINESS-CONTEXT — MagicBlock Blitz v11 / BANKER
 
 > Business/event context pointer + short version. Full sourced context: `DEEP-CONTEXT.md`, research bundle `01-EVENT.md`, `10-COMPETITOR-INTELLIGENCE.md`, `11-HACKATHON-WINNER-PLAYBOOK.md`, `12-AMBITION-AND-CONCEPTS.md`. Product requirements: `02-PRODUCT/PRD.md`. Verdict: `01-BUSINESS/IDEA-STRESS-TEST.md`.

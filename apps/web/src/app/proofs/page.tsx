@@ -1,0 +1,241 @@
+import Link from "next/link";
+import { ArrowUpRight, BadgeCheck, CircleAlert, ShieldCheck } from "lucide-react";
+import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import proofs from "@/data/proofs.json";
+
+export const metadata = { title: "Proofs" };
+
+const usd = (micro: number) => `$${(micro / 1_000_000).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const short = (s: string, n = 10) => `${s.slice(0, n)}…${s.slice(-n)}`;
+
+const BASE_LABELS: Record<string, string> = {
+  fundTestKeys: "Fund test contestant/audience keys",
+  contestantCustody: "Create contestant custody + eSPL ephemeral ATA",
+  open: "Open episode · lock House liability",
+  delegateEpisode: "Delegate Episode → TEE",
+  delegateCaseBook: "Delegate CaseBook → TEE",
+  delegatePredictionBox: "Delegate PredictionBox → TEE",
+  adminFinalize: "Admin finalize · base receipt + 0.05 SOL champion bonus",
+};
+const ER_LABELS: Record<string, string> = {
+  activate: "Activate · verify HouseVault coverage",
+  initPermissions: "Create no-member PER accounts (CaseBook + PredictionBox)",
+  startShow: "Request VRF deal",
+  take: "Contestant TAKE",
+  finalize: "Finalize · eSPL payout + reveal + permission flip",
+};
+function erLabel(key: string) {
+  if (ER_LABELS[key]) return ER_LABELS[key];
+  if (key.startsWith("makeOffer_")) return `Make offer · round ${key.split("_")[1]}`;
+  if (key.startsWith("predictR")) return `Audience sealed prediction · ${key.replace("predictR", "R").replace("-0", " seat A").replace("-1", " seat B")}`;
+  if (key.startsWith("openCase_")) return `Contestant OPEN case · round ${key.split("_")[1]}`;
+  return key;
+}
+
+export default function ProofsPage() {
+  const r = proofs.receipt;
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="page">
+        <div className="wrap">
+          <div className="page-head">
+            <div>
+              <div className="section-kicker">EVIDENCE · DEVNET · EPISODE 007</div>
+              <h1>Proof wall.</h1>
+              <p className="lead">Every verified claim links to a real devnet transaction, a real signed ER receipt, or an onchain account. What is not wired is listed as a cut, not hidden.</p>
+            </div>
+            <div className="row">
+              <Link href={`/episode/${proofs.episodeId}`} className="btn">Open episode result</Link>
+              <Link href="/rules#limits" className="btn ghost">Read limits</Link>
+            </div>
+          </div>
+
+          <div className="banner" role="note">
+            <ShieldCheck size={18} style={{ flex: "0 0 auto", marginTop: 2 }} />
+            <div>
+              <b>Read this first.</b> BASE transactions are real Solana devnet transactions and open on Solana Explorer. ER signatures execute on the MagicBlock TEE rollup (validator <code>MTEW…xzo</code>) and are confirmed by rollup signature status — they are <b>not</b> Solana base-layer transactions and are not linked to Explorer. The pilot&apos;s base receipt is operator-attested after ER finalize; Magic Action commit+undelegate is a documented cut.
+            </div>
+          </div>
+
+          <div className="split-2" style={{ marginBottom: 22 }}>
+            <div className="frame">
+              <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
+                <span className="label">EPISODE 007 · SETTLED RECEIPT</span>
+                <span className="chip good"><span className="dot" style={{ background: "var(--good)" }} />recorded {new Date(proofs.at).toISOString().slice(0, 16).replace("T", " ")} UTC</span>
+              </div>
+              <div className="value-lg">{usd(Number(r.payoutAmount))} <span className="mono" style={{ fontSize: 13, color: "var(--ink-muted)", fontWeight: 400 }}>test USDC</span></div>
+              <p className="muted" style={{ fontSize: 14, margin: "8px 0 14px" }}>Outcome: offer accepted. Payout on ER, then base receipt with 0.05 devnet SOL champion bonus.</p>
+              <div className="receipt">
+                <div><span>Contestant</span><span>{short(proofs.contestant, 8)}</span></div>
+                <div><span>Payout kind</span><span>accepted offer</span></div>
+                <div><span>Champion bonus</span><span>{r.bonusPaid ? "0.05 devnet SOL · paid" : "not paid"}</span></div>
+                <div><span>Audience predictions</span><span>{r.audiencePredictions} sealed · {r.audienceCorrect} correct</span></div>
+                <div><span>Settlement source</span><span>operator attestation (source 4)</span></div>
+                <div><span>House total paid out</span><span>{usd(Number(proofs.houseAfter.totalPaidOut))} test USDC</span></div>
+              </div>
+              <div className="row" style={{ marginTop: 14 }}>
+                <a href={proofs.base.find((b) => b.key === "adminFinalize")!.url} target="_blank" rel="noreferrer" className="btn sm">Base receipt tx <ArrowUpRight size={14} /></a>
+                <Link href={`/episode/${proofs.episodeId}`} className="btn sm ghost">Read episode state</Link>
+              </div>
+            </div>
+            <div className="frame">
+              <div className="label" style={{ marginBottom: 12 }}>OWNABLE EVIDENCE · COPY & VERIFY</div>
+              <div className="receipt">
+                <div><span>Program</span><span>{proofs.programId}</span></div>
+                <div><span>Test USDC mint</span><span>{proofs.mint}</span></div>
+                <div><span>House PDA</span><span>{proofs.house}</span></div>
+                <div><span>HouseVault eATA</span><span>{proofs.houseVaultEata}</span></div>
+                <div><span>Episode PDA</span><span>derived from seed &quot;episode&quot; + u64(7)</span></div>
+                <div><span>Source evidence</span><span>docs/evidence/e2e-core.json</span></div>
+              </div>
+              <div className="row" style={{ marginTop: 14, gap: 8 }}>
+                <a href={`https://explorer.solana.com/address/${proofs.programId}?cluster=devnet`} target="_blank" rel="noreferrer" className="btn sm">Program ↗</a>
+                <a href={`https://explorer.solana.com/address/${proofs.house}?cluster=devnet`} target="_blank" rel="noreferrer" className="btn sm">House ↗</a>
+                <a href="https://github.com/Abhishek222983101/banker" target="_blank" rel="noreferrer" className="btn sm ghost">Source ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="frame" style={{ marginBottom: 22 }}>
+            <div className="label" style={{ marginBottom: 12 }}>BASE TRANSACTIONS · 7 RECORDED · SOLANA EXPLORER LINKS</div>
+            <div style={{ overflowX: "auto" }}>
+              <table className="proof-table">
+                <thead><tr><th>Step</th><th>Signature</th><th>What it proves</th></tr></thead>
+                <tbody>
+                  {proofs.base.map((b) => (
+                    <tr key={b.key}>
+                      <td style={{ fontWeight: 500 }}>{BASE_LABELS[b.key] || b.key}</td>
+                      <td><code>{short(b.sig, 12)}</code></td>
+                      <td><a href={b.url} target="_blank" rel="noreferrer">Solana Explorer ↗</a></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted-small" style={{ margin: "10px 0 0" }}>All seven transactions confirmed on Solana devnet for episode 007. Base transactions lock liability, delegate accounts and write the final receipt / SOL bonus.</p>
+          </div>
+
+          <div className="frame" style={{ marginBottom: 22 }}>
+            <div className="label" style={{ marginBottom: 12 }}>ER TRANSACTIONS · 16 RECORDED · TEE ROLLUP SIGNATURES</div>
+            <div style={{ overflowX: "auto" }}>
+              <table className="proof-table">
+                <thead><tr><th>Step</th><th>ER signature · confirmed via TEE RPC</th><th>Chain</th></tr></thead>
+                <tbody>
+                  {proofs.er.map((e) => (
+                    <tr key={e.key}>
+                      <td style={{ fontWeight: 500 }}>{erLabel(e.key)}</td>
+                      <td><code>{short(e.sig, 16)}</code></td>
+                      <td><span className="chip">MagicBlock TEE · ER</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted-small" style={{ margin: "10px 0 0" }}>ER signatures are not base-layer transactions. They were submitted to <code>devnet-tee.magicblock.app</code> with a signed TEE auth token and confirmed by signature status. Re-verify with the recorded evidence script or any MagicBlock ER client; base commitment is the separate base receipt above.</p>
+          </div>
+
+          <div className="split-2" style={{ marginBottom: 22 }}>
+            <section className="frame" id="privacy">
+              <span id="per" />
+              <div className="label" style={{ marginBottom: 8 }}>01 · PRIVACY · PER</div>
+              <h2 className="h-md">The case book is unreadable while live.</h2>
+              <p className="muted" style={{ fontSize: 14.5 }}>CaseBook and PredictionBox are delegated to the Private ER with no-member ephemeral permissions. An outsider read returns null while live; the program still computes inside the TEE. At finalize, <code>UpdateEphemeralPermissionCpi</code> flips both accounts public and the callback mirrors the record on base.</p>
+              <ul className="job-list">
+                <li><BadgeCheck size={16} />No-member PER accounts on TEE</li>
+                <li><BadgeCheck size={16} />Outsider read returns null while live (tested in E2E)</li>
+                <li><BadgeCheck size={16} />Public reveal after close, so cases and predictions are checkable</li>
+                <li><CircleAlert size={16} />Trust model: MagicBlock TEE operator, not ZK privacy</li>
+              </ul>
+              <div className="mini-board" style={{ margin: "14px 0" }}>
+                <div className="mini-row"><span>EPISODE {proofs.finalRun.episodeId} · FINAL BINARY · LIVE</span><b>outsider read</b></div>
+                <div className="mini-row"><span>CaseBook (no-member PER)</span><b>{proofs.finalRun.whileLive.caseBookRead === null ? "null" : "readable"}</b></div>
+                <div className="mini-row"><span>PredictionBox (no-member PER)</span><b>{proofs.finalRun.whileLive.predictionBoxRead === null ? "null" : "readable"}</b></div>
+                <div className="mini-row"><span>Episode (public aggregate)</span><b>{proofs.finalRun.whileLive.episodeRead && "readable" in proofs.finalRun.whileLive.episodeRead ? "readable" : "null"}</b></div>
+                <div className="mini-row"><span>After finalize · both books</span><b>{proofs.finalRun.afterFinalize.caseBookRead && "readable" in proofs.finalRun.afterFinalize.caseBookRead && proofs.finalRun.afterFinalize.predictionBoxRead && "readable" in proofs.finalRun.afterFinalize.predictionBoxRead ? "public" : "hidden"}</b></div>
+              </div>
+              <div className="row" style={{ gap: 8, marginBottom: 12 }}>
+                <a className="btn sm" href={`https://github.com/Abhishek222983101/banker/blob/master/${proofs.finalRun.evidencePath}`} target="_blank" rel="noreferrer">Raw privacy JSON ↗</a>
+                <a className="btn sm ghost" href={proofs.finalRun.adminFinalizeUrl} target="_blank" rel="noreferrer">Episode {proofs.finalRun.episodeId} base receipt ↗</a>
+              </div>
+              <p className="muted-small" style={{ margin: 0 }}>Honest limit: the operator server holds the admin key that drives setup/finalize. Privacy depends on hardware attestation of the TEE validator and on no-member PER enforcement; it is not trustless cryptography.</p>
+            </section>
+            <section className="frame" id="espl">
+              <div className="label" style={{ marginBottom: 8 }}>02 · SETTLEMENT · eSPL</div>
+              <h2 className="h-md">One test-USDC payout on the rollup.</h2>
+              <p className="muted" style={{ fontSize: 14.5 }}>The HouseVault is the House PDA&apos;s canonical token account, delegated as an eSPL ephemeral ATA to the TEE. <code>finalize</code> pays the contestant&apos;s ephemeral ATA once and sets <code>payout_paid</code>; liability is locked before the deal so the show cannot overspend.</p>
+              <ul className="job-list">
+                <li><BadgeCheck size={16} />HouseVault balance checked against liability at activate</li>
+                <li><BadgeCheck size={16} />Payout sent once from HouseVault to contestant eATA</li>
+                <li><BadgeCheck size={16} />No second payout: <code>payout_paid</code> guard + receipt outcome</li>
+                <li><CircleAlert size={16} />Test USDC only. No cash value, no real custody.</li>
+              </ul>
+              <p className="muted-small" style={{ margin: 0 }}>Honest limit: ER token accounts are owner-private to clients, so the contestant&apos;s token balance is not readable by the admin after finalize; payout is proven by the ER transaction, the episode&apos;s <code>payout_paid</code> flag and the base receipt. eSPL beta program on devnet only.</p>
+            </section>
+          </div>
+
+          <div className="split-2" style={{ marginBottom: 22 }}>
+            <section className="frame" id="oracle">
+              <div className="label" style={{ marginBottom: 8 }}>03 · PRICING ORACLE</div>
+              <h2 className="h-md">The Banker prices from a pinned live feed.</h2>
+              <p className="muted" style={{ fontSize: 14.5 }}>The program validates the Oracle account owner, the pinned SOL/USD feed key, freshness by max age, price sanity bounds and canonical exponent before reading. It computes capped values for hidden cases, then applies the public factor curve. Stale data pauses the offer; it does not settle a guessed price.</p>
+              <div className="mini-board">
+                <div className="mini-row"><span>Pinned feed</span><b>SOL/USD · Pyth Lazer</b></div>
+                <div className="mini-row"><span>Feed account</span><span>ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu</span></div>
+                <div className="mini-row"><span>Factor curve</span><b>96 → 90 → 82 → 72 → 60% (as cases open)</b></div>
+                <div className="mini-row"><span>Fail mode</span><b>pause / void</b></div>
+              </div>
+              <div className="row" style={{ marginTop: 12 }}>
+                <span className="chip">read on TEE</span><span className="chip">max age enforced</span><span className="chip">caps enforced</span>
+              </div>
+            </section>
+            <section className="frame" id="vrf-er">
+              <div className="label" style={{ marginBottom: 8 }}>04 · VRF &amp; EPHEMERAL ROLLUP</div>
+              <h2 className="h-md">The deal is shuffled by MagicBlock VRF.</h2>
+              <p className="muted" style={{ fontSize: 14.5 }}>The ER request goes to MagicBlock&apos;s VRF program on the ER queue. The callback writes the shuffled mapping into the private CaseBook; no producer selects the jackpot case. Loop transactions run on the Private ER with no base fee per tap, with a permissionless <code>client_tick</code> fallback if a contestant stalls past the 20 second decision window.</p>
+              <ul className="job-list">
+                <li><BadgeCheck size={16} />VRF request + callback recorded as ER signatures</li>
+                <li><BadgeCheck size={16} />Deal nonce stored in Episode and receipt</li>
+                <li><BadgeCheck size={16} />Timeout auto-opens the lowest openable case</li>
+                <li><CircleAlert size={16} />Hydra crank is not integrated; client_tick is the timeout engine</li>
+              </ul>
+            </section>
+          </div>
+
+          <section className="frame" id="cuts" style={{ background: "var(--surface-2)" }}>
+            <div className="label" style={{ marginBottom: 8, color: "var(--warn)" }}>05 · HONEST LIMITS &amp; CUTS</div>
+            <h2 className="h-md">What is built, what is cut, what is next.</h2>
+            <div className="split-2">
+              <div>
+                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Verified in this pilot</h3>
+                <ul className="job-list">
+                  <li><BadgeCheck size={16} />Private ER + TEE delegated accounts</li>
+                  <li><BadgeCheck size={16} />No-member Ephemeral Permissions + public flip</li>
+                  <li><BadgeCheck size={16} />MagicBlock VRF deal</li>
+                  <li><BadgeCheck size={16} />Pricing Oracle (Pyth Lazer SOL/USD)</li>
+                  <li><BadgeCheck size={16} />eSPL test-USDC vault + payout</li>
+                  <li><BadgeCheck size={16} />Base receipt + devnet SOL champion bonus</li>
+                  <li><BadgeCheck size={16} />Audience sealed TAKE/OPEN predictions</li>
+                </ul>
+              </div>
+              <div>
+                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Cut from this build (not claimed)</h3>
+                <ul className="job-list">
+                  <li><CircleAlert size={16} />Magic Action commit+undelegate — SDK builder/ER incompatibility in this stack; base receipt is operator-attested instead.</li>
+                  <li><CircleAlert size={16} />SessionTokenV2 — embedded browser burner + TEE auth token used instead.</li>
+                  <li><CircleAlert size={16} />Ephemeral Accounts / separate AudienceRoom — audience uses the same delegated Episode + PredictionBox.</li>
+                  <li><CircleAlert size={16} />Hydra crank — permissionless client tick used instead.</li>
+                  <li><CircleAlert size={16} />Payments API / Magic Router — free entry, direct devnet RPC; no paid chance.</li>
+                </ul>
+              </div>
+            </div>
+            <p className="muted-small" style={{ margin: "16px 0 0" }}>Full details in the repository <code>LIMITS.md</code> and operator docs. No claim here depends on a cut primitive.</p>
+          </section>
+
+          <p className="mono muted-small" style={{ marginTop: 20 }}>Evidence snapshot: docs/evidence/e2e-core.json · Program HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX · Devnet only · test USDC has no cash value.</p>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

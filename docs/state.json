@@ -1,12 +1,23 @@
 {
-  "project_name": "MagicBlock Blitz v11",
+  "project_name": "BANKER",
   "onboarded": true,
-  "stage": "docs-complete-awaiting-Q001",
-  "current_focus": "Full product-grade docs, 21st plan, rendered diagrams, setup/toolkit, and Claude->OpenCode skill mirror complete. Primary concept: BANKER (live onchain game show, all MagicBlock primitives). Owner must answer Q-001, then P0.0 owner setup and the P0.2 spike gate. No app code.",
-  "next_question": "Q-001: Build BANKER — the live onchain game show (recommended; docs frozen-if-approved, 10.5h plan to 08:00 UTC submit) — or pivot to Rip & Own? Please also confirm Q-002 repo/X/Telegram/deploy-wallet/Build login, Q-003 hosting, Q-004 final name/accent, Q-005 config constants.",
-  "open_questions": 9,
-  "assumptions": 5,
-  "handoff_ready": false,
-  "last_session": "2026-12-21 21:10 UTC — wrote complete six-doc set + architecture/design/threat/submission/setup, rendered 10 diagrams, fetched 14/14 21st components (5 adapt/2 spare/7 rejected), copied og Claude toolkit to templates/reference, mirrored 114 Claude skills + 3 plugin commands to OpenCode, validated all; no app code; awaiting Q-001.",
-  "last_updated": "2026-12-21T21:10:00Z"
+  "stage": "built-deployed-proven-awaiting-owner-submit",
+  "current_focus": "BANKER is built, deployed on devnet + Vercel, and verified end-to-end (program Anchor 1.2.2, Next 16.5 app, production episode 013 run, privacy probe episode 011, canonical episode 007 evidence, demo video). Remaining: final prod redeploy with demo video + footer link, git commit/push, incognito link check, and owner Build-portal login/submit + real X/Telegram/team handles.",
+  "next_question": "Owner: log into https://build.magicblock.app/?event=18&stage=blitz (wallet + Telegram/OTP), paste docs/04-DELIVERY/SUBMISSION-FINAL.md, fill real X/Telegram/team handles, submit by 08:00-08:30 UTC (hard 10:00 UTC), save confirmation; rotate devnet admin/faucet keys after event.",
+  "open_questions": 0,
+  "resolved_questions": ["Q-001 BANKER", "Q-004 BANKER + emerald/baize/brass", "Q-005 as-built config + curve 96->60%", "Q-006 cuts", "Q-007 own test mint + faucet", "Q-008 no prior app", "Q-009 as-built architecture"],
+  "owner_actions": ["Build portal login/submit", "real X/Telegram/team handles", "after-event key rotation"],
+  "handoff_ready": true,
+  "evidence": {
+    "canonical_episode": "docs/evidence/e2e-core.json",
+    "privacy_probe_final_binary": "docs/evidence/web-flow-and-privacy.json",
+    "final_deploy": "docs/evidence/final-deploy.json",
+    "production_run_episode": "013",
+    "demo_video": "docs/demo/banker-demo.mp4"
+  },
+  "live": "https://banker-web-beryl.vercel.app",
+  "repo": "https://github.com/Abhishek222983101/banker",
+  "programId": "HqjmJ59gbyQr79uq2KVR5jZMYY37kd3FJzwgz2TK57EX",
+  "last_session": "2026-12-21 22:00-2026-12-22 01:00 UTC — built and deployed BANKER end-to-end, recorded demo video, wrote as-built docs/limits/proofs/submission draft, fixed production Vercel runtime (Node 22 + rpc-websockets override), verified home/play/live/watch/result/proofs/rules on desktop+mobile and production flow.",
+  "last_updated": "2026-12-22T01:05:00Z"
 }

@@ -4,6 +4,9 @@ status: proposed-ready-for-Q001
 last_updated: 2026-12-21 21:00 UTC
 ---
 
+> **AS-BUILT NOTE (2026-12-22):** This document was written before the build. What actually shipped, exact constants, deployment notes and honest cuts are in [IMPLEMENTATION-AS-BUILT.md](../../docs/04-DELIVERY/IMPLEMENTATION-AS-BUILT.md), [LIMITS.md](../../LIMITS.md) and [PROOFS.md](../../PROOFS.md). Where this spec differs from the shipped code, those files win.
+
+
 # APP-FLOW — BANKER
 
 > **Six Documents #3 (screen/action half).** Every screen, path, action state and navigation rule. Journeys and failure recovery are in `WORKFLOWS.md`; visuals in `LANDING-SPEC.md` / `DESIGN-SYSTEM.md`; components in `COMPONENTS-21ST.md`.
